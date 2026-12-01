@@ -559,6 +559,15 @@ h1 em{font-style:normal;color:#4B8FE0;}
   .chat-window{width:calc(100vw - 24px);right:12px;bottom:84px;}
   .chat-bubble{bottom:16px;right:16px;}
 }
+
+/* Quinn nav badge */
+.nav-quinn-badge{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.07);border:1px solid rgba(75,143,224,0.25);border-radius:24px;padding:4px 12px 4px 4px;cursor:pointer;transition:background .2s;}
+.nav-quinn-badge:hover{background:rgba(75,143,224,0.15);}
+.nav-quinn-img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid rgba(75,143,224,0.5);flex-shrink:0;}
+.nav-quinn-label{display:flex;flex-direction:column;line-height:1.1;}
+.nav-quinn-name{font-size:11px;font-weight:700;color:#fff;letter-spacing:.02em;}
+.nav-quinn-role{font-size:9px;color:rgba(75,143,224,0.9);letter-spacing:.04em;text-transform:uppercase;}
+@media(max-width:768px){.nav-quinn-badge{display:none;}}
 </style>
 </head>
 <body>
@@ -582,6 +591,13 @@ h1 em{font-style:normal;color:#4B8FE0;}
     <li><a href="#clients">Clients</a></li>
   </ul>
   <div class="nav-right">
+    <div class="nav-quinn-badge" title="Quinn — Your AI Talent Agent">
+      <img src="data:image/jpeg;base64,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" class="nav-quinn-img" alt="Quinn AI"/>
+      <div class="nav-quinn-label">
+        <span class="nav-quinn-name">Quinn</span>
+        <span class="nav-quinn-role">AI Talent Agent</span>
+      </div>
+    </div>
     <div class="nav-status"><span class="nav-status-dot"></span>Searches Active</div>
     <button class="nav-cta" onclick="document.getElementById('market').scrollIntoView({behavior:'smooth'})">Market Intelligence &rarr;</button>
     <button class="ham" id="ham"><span></span><span></span><span></span></button>
@@ -1015,65 +1031,7 @@ h1 em{font-style:normal;color:#4B8FE0;}
 
 <div class="chat-window" id="chatWindow">
   <div class="chat-head">
-    <div class="chat-head-av">
-      <svg viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg" style="width:42px;height:42px;">
-        <!-- BG circle -->
-        <circle cx="21" cy="21" r="21" fill="#152236"/>
-        <!-- Hair — dark brown, shoulder-length with layered volume -->
-        <ellipse cx="21" cy="11.5" rx="10.5" ry="10" fill="#3B2314"/>
-        <path d="M10.5 13 Q9 20 10 28 Q12 24 13 20 Q12 16 10.5 13Z" fill="#3B2314"/>
-        <path d="M31.5 13 Q33 20 32 28 Q30 24 29 20 Q30 16 31.5 13Z" fill="#3B2314"/>
-        <!-- soft top highlight on hair -->
-        <ellipse cx="21" cy="8" rx="7" ry="3.5" fill="#4A2C1A" opacity="0.6"/>
-        <!-- Neck -->
-        <path d="M18 25.5 Q18 29 21 29.5 Q24 29 24 25.5 Z" fill="#F0C9A0"/>
-        <!-- Face — warm skin, oval -->
-        <ellipse cx="21" cy="18" rx="8" ry="9" fill="#F0C9A0"/>
-        <!-- Ear shadows -->
-        <ellipse cx="13.2" cy="18" rx="1.4" ry="2" fill="#E0B48A"/>
-        <ellipse cx="28.8" cy="18" rx="1.4" ry="2" fill="#E0B48A"/>
-        <!-- Subtle cheek blush -->
-        <ellipse cx="16.5" cy="20" rx="2.5" ry="1.5" fill="#F4A0A0" opacity="0.22"/>
-        <ellipse cx="25.5" cy="20" rx="2.5" ry="1.5" fill="#F4A0A0" opacity="0.22"/>
-        <!-- Eyelids / upper lash line -->
-        <path d="M15.5 16.2 Q17.5 15.4 19.5 16.2" stroke="#2A1A10" stroke-width="1.1" fill="none" stroke-linecap="round"/>
-        <path d="M22.5 16.2 Q24.5 15.4 26.5 16.2" stroke="#2A1A10" stroke-width="1.1" fill="none" stroke-linecap="round"/>
-        <!-- Irises — warm brown -->
-        <circle cx="17.5" cy="17.2" r="1.7" fill="#5C3519"/>
-        <circle cx="24.5" cy="17.2" r="1.7" fill="#5C3519"/>
-        <!-- Pupils -->
-        <circle cx="17.5" cy="17.2" r="0.9" fill="#1A0D05"/>
-        <circle cx="24.5" cy="17.2" r="0.9" fill="#1A0D05"/>
-        <!-- Eye whites -->
-        <ellipse cx="17.5" cy="17.2" rx="1.9" ry="1.5" fill="none" stroke="#F0C9A0" stroke-width="0"/>
-        <!-- Eye shine -->
-        <circle cx="18.1" cy="16.7" r="0.45" fill="#fff" opacity="0.9"/>
-        <circle cx="25.1" cy="16.7" r="0.45" fill="#fff" opacity="0.9"/>
-        <!-- Lower lash line subtle -->
-        <path d="M15.8 18 Q17.5 18.5 19.2 18" stroke="#8B6050" stroke-width="0.5" fill="none" opacity="0.5"/>
-        <path d="M22.8 18 Q24.5 18.5 26.2 18" stroke="#8B6050" stroke-width="0.5" fill="none" opacity="0.5"/>
-        <!-- Eyebrows — defined arched -->
-        <path d="M15.2 14.5 Q17.5 13.2 19.8 14.2" stroke="#2E1A0E" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-        <path d="M22.2 14.2 Q24.5 13.2 26.8 14.5" stroke="#2E1A0E" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-        <!-- Nose — slim bridge + tip -->
-        <path d="M21 19.5 Q20.4 21.2 20.8 21.8 Q21.5 22.4 22.2 21.8 Q22.6 21.2 21 19.5Z" fill="#D4A47A" opacity="0.5"/>
-        <!-- Lips — full, warm pink -->
-        <path d="M18.2 23.2 Q21 24.8 23.8 23.2" stroke="#C0624A" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-        <path d="M18.5 23.2 Q21 23 23.5 23.2" stroke="#D4805A" stroke-width="0.6" fill="none"/>
-        <!-- Philtrum -->
-        <path d="M20.3 22.4 L21 23 L21.7 22.4" stroke="#D09070" stroke-width="0.5" fill="none" opacity="0.6"/>
-        <!-- Blazer / body -->
-        <path d="M6 42 Q7 31 14.5 28.5 L21 30.5 L27.5 28.5 Q35 31 36 42Z" fill="#1E3A5F"/>
-        <!-- Shirt / blouse V-neck -->
-        <path d="M17 28.5 L21 30.5 L25 28.5 L23.5 36 L18.5 36Z" fill="#F0F0F5"/>
-        <!-- V-neck crease lines -->
-        <path d="M17 28.5 L21 30.5 L19.5 36" stroke="#D0D0DC" stroke-width="0.6" fill="none"/>
-        <path d="M25 28.5 L21 30.5 L22.5 36" stroke="#D0D0DC" stroke-width="0.6" fill="none"/>
-        <!-- Blazer lapels -->
-        <path d="M14.5 28.5 L17 28.5 L21 30.5" fill="#17304F"/>
-        <path d="M27.5 28.5 L25 28.5 L21 30.5" fill="#17304F"/>
-      </svg>
-    </div>
+    <div class="chat-head-av"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAICAgICAQICAgIDAgIDAwYEAwMDAwcFBQQGCAcJCAgHCAgJCg0LCQoMCggICw8LDA0ODg8OCQsQERAOEQ0ODg7/2wBDAQIDAwMDAwcEBAcOCQgJDg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg7/wAARCACqAKoDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD9VKKKK8M/aApCM0tFAWuFKPvCkozgdcUD5B5OKVGAfmoGf5+eTWTca7p9pIyzXaKQcFFO5h+FJySEoSZ0e8YppkGCOfwrl4vEmnXOVt7uKbnGFbB/LtU0mtWdvFvnmSMY+6zcmp50N05JHR718vv+NLvGeK5CDxPp0822O6SQDjGc1uwX0cmPnBPane5HKzUoquHYjgjFShh5fJ5qiRxYDrTGcFMCmEk9TmkoAa3Wm05u1Nz2oNUrIKKKKBBRRRQAUUUUAFNbtTqa3agqO4Z9qqXN1FBCzMSW9B3p88yxW7O5IRQSa+fvi98WdM+H3gSbV72TzJ3OyytE+/M/ZV9M9z2Ge5FZyfRG75Yx5pOyN34jfFDw34F8ONqXiXUxDuBFtYxtmWY9lC/lz71+dXxA/bA8VXWozW3h+K38LaerMFKjzZjx0JHGfYfjXgPxB8da74t8aXms6zdyS390pcQBv+PWLsnYIBz1PJz3zXglzqlrcah9ntJftUxPAtYvNP4yHH6Ct4U4pXkfG4vNKkpuFHRH0VB+0z45svEcN1L4mvLuYyg4/DPI9PbvXR6/+09438VWywTXMsQdeBb4jVu2c9jx0rybwD8MtV8Tavayz28v2YuCTKpzjP8A9avUPG/wf8R2El3c6NYrjJIR4wNgIHA/L9acqmGjvucEamYSV020cXa/FDxDbXbSjWdUtXU5DxXjMQfwIr6H+HX7Wvi7w1dxxeIXPifRdwV51IFzCpAySASGx6HB96+DNVXWvDd+8OsaLKEyd0kYAA/EVc0zVhcxNcadKtwVXDwy/K5XuC1VanNXiZQxmKoS+Jo/oJ+HHxX8OeP/AAquq6JqkWo2LcMyHEkTH+F06r0OM+h5Nexq6uu8EH2Ffz3eAPH3iPwJ4nh8Y+B72SC4ibF/p8jHyrhR96ORB94+/wBO4Ffsj8FPjJ4d+Jvw9tdV0mYRE4FxZyOTJaSEcqSeo44+nrmsnHk0PscJiqeLhfZ/mfQW6ndBUCsCuQdynoc04NzxSPT5bC9TTd3zAdBSHqaQEeYB3pMHsSUUUUzAKKKKACiiigAqNzgc8j0qSql3II4N5JGATkHpjn+lJuyuXH4jkfFOs2mn6TcS3MyxWkEZknZmwMAZ5PoCM/lX44/GT4m3Pj74r3urS3Ii0u13x6ZHJ9yCNfvTuPXr9cgV9g/tdfEl/Dvw20/wpYzBNT19iZgrfMtvHzz/ALzbfyr8oNVnvvEnjyx8GaIDLdX1wkU/l8+WowwT6AkZ+oqINRTm9keHmteTaoUzU8JeEPGfxv8AH8uj+GLeWy8MJLm5u3HzTEdSzd8AAAdhxX6Q/Dj9k/w14Y0W2a6gW7vOGZ2UEfqK+gf2ePgto3gL4XaTpMNqguFiBmkx1Y8mvqO70G2tYisaZUda+TxWKxGLvKn7sF+J34PB4bBxSqLmm9z5s0j4daVpMarBbJHtHACDH6AVoXvhKzuITG8I2n1Oa9lnskCkKMelZb2iZAavmp06rlrLU+ohUppaI+N/H/wV0PWNJuEk09Jc9C1fml8T/g3q3gTxBJqmiwvHGrZaNBkYz6V+7WqaerWz8ZXFfOXxH8DWuraVKhhDEqRyD1I9q7sJjsRg5pN6HFjMvw2Og2l7x+Puka2ZLSTVrRHtpYjt1G2Awykf8tAPavePhF8TW+Fvxl03xRZSf8U3fyCHW7WPoI2IO9PdSPMHuD615T8SfCF/4C+IrahZRN9kLlZkAOGXOSCDXCW+q22m3UlmXLaRO2+1D/NsVgTs+mS2PSv0ynOOJpKcT8wj7XA4mz6H9KPhnXLfVdBtri3nW4glRZI5EbKurDKsPXIxz3rqg2DX5p/sRfFa61TwPffD7Vrkzal4cuES0LP872ch/dkHuFOVP4V+k6SB0X5cZAyOwPcD/Pesutj9Dp1FWpRqLqSlsnNIv+uWgHjFEXWky3sT0UUUznCiiigAooooAK5/xFMYtKRRjdIdnPYEgf5+tdBXnXxO1ZdB+GOo6ySN1laTXCgnjKrkfrj86mWxpC3NqfiH+1B8Tv7c/ap8c6usxksdKm/szTlbpmNscf7zlq7v9h34bR6944uvHGowi6MWVtnkXK5PLt+eK/Orxx4qutZ8TxW7TGW4mne6uSTzJPIxYD8ycfWv3M/ZztdI+DP7HvhW4v7CfUdd1COMWOl2Kb7q+ncbkijUc54yzdFUEmvLzKUqeHhTjvM+ZwLWJx060to/rsfoF4Y0l44Y25zjj/Guxv4P9F5IOBzmvkXUPid+0nolquoW/wAGLRtNx8tv9oDzxf72G+97AcZxUeg/tJa7qepjT/FXgC98P3W7G8Btp98EVwKjHDUbXO/2zxFe9j6MuYgJGIxgelZzpEeTj05NSwXn23S4btM7JFDDI56V4t8SvFfifStNitvCtkt5qspwhkUFIx3JzwOteFJJtI9yDaTe9j1ma0gngO1hkcE5ziuO1bw2stpI+0OMdcZr47j8FfHnxZqzz+JfibL4X053ysOntlwPbBwK9n8L/BrVdNt/tOgfGXXRrSpkLqbC5glb+66MeQe/TpXWsPh5rllJX7GaxOIg7qLsfOf7Q3wxXUvB97PDEDMgLLtXvjv7cV+SviOzuF0m9shvW4tXyVA5Xkcj+Y9wK/efVf7a1G3v9A8YaLHpuvwIfO+zkyWl2hziWFz/AAnHKHle45FfjX+0j4fl8DfGO41C0hxFvLPEVysiHGQfb37V6OS1pUqssNN7bHi5/QjUoQxcF6ln9nL4my+FP2gvBPiSS5MSSSDSdWOflw23lvyRh+Nf0T6FqQ1DQbadSNxUdD1461/KlZSxQyTXemzu2nXo82M94ZFBbaw7MMnB7/hX9Df7MHxCHjj9l/wbrnmCSaWxFrfAHlLiHCPn6/e/Gvp6q5ZkZJV9pRdOXqfWStxycmliJ80VXU5B5J55z61NF/x8L+NYX1PpZRsmXKKKK2OIKKKKACiiigAr5x/akXV7n9k7xBo/h+2+2+Idag/snSbXzUjM91dSxwxJuchVy7qMsQBnJIFfR1fOXx8g1nUvGHwQ0PQ7f7VeXPxA0+6lj81E/wBHtJ47u4bLED5YYZXxnJ24UEkAy9gez9GfzxeO/C9tff8ABWzx34Q0jT7fT9N/4WlqFjZ2VpAscVvAmoyoscaKAFVUQAKAAFGBX9CNvfeGPhr4JsvGWvvbWL6dYfZ7a8uX2rAuMsqH+FmIweR8oFfin4b02PVv+Dg/xxDKodIfihrs+D6pe3Br9+ovCug+K/hnJoviTRLLXtKkUCS1vbZZo2wBjg9D7ivBzeSljacXso/mePktOUcFWqRteU2tfI+M/EX7e/geSwuLrS9N1vxBpcJKPeaTo5ltI3RC7K0rvGuQgDFVzgY5Oa6L4c/tBeGPi7br/YVteR32/AhurVkZsY3BQeGxkZwTjPvXr+pfAn4bReC5fDWk/DzS7TSWuBcPYopjt2lXKhjH0JHPOD1q/wCA/gP4b8P6rpd/FoGk2aabObixS3tyBbORgsOwJBKnAHWuGu8HWjywT5u9ztofXqM3Ko48vkj6B8OWccnw/wATR7JUTG304rx3xfZyf8Jggxi1hiaWYnGAqjJznjoDwe2T2yPe4UNt4dnjYkOzjdu65rk7/SluL/7RjJxg9efyrnqUozjFdjpo1ZQnJ9z8p/jN8d/izDoUN58NvDFhcaROr/Ybi6dppJtjBT+4RgUGCXBkbkDKqBxXE+Ffjp+0HolpoF94k+HD+Ik1Dc2/w5BdLPbbX2hbiKTKZOA2VIODX6p6x4JF9cNILy5TPVFn3LjuMEUmj+DDptyHjd5FA43Y49uldEcVQpx5FRv59Tm+q4upPndZpduh5zot9rXib4a2Wpa9o9zo1w0Qf7NeKvmJ0HQE4/HmvzO/ba8Nb9ItNVhjBmbzIScdWCllH/jpr9hddjEekyLtAYDt3r8v/wBsEw/8KsBkAJW+jwD0GSR/XH415mHqKGZwklpf7j28VQ9plNSM+33n43+G79rbWhAD/o8/G0/3gcg/pX66/wDBPfxyRovi7wU8pAtrqK9gjZs/K52ZH0wtfkTrOmyaR4suEUEKsxkibswySPyIxX1j+yD47/4RT9s7RYpJDHpusQvYzgHg+YNyk/RxX6biYqUHJH5hkdWVDFxjLY/pEsbkXGnwyBsllyfX6/nmtaI/6Qgznr/KuL8L3Xn6JGxOWzyc8EkAn9ePwrsID/pSg9ef5V59r2P1CrazSNGiiitDzgooooAKKKKACvm34q6lJb/t7fsr6Wp+S81XX5HHtHo8uP1evpKvmL46G+0X4/fBjxnB9gtlttQTRLO8vPszypd6lreiwvFbpLljLJp8eqqXjXcsYlO5cgktcyqPlhf0/M/GfwUJE/4OEvHsoU+V/wALN19XYDoGvLhR/wCPYr+ij4fW0d1ocZcYBXuK/B74V6DFe/8ABZH9orVJXQXVj431a5tYmODIBq8yuR/uqP1r9tfDPiH7D4etyj5zECPm69/6183mNWnDMoueyRlldGpPK5qO8pN/ieia9b2tjcl9yrgdc1haJrsN7q8tlZJ5rRKWc54AyK8d8ceNLiXEMbM0sr7I0ByXY9B/n0rsvDPhC9tPh3Pt1GWw1a7gYNdp94E9P1xXz/1lVsU/YrQ9iWGVHDJVXqenajfWcOhoWvIzcNzIofoc1S+0Q3NisenXkMspA3ru6HtXzbqNvf8AhTSv7KutZ1HxBe+cZvtd9IGbnqoYKPlB7HOK5fR/Duuav40k1mx13VNNu5sJKrX8kkGzPRItxRD15UD3zxVPG/vXFrUI4GKpKXMe46d4vjl8SXem36rDeW8rRyfN1Kkj+gr0ix1PTvL+dkwV65rwDxRoLaZY22oQSFroPlpT96T6+prP0zxO04VGcrKowy+lcMcZLD1OWcbnoxwlPEwtB7HpfjO4t1kkMBypGc1+U/7Xu680/TdNVgiSTl3Y9FCjOfwr9E9R1SS5tWXcWPHWvhf42aJ/wkPxY0/T9m9BDIXXGSRtIPcD8DxzWdPEKeMU9jtr4dxwLpp7n5M+KLc35srwxFRMMHPUHp+uM/jWD4Q1Sfw78TNI1KLIutNvUmX/AGtrbgPxKgV9CfFLw6+j63o8N9HDa/8ACQxT3FlEHHmwNDK0LLIgJKEsnAPJXDd6+edctWsvENrcj5RIo3Y7uByPxOa/XaFV1aCl3R+GVoLC4r3ejP6cPgv4jg8RfDuK9t5A6TxRXEI9I5E3L+R3L/wCvdbUg3KY9/5V+cP7EfjePVP2afCTFw7QGXR7wlslcOXgP45K/wDbSv0as2BvEGQTzjHpiuGHVH6qpe0oqfdXNiiiitThCiiigAooooAK8A+IY8UX37dP7Oum6V++8M2n9v61rsX7oeX5NilnBNlvnO19QaPahOfO3MCE3L7/AF4L8Wo9c0340/CLxD4aubg65e6r/wAIzFaQ20DK1tc3dlqN/NJJM4CKljo14mFVnZpl2bWANNGFb4PmvzR/Pj+0ZquteEP26/iH4i8O6pdaLqw+IPiIpc2kzRuB/ac3Hy9QT2r99PhL4itvH37NHgnxZYsHh1fRra6GwjhnjG9TjoQwYfhX4AftY3+nap+0r401DSL6DUtNufGesXVrd2cyyxTxTX07pIjqSGVhhgwOCORX33/wTf8AjjFqPwp1P4P6zcgalobteaMC2DLaSMS6L7rISR/syV5edYX22DjVW8Xr6HzuS4v2OYToN6S29dz7n8axXHhXWLbxQbOXVI7VSUtoxli2QeAeM4Bx9at/DT9p+T4taz4g8MfDzwJqqa9oLIuq2+uwrbPalw7KQrMSc+WcHHNepajZQ61HHBIBIC/Axlfw/HNF58KPD48XxePdAS48N+M/sP2S51XSnEM00RGAJB92QDJIDA4PIHGR8fllOKlJdOh97i5RnKHNb57HP6/B8X3t9R1LUPDNjJDaEea0LRswVl3BkG3kAYz75rCtvBvx0jvp54LG002b7N9ojSS4UoQTxGQBweDkdq7fUtb8VaFoFzo8HxBh1AXqqTcahbLcS2hWNUOAFjBY7dxDq/zsTx0rgNa8Xax4p1f7Bq3jLUJlntZLWW00j/RYmSTaW4Vt5bgYYkYyeBXrVKeGhN3evyO2jHMZ07RhBR76/wBdzyf49fFv4mfC3SrLRdZ0DSPGes6heraabp+mXTJdTuUDFuFOFG7kkEDPatX4cW3iXWLKDUfFGnjSdX8oG4tEm80QkjITd3wMe3pXq+j/AA38Naf4svfFRsDda/dkM+oXr+bcvhFQF3clidqKOvapBGtnezmMbdxOcDr+NfNZj7HT2a+ZeGdRStfXyRQu4Y4bV26bV+8T04NfkH+1r8bPEPgX9qvSIPB1/Fb3tnZvJfRyRiSNg52rG4JHGE3ZB6kV+o/xD8Yab4W+G+sa3qlwtvY2Vs81w/faoJ/w/l3r+b34h+Mb34h/GrxF4w1BSJtUvWlWInPlp0RPwUBa9jh3BLEYh1ZK8F+Z8zxRmU8JhI06crSk9PRblzUfGniDxb8TT4p1+6+0XhkVFCgiOIH7qoMnavU4z1JrqvG1kjeG7K+jGQsisT9cV5W+LfRNLiHMk8jTufUfdH9fzr2fUV+3/Du6tuGaOFX+hChgPx5r9NlCMOVR0R+U0pyq83M229T7l/4J8+J0uNT8UeB7icRxzqs8B35KPggOPdSoIr9pPCuoNqGmWk8iCOYgrLGD/qpFBV0P0YE/iK/nD/Y18TN4d/ba8LgtiLUVa1cE4DMOR+uD+Nf0OeFJBZ+ODAoKw6irSrg/KsqLhx+ICH/gNeZVXLVP1HKqntsuv/Loeq0UUUG4UUUUAFFFFABX59/tp+IPiPpH7Qv7MVj8MvE//CM+JdT1zULSwmuAJLNLqcWtnHLLE6SI21LuZQxjZlWV9oya/QSvLPE/w6PiX9qn4V+P57rybTwbZav5UUcu2Sa5vI7eBAylCGiES3BOGVg4ixuG4VS0Zy4mEqlLli7O6/NH8zv7Qnh208KfGLxf4R0ue4udN8O+JdQ0y1ku2Vpnigvp4EZyoUFioBJCgZzgDpXk3gPxt4g+HXxZ0Lxp4XuzZ61pdwJoG/hcfxRuO6suVI7hjXu37Tsof9tv4x2p+Yy+MNex7Mmpzuv6LXy4BgbcY7H+tezBRnT5ZK6Z+TYmcqWK54aNPQ/pr/Z2+Pnhv4y/CbTPEmlz+ReDEOoWEjfvLSYAbkI/u91PdcV9q2f+laOjQMCCM8DkV/OV+w3qN/anxIthcvbzw3aOQrYDhkOAf++a/bX4YfFhEMGm65thmPyo8h+U+1flFX2WCx86C0j0P2LDe1zDLoYhay6rz7nVeKvBEmo6hJcpZxuScl24Nc5pfgmfTdQWWK2gh5yWRetez614ksXsF+zMpY9SDXDT+IoYyWLKq85JPSvOr06MajlzXPcoVcVKjybGl9ja30l5ZiAQvJzmvGfE2u2umNNI8yqijcWzipvHfxQtLLSXsbOQS3DDGQelfJfiXV9U8QTypLMRAfvAV5mIqwqNRiduGoyp3lI+VP2yfivd618K73Q9PmaLSpJljkCPzcMTwv04Oa/LfazuEHLtxx0znHH6V9n/ALV0y2/9h6YjDBuGkOP9lf8A69fH2lRiXxLZxnp5wJ/Dmv1vIKcaWXRlHqfi3ElWVXNHCX2UWdW2/wDCVCFT8kISFP8AgIwf1Br2CGZhNNCAAsunwvtPtEP6A14XdyGXVZ5j/FKzD8ST/Wva1ZDrNhjrNpsQA+iAf1r26ytFHg4V6szPAesf8Ip+014V1ZSUhtNatpyc4whkXd+hr+o7wgkN5/Yl0Rlox5iHd/EYWRv5mv5Orq53anaXCHEiqFcZ9ORX9O/7NPiZ/F37Nvw716R9813paPKc5y3lYP6g1wV1Zo/QsgqXpVaflc+oKKKKwPdCiiigAooooAKKKKAP5V/2iLpR/wAFDfioDzs+JOtgj66lOP6182sAkrIeNpII9OK92/aJlD/8FG/jShOAnxI1r/04zH+leH3ny6tcsvOJyR+ef617tNNJH4zitasn5s+//wBgBRP8V/GUDAFPs9u4B7nc2P51+uF34cAhhkVAp4BI7Gvy+/4J1aKX1/xlrLrlGlgtY29Sqszf+hCv2ZNikumKQu4E5xX4nxBapmlTl8vyR+38O3p5TTUut/zPJ7hdXtdNxBdybV4UFs4rib+78RTHynuXC885r3mTTkNu6lcc9K4HV7BIpmIXjvXxs5Tj1PuKLjJHjU+mzli07b3PUsazrm0EVhK20fd5xXoF5beY2AvGa5TxCottFlGOSuKKMm5K5pUXus/JX9q64M3xM0mPPCiTH6V8s6fII9ailP8AB/hivp/9qK3c+PdOuGHyFnTP1x/hXyvFj7UjMerCv6GydXyymj+as8/5G1T5fkhpH77nsTj8816paX6Y0C6b7saIp/ICvMJF2XEijpurora6I8PKhOXRhj8eK9StHmPOw9ozdylqyC28T3tuW2rHMwBz2zX9DH/BPrWn1X9iDwLE/LWfn2bHPeNpAP0xX88uuOs+uefnHnQhj7EgjJ9un51+pf8AwTq+JWrt8aPA/wAMElC6RHq+pXzKufnD6fMVX6Kyk/jXDi/dpxfmvxZ9PkNb2eLnCXWJ+7NFFFch90FFFFABRRRQAUUV478Xfitd/DPSdJTSvBl74y1rVDJ9jhiuktbWMRvEJPPmIZk+WUldsT7ihB2g7qznUhSg5zdkg1ex/Mj+0W/l/wDBRX47v0I+Iut4P/cQmrgfDHgvxF4x1qO20exlYSP807JhFOetfqbN+yVbeN/2iPGfxJ8S2jrc+I/EV7rD2HmmVLU3Nw8/lBiq7wu/bu2jOM4GcV9P+C/gZoXh2OJLTTI4BGBgBMV4mL4moUlyYdXffofN4fhetVqe1xDsr3sv1OX/AGVPhavw6+F1lYBCZ2BkmcjG526mvvzTgjWSq/biuO8NeGvslsAIgCB2FdnHFJAi5GAK/OnOpWqyryXxH6HGNKjSVKnsthtzYxFXIIHpmvPNU0oSTNhj3616Dc3BAx61ymoMC5964MQotHfQlNbHm9zpscG4mvJfGDbxJGvXFe0axJ5dtIR6GvHb60ku7iaQrletcVNWdz0JNuLufmJ+054ekuNGe7T/AFltIsvTt0P86+FsjZn156V+w3xj8G/2npcq+RuWRSCMdQRX5eeN/AGqeFdWnl+zu+ms3yOE4T2NftOQY6EqHsZbo/EOJMuqRre3hscDK5eQOP7oqe3YvA8W7G5f5c/0qlwFwDnFSROUmVh69K+5kly6HwVOo1Ntk0khm06Jv40JDfz/AK1+gP8AwTrYw/8ABR74cqPuXFrqH/jlhcCvz6c4mcY+RjnH+fpX31/wTwlY/wDBR/4UqT8yy6xCw9B/ZkzD+tefio3pL5fme/lc7Y9edj+jyiiivNP08KKKKACiiigAryn4mx2jzaC10m7b520+n+rzXq1ef+Oo45DpW9FfHmY3DP8Acrw841y6p8v/AEpHbhP94j8/yPMbL+zeMFAB0z3rprVLFhkba5y8t4BGpEEYPPIQVzUkkiXICSMg9FbFflkZcsj6WcE0e7WU1siBQQOKvyRQTQnBGa8Pt7ifzE/fyf8AfZrrdOnmZhumc8jq5r1YVnNcrR486Si73OjvrFsttBrCk0uaR+hbHP0rsIiTaLkk8d6s2wGX47VhPDwk9TWnVkkeF+K9Okh2QhTuf1Ga5qXQ1t9GORmQjnj1r0vxVz4hTPPNc1fE/ZTzXByRjNpHoqbcUeLeJPCa6nYEbAxGOCK+ZPF/wos9T0+6guLQMrqcjb1r7rIBgfIB49K878QInmP8i9PSt6VapTfuuwqlGnVjaSufix8TPgBrOgX89/4ft3mtc5NsEJK/7v8AntXzdcwTWtzJb3ELwTKcMkikEH8a/bzxZDE9uwaJGG08FQa/Oj49WVnG5dLSFHwfmWIA/wAq/VMozOviYqFQ/Ic+yfDYX95T0ufKuPlI74r7o/4J1TmT/gqX8OLZ2yVfULhPp/ZV2p/9CFfCwJLHJz0/lX2n/wAE8mI/4K/fCcAkAx6rkZ6/8Sq6r6+t8DPj8uf+3Q9V+Z/TVRRRXin6+FFFFAH/2Q==" alt="Quinn" style="width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:center top;display:block;"/></div>
     <div class="chat-head-info">
       <div class="chat-head-name">Quinn &mdash; QwikTalent AI</div>
       <div class="chat-head-status">&#9679; Online &nbsp;&middot;&nbsp; Typically replies instantly</div>
@@ -1517,6 +1475,182 @@ var MI_DATA = {
       {n:"Deloitte",        s:"Consulting",           b:"active",jobs:"Energy tech practice"},
       {n:"MD Anderson",     s:"Healthcare AI",        b:"hot",   jobs:"AI & tech leadership"}
     ],
+    // ── Global cities ─────────────────────────────────────────────────────────
+    "london": [
+      // Sources: BuiltIn London, Levels.fyi Israel/UK, company careers (Q4 2026)
+      {n:"Google DeepMind",  s:"AI Research",         b:"hot",   jobs:"London AI flagship lab"},
+      {n:"Meta",             s:"AI / Social",         b:"hot",   jobs:"London AI engineering hub"},
+      {n:"Palantir",         s:"Gov't AI / Analytics",b:"hot",   jobs:"UK AIP expansion"},
+      {n:"Amazon / AWS",     s:"Cloud / Commerce",    b:"active",jobs:"Major London presence"},
+      {n:"Revolut",          s:"Fintech / Neobank",   b:"hot",   jobs:"London HQ scaling"},
+      {n:"Bloomberg",        s:"Finance / Data",      b:"active",jobs:"Tech exec & quant roles"},
+      {n:"Monzo",            s:"Fintech / Neobank",   b:"scale", jobs:"London HQ growth"},
+      {n:"Wise",             s:"Fintech / Payments",  b:"active",jobs:"Exec & Eng roles"},
+      {n:"Arm Holdings",     s:"Semiconductors / AI", b:"hot",   jobs:"Cambridge/London roles"},
+      {n:"AstraZeneca",      s:"Pharma / AI",         b:"active",jobs:"AI & data leadership"}
+    ],
+    "toronto": [
+      // Sources: JobRise Oct 2026, BuiltIn Toronto, MaRS Discovery District
+      {n:"Shopify",          s:"E-Commerce / Cloud",  b:"hot",   jobs:"Toronto HQ expansion"},
+      {n:"Cohere",           s:"Enterprise AI / LLMs",b:"hot",   jobs:"10 open SW roles (JobRise)"},
+      {n:"Okta",             s:"Identity / Security", b:"active",jobs:"34 open roles (JobRise Oct '26)"},
+      {n:"Stripe",           s:"Fintech / Payments",  b:"active",jobs:"10 open roles (JobRise Oct '26)"},
+      {n:"Amazon",           s:"Cloud / Commerce",    b:"active",jobs:"Major Toronto footprint"},
+      {n:"Microsoft",        s:"Cloud / AI",          b:"active",jobs:"Toronto AI & Eng hub"},
+      {n:"Google",           s:"Cloud / AI",          b:"active",jobs:"Toronto office expansion"},
+      {n:"Lyft",             s:"Rideshare / AI",      b:"active",jobs:"22 SW roles (JobRise Oct '26)"},
+      {n:"Robinhood",        s:"Fintech",             b:"active",jobs:"16 SW roles (JobRise Oct '26)"},
+      {n:"Rogers Communications",s:"Telecom / Tech",  b:"active",jobs:"Tech exec & leadership"}
+    ],
+    "amsterdam": [
+      // Sources: Jobrise EU 2026, company careers pages
+      {n:"Booking.com",      s:"Travel Tech",         b:"hot",   jobs:"Amsterdam HQ engineering"},
+      {n:"Adyen",            s:"Payments / Fintech",  b:"hot",   jobs:"Amsterdam HQ scaling"},
+      {n:"ING",              s:"Fintech / Banking",   b:"active",jobs:"Tech & AI leadership"},
+      {n:"ASML",             s:"Semiconductor Equip.",b:"hot",   jobs:"Veldhoven (NL) global HQ"},
+      {n:"Uber",             s:"Rideshare / AI",      b:"active",jobs:"EMEA HQ engineering"},
+      {n:"TomTom",           s:"Mapping / AI",        b:"active",jobs:"Tech exec roles"},
+      {n:"Mollie",           s:"Fintech / Payments",  b:"scale", jobs:"Amsterdam HQ growth"},
+      {n:"Takeaway.com",     s:"Food Delivery Tech",  b:"active",jobs:"Tech leadership roles"},
+      {n:"Elastic",          s:"Search / AI",         b:"active",jobs:"EMEA Eng hiring"},
+      {n:"Netflix",          s:"Streaming / AI",      b:"active",jobs:"Amsterdam EMEA office"}
+    ],
+    "berlin": [
+      // Sources: Jobrise EU 2026, BuiltIn Berlin, company careers
+      {n:"SAP",              s:"Enterprise SW / AI",  b:"hot",   jobs:"Berlin & Munich scaling"},
+      {n:"Zalando",          s:"Retail Tech / AI",    b:"active",jobs:"Berlin HQ engineering"},
+      {n:"N26",              s:"Neobank / Fintech",   b:"scale", jobs:"Berlin HQ roles"},
+      {n:"Delivery Hero",    s:"Food Delivery Tech",  b:"active",jobs:"Berlin HQ tech roles"},
+      {n:"HelloFresh",       s:"FoodTech",            b:"active",jobs:"Tech exec roles"},
+      {n:"Siemens",          s:"Industrial AI / IoT", b:"active",jobs:"Berlin AI lab hiring"},
+      {n:"Bosch",            s:"Automotive AI / IoT", b:"active",jobs:"Berlin R&D scaling"},
+      {n:"Mercedes-Benz Tech",s:"Automotive AI / SW", b:"active",jobs:"Berlin SW engineering"},
+      {n:"Spotify",          s:"Audio / AI",          b:"active",jobs:"Berlin Eng hub"},
+      {n:"Klarna",           s:"Fintech / BNPL",      b:"scale", jobs:"Berlin office scaling"}
+    ],
+    "paris": [
+      {n:"Mistral AI",       s:"Foundation Models",   b:"hot",   jobs:"Paris HQ rapid growth"},
+      {n:"BNP Paribas Tech", s:"Fintech / Banking",   b:"active",jobs:"Paris AI & data roles"},
+      {n:"Capgemini",        s:"Tech Consulting / AI",b:"active",jobs:"Major Paris presence"},
+      {n:"Ubisoft",          s:"Gaming / AI",         b:"active",jobs:"Paris studio hiring"},
+      {n:"Deezer",           s:"Music Tech / AI",     b:"scale", jobs:"Paris HQ roles"},
+      {n:"Doctolib",         s:"HealthTech",          b:"hot",   jobs:"Paris scaling fast"},
+      {n:"Dataiku",          s:"MLOps / AI",          b:"hot",   jobs:"Paris HQ growth"},
+      {n:"Contentsquare",    s:"Analytics / AI",      b:"scale", jobs:"Paris HQ roles"},
+      {n:"Amazon",           s:"Cloud / Commerce",    b:"active",jobs:"Paris AWS expansion"},
+      {n:"Thales",           s:"Defense / Cybersec.", b:"active",jobs:"Tech exec & Eng roles"}
+    ],
+    "stockholm": [
+      {n:"Spotify",          s:"Audio / AI",          b:"hot",   jobs:"Stockholm HQ engineering"},
+      {n:"Klarna",           s:"Fintech / BNPL",      b:"hot",   jobs:"Stockholm HQ scaling"},
+      {n:"Ericsson",         s:"Telecom / 5G / AI",   b:"active",jobs:"Tech exec roles"},
+      {n:"Mojang / MSFT",    s:"Gaming / Cloud",      b:"active",jobs:"Minecraft studio hiring"},
+      {n:"King (Activision)",s:"Mobile Gaming",       b:"active",jobs:"Stockholm studio roles"},
+      {n:"Truecaller",       s:"CommTech / AI",       b:"scale", jobs:"Stockholm HQ growth"},
+      {n:"iZettle / PayPal", s:"Fintech / Payments",  b:"active",jobs:"Tech exec roles"},
+      {n:"Hemnet",           s:"PropTech",            b:"scale", jobs:"Swedish market leader"},
+      {n:"IKEA Digital",     s:"Retail Tech",         b:"active",jobs:"Malmö/Stockholm roles"},
+      {n:"Voi Technology",   s:"Micro-mobility",      b:"scale", jobs:"Stockholm HQ scaling"}
+    ],
+    "singapore": [
+      // Sources: Nucamp (AI hiring guide 2026), Glassdoor, NodeFlair, company careers
+      {n:"Google",           s:"Cloud / AI R&D",      b:"hot",   jobs:"Expanded SG R&D footprint"},
+      {n:"Microsoft",        s:"Cloud / AI",          b:"hot",   jobs:"$5.5B investment 2024-29"},
+      {n:"Sea Group (Shopee)",s:"E-Commerce / AI",    b:"hot",   jobs:"Sea AI Lab + Shopee roles"},
+      {n:"Grab",             s:"SuperApp / Fintech",  b:"active",jobs:"ML 'Tech Families' scaling"},
+      {n:"Meta",             s:"AI / Social",         b:"hot",   jobs:"Applied Eng AI team"},
+      {n:"Amazon / AWS",     s:"Cloud / Commerce",    b:"active",jobs:"MLOps Agentic squads"},
+      {n:"Nvidia",           s:"Semiconductors / AI", b:"hot",   jobs:"R&D expansion beyond HW"},
+      {n:"DBS Bank",         s:"Fintech / Banking AI",b:"active",jobs:"Central Data & AI function"},
+      {n:"Singtel",          s:"Telecom / AI",        b:"scale", jobs:"$250M AI startup fund"},
+      {n:"GovTech",          s:"Gov't Digital",       b:"active",jobs:"Whole-of-gov Agile Pods"}
+    ],
+    "sydney": [
+      // Sources: JobRise Oct 2026, BuiltIn Sydney, company careers
+      {n:"MongoDB",          s:"Database / Cloud",    b:"active",jobs:"6 open SW roles (JobRise)"},
+      {n:"Atlassian",        s:"DevTools / Cloud",    b:"hot",   jobs:"Sydney HQ global expansion"},
+      {n:"Canva",            s:"Design / AI",         b:"hot",   jobs:"Sydney HQ rapid growth"},
+      {n:"Stripe",           s:"Fintech / Payments",  b:"active",jobs:"3 open roles (JobRise)"},
+      {n:"Datadog",          s:"Observability / AI",  b:"active",jobs:"Sydney APJ office"},
+      {n:"Intercom",         s:"CX / AI",             b:"active",jobs:"Sydney APJ hub"},
+      {n:"Afterpay / Block", s:"Fintech / BNPL",      b:"active",jobs:"Sydney HQ tech roles"},
+      {n:"Macquarie Group",  s:"Finance / Tech",      b:"active",jobs:"Technology exec roles"},
+      {n:"Amazon",           s:"Cloud / Commerce",    b:"active",jobs:"AWS Sydney region hiring"},
+      {n:"Elastic",          s:"Search / AI",         b:"active",jobs:"APJ engineering roles"}
+    ],
+    "tel aviv": [
+      // Sources: Calcalist, Levels.fyi Israel (239 cos / 967 roles), company careers 2026
+      {n:"Monday.com",       s:"Work OS / SaaS",      b:"hot",   jobs:"~200 open roles"},
+      {n:"Nvidia Israel R&D",s:"Semiconductors / AI", b:"hot",   jobs:"~200 R&D & Eng roles"},
+      {n:"Palo Alto Networks",s:"Cybersecurity",      b:"hot",   jobs:"~80 Israel R&D roles"},
+      {n:"Wiz",              s:"Cloud Security",      b:"hot",   jobs:"Post-$32B Alphabet deal"},
+      {n:"Gong",             s:"Revenue AI / SaaS",   b:"active",jobs:"70+ backend & DevOps roles"},
+      {n:"Mobileye",         s:"Autonomous Driving",  b:"hot",   jobs:"Jerusalem AV scaling"},
+      {n:"Checkpoint Software",s:"Cybersecurity",     b:"active",jobs:"Israel R&D HQ roles"},
+      {n:"Taboola",          s:"Native Advertising AI",b:"active",jobs:"~30 roles in Israel"},
+      {n:"Fiverr",           s:"Marketplace / AI",    b:"active",jobs:"80+ engineering & data roles"},
+      {n:"Applied Materials",s:"Semiconductor Equip.",b:"active",jobs:"~100 Israel engineering roles"}
+    ],
+    "tokyo": [
+      {n:"Sony",             s:"Electronics / AI",    b:"active",jobs:"Tokyo HQ tech leadership"},
+      {n:"Toyota / Woven",   s:"Automotive AI / AV",  b:"hot",   jobs:"Woven City & AV scaling"},
+      {n:"SoftBank",         s:"AI / Venture",        b:"hot",   jobs:"AI investment & ops"},
+      {n:"Rakuten",          s:"E-Commerce / Fintech",b:"active",jobs:"Tokyo HQ tech exec roles"},
+      {n:"NTT Data",         s:"IT Services / Cloud", b:"active",jobs:"Tech leadership hiring"},
+      {n:"Mercari",          s:"C2C Marketplace / AI",b:"scale", jobs:"Tokyo HQ engineering"},
+      {n:"SmartNews",        s:"News AI",             b:"scale", jobs:"Tokyo & SF scaling"},
+      {n:"Preferred Networks",s:"Deep Learning / AI", b:"hot",   jobs:"Tokyo AI research lab"},
+      {n:"Fujitsu",          s:"Enterprise AI / Cloud",b:"active",jobs:"Tech exec roles"},
+      {n:"DeNA",             s:"Gaming / AI",         b:"active",jobs:"Tokyo studio roles"}
+    ],
+    "bangalore": [
+      {n:"Infosys",          s:"IT Services / AI",    b:"active",jobs:"Bangalore HQ global roles"},
+      {n:"Wipro",            s:"IT Services / AI",    b:"active",jobs:"Exec & tech leadership"},
+      {n:"Flipkart",         s:"E-Commerce / AI",     b:"hot",   jobs:"Walmart-backed growth"},
+      {n:"Swiggy",           s:"Food Delivery / AI",  b:"hot",   jobs:"Post-IPO tech hiring"},
+      {n:"Zepto",            s:"Quick Commerce",      b:"hot",   jobs:"10-min delivery scaling"},
+      {n:"Microsoft India",  s:"Cloud / AI",          b:"active",jobs:"Bangalore R&D center"},
+      {n:"Google India",     s:"Cloud / AI",          b:"active",jobs:"Bangalore engineering"},
+      {n:"Amazon India",     s:"Cloud / Commerce",    b:"active",jobs:"Major Bangalore presence"},
+      {n:"Meesho",           s:"Social Commerce / AI",b:"scale", jobs:"Bangalore HQ growth"},
+      {n:"Navi Technologies",s:"Fintech / AI",        b:"scale", jobs:"Bangalore HQ hiring"}
+    ],
+    "dubai": [
+      {n:"Careem / Uber",    s:"SuperApp / Mobility", b:"active",jobs:"Dubai tech hub roles"},
+      {n:"Noon.com",         s:"E-Commerce / AI",     b:"hot",   jobs:"Dubai HQ tech expansion"},
+      {n:"Talabat",          s:"Food Delivery Tech",  b:"active",jobs:"Dubai tech roles"},
+      {n:"Souq / Amazon",    s:"Cloud / Commerce",    b:"active",jobs:"MENA tech expansion"},
+      {n:"Huawei MEA",       s:"Telecom / AI",        b:"active",jobs:"Dubai tech hub"},
+      {n:"Microsoft UAE",    s:"Cloud / AI",          b:"active",jobs:"MENA cloud expansion"},
+      {n:"ADNOC Digital",    s:"Energy / AI",         b:"hot",   jobs:"Abu Dhabi AI scaling"},
+      {n:"G42",              s:"AI / Sovereign Cloud",b:"hot",   jobs:"Abu Dhabi-led AI nation"},
+      {n:"Tabby",            s:"Fintech / BNPL",      b:"scale", jobs:"Dubai HQ rapid growth"},
+      {n:"Stc Pay",          s:"Fintech / Payments",  b:"scale", jobs:"MENA fintech scaling"}
+    ],
+    "mexico city": [
+      {n:"Clip",             s:"Fintech / Payments",  b:"hot",   jobs:"CDMX HQ rapid growth"},
+      {n:"Konfio",           s:"SMB Lending / Fintech",b:"scale",jobs:"CDMX HQ roles"},
+      {n:"Kueski",           s:"BNPL / Fintech",      b:"scale", jobs:"CDMX fintech scaling"},
+      {n:"Uber LATAM",       s:"Rideshare / AI",      b:"active",jobs:"CDMX LATAM tech hub"},
+      {n:"Amazon MX",        s:"Cloud / Commerce",    b:"active",jobs:"CDMX tech & ops"},
+      {n:"Microsoft LATAM",  s:"Cloud / AI",          b:"active",jobs:"CDMX LATAM HQ"},
+      {n:"Mercado Libre",    s:"E-Commerce / Fintech",b:"hot",   jobs:"LATAM dominant platform"},
+      {n:"Bitso",            s:"Crypto / Web3",       b:"scale", jobs:"CDMX HQ crypto leader"},
+      {n:"Kavak",            s:"AutoTech",            b:"hot",   jobs:"Post-$8.7B valuation hiring"},
+      {n:"Rappi MX",         s:"SuperApp / Delivery", b:"active",jobs:"CDMX LATAM operations"}
+    ],
+    "sao paulo": [
+      {n:"Nubank",           s:"Neobank / Fintech",   b:"hot",   jobs:"São Paulo HQ global scale"},
+      {n:"iFood",            s:"Food Delivery Tech",  b:"active",jobs:"São Paulo HQ tech roles"},
+      {n:"Mercado Libre BR", s:"E-Commerce / Fintech",b:"hot",   jobs:"Brazil market leader"},
+      {n:"Totvs",            s:"Enterprise SW / AI",  b:"active",jobs:"São Paulo HQ tech exec"},
+      {n:"Movile",           s:"Mobile Commerce",     b:"scale", jobs:"São Paulo portfolio cos"},
+      {n:"Conta Simples",    s:"Fintech / B2B",       b:"scale", jobs:"SP fintech growth"},
+      {n:"Creditas",         s:"Fintech / Lending",   b:"active",jobs:"São Paulo HQ roles"},
+      {n:"Hotmart",          s:"Creator Economy / AI",b:"scale", jobs:"Brazilian unicorn scaling"},
+      {n:"Vtex",             s:"E-Commerce SaaS",     b:"active",jobs:"Tech exec leadership"},
+      {n:"Gympass / Wellhub",s:"HR Tech / Wellness",  b:"scale", jobs:"São Paulo HQ growth"}
+    ],
     // ── Suburb / alias keys (share the data of their parent city) ────────────
     "palo alto":      null, // resolved below via alias map
     "mountain view":  null,
@@ -1774,7 +1908,23 @@ function miRun() {
       "brentwood":"nashville","franklin tn":"nashville",
       "eden prairie":"minneapolis","bloomington mn":"minneapolis",
       "beaverton":"portland","hillsboro":"portland",
-      "chula vista":"san diego","la jolla":"san diego","carlsbad":"san diego"
+      "chula vista":"san diego","la jolla":"san diego","carlsbad":"san diego",
+      // International aliases
+      "manchester":"london","edinburgh":"london","cambridge uk":"london","oxford":"london","canary wharf":"london",
+      "mississauga":"toronto","vancouver":"toronto","montreal":"toronto","waterloo on":"toronto",
+      "rotterdam":"amsterdam","the hague":"amsterdam","utrecht":"amsterdam","eindhoven":"amsterdam",
+      "hamburg":"berlin","munich":"berlin","frankfurt":"berlin","cologne":"berlin","dusseldorf":"berlin","dortmund":"berlin",
+      "lyon":"paris","bordeaux":"paris","toulouse":"paris","sophia antipolis":"paris",
+      "gothenburg":"stockholm","malmo":"stockholm","helsinki":"stockholm","oslo":"stockholm",
+      "osaka":"tokyo","yokohama":"tokyo","nagoya":"tokyo","kyoto":"tokyo",
+      "hyderabad":"bangalore","pune":"bangalore","chennai":"bangalore","mumbai":"bangalore","delhi":"bangalore",
+      "abu dhabi":"dubai","riyadh":"dubai","doha":"dubai","jeddah":"dubai",
+      "melbourne":"sydney","brisbane":"sydney","perth":"sydney","adelaide":"sydney","canberra":"sydney",
+      "jerusalem":"tel aviv","haifa":"tel aviv","herzliya":"tel aviv","netanya":"tel aviv",
+      "rio de janeiro":"sao paulo","belo horizonte":"sao paulo","curitiba":"sao paulo","campinas":"sao paulo",
+      "guadalajara":"mexico city","monterrey":"mexico city","puebla":"mexico city",
+      "barcelona":"berlin","madrid":"berlin","zurich":"amsterdam","vienna":"berlin","warsaw":"berlin",
+      "cape town":"dubai","nairobi":"dubai","lagos":"dubai"
     };
     // Look up companies by city name — fall back to tier default
     var cityLower = city.toLowerCase().trim();
@@ -1864,7 +2014,7 @@ function miRun() {
     html += '<div style="margin-top:12px;font-size:11px;color:#9BA3BC;">% of '+cityLabel+'-area candidates rating benefit as "very important" in offer evaluation. Firms that lead on 3+ of these perks close 2.4× faster.</div>';
     html += '</div>';
 
-    html += '<div class="mi-source-note">Job counts: Levels.fyi, BuiltIn (Austin/Chicago/Colorado), PredictLeads, KORE1 &middot; Salary data: BLS, Levels.fyi, Glassdoor, LinkedIn Salary, Radford/Aon &middot; Hiring signals: LinkedIn Workforce Report, Glassdoor 2026 &middot; QwikTalent Market Intelligence Engine &middot; Updated Q4 2026</div>';
+    html += '<div class="mi-source-note">Job counts: Levels.fyi, BuiltIn, JobRise, PredictLeads, Nucamp, KORE1 &middot; Global data: Calcalist, NodeFlair, MaRS Discovery, Wellfound &middot; Salary data: BLS, Levels.fyi, Glassdoor, LinkedIn Salary, Radford/Aon &middot; Hiring signals: LinkedIn Workforce Report, Glassdoor 2026 &middot; QwikTalent Market Intelligence Engine &middot; Updated Q4 2026 &middot; 40+ cities globally</div>';
 
     el.innerHTML = html;
 
@@ -1923,8 +2073,8 @@ document.getElementById("ham").onclick=function(){document.getElementById("mm").
 var QT_CHAT_OPEN = false;
 var QT_CHAT_GREETED = false;
 
-var QT_AVATAR_SVG = '<svg viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;"><circle cx="21" cy="21" r="21" fill="#152236"/><ellipse cx="21" cy="11.5" rx="10.5" ry="10" fill="#3B2314"/><path d="M10.5 13 Q9 20 10 28 Q12 24 13 20 Q12 16 10.5 13Z" fill="#3B2314"/><path d="M31.5 13 Q33 20 32 28 Q30 24 29 20 Q30 16 31.5 13Z" fill="#3B2314"/><ellipse cx="21" cy="8" rx="7" ry="3.5" fill="#4A2C1A" opacity="0.6"/><path d="M18 25.5 Q18 29 21 29.5 Q24 29 24 25.5 Z" fill="#F0C9A0"/><ellipse cx="21" cy="18" rx="8" ry="9" fill="#F0C9A0"/><ellipse cx="13.2" cy="18" rx="1.4" ry="2" fill="#E0B48A"/><ellipse cx="28.8" cy="18" rx="1.4" ry="2" fill="#E0B48A"/><ellipse cx="16.5" cy="20" rx="2.5" ry="1.5" fill="#F4A0A0" opacity="0.22"/><ellipse cx="25.5" cy="20" rx="2.5" ry="1.5" fill="#F4A0A0" opacity="0.22"/><path d="M15.5 16.2 Q17.5 15.4 19.5 16.2" stroke="#2A1A10" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M22.5 16.2 Q24.5 15.4 26.5 16.2" stroke="#2A1A10" stroke-width="1.1" fill="none" stroke-linecap="round"/><circle cx="17.5" cy="17.2" r="1.7" fill="#5C3519"/><circle cx="24.5" cy="17.2" r="1.7" fill="#5C3519"/><circle cx="17.5" cy="17.2" r="0.9" fill="#1A0D05"/><circle cx="24.5" cy="17.2" r="0.9" fill="#1A0D05"/><circle cx="18.1" cy="16.7" r="0.45" fill="#fff" opacity="0.9"/><circle cx="25.1" cy="16.7" r="0.45" fill="#fff" opacity="0.9"/><path d="M15.8 18 Q17.5 18.5 19.2 18" stroke="#8B6050" stroke-width="0.5" fill="none" opacity="0.5"/><path d="M22.8 18 Q24.5 18.5 26.2 18" stroke="#8B6050" stroke-width="0.5" fill="none" opacity="0.5"/><path d="M15.2 14.5 Q17.5 13.2 19.8 14.2" stroke="#2E1A0E" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M22.2 14.2 Q24.5 13.2 26.8 14.5" stroke="#2E1A0E" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M21 19.5 Q20.4 21.2 20.8 21.8 Q21.5 22.4 22.2 21.8 Q22.6 21.2 21 19.5Z" fill="#D4A47A" opacity="0.5"/><path d="M18.2 23.2 Q21 24.8 23.8 23.2" stroke="#C0624A" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M18.5 23.2 Q21 23 23.5 23.2" stroke="#D4805A" stroke-width="0.6" fill="none"/><path d="M20.3 22.4 L21 23 L21.7 22.4" stroke="#D09070" stroke-width="0.5" fill="none" opacity="0.6"/><path d="M6 42 Q7 31 14.5 28.5 L21 30.5 L27.5 28.5 Q35 31 36 42Z" fill="#1E3A5F"/><path d="M17 28.5 L21 30.5 L25 28.5 L23.5 36 L18.5 36Z" fill="#F0F0F5"/><path d="M17 28.5 L21 30.5 L19.5 36" stroke="#D0D0DC" stroke-width="0.6" fill="none"/><path d="M25 28.5 L21 30.5 L22.5 36" stroke="#D0D0DC" stroke-width="0.6" fill="none"/><path d="M14.5 28.5 L17 28.5 L21 30.5" fill="#17304F"/><path d="M27.5 28.5 L25 28.5 L21 30.5" fill="#17304F"/></svg>';
-var QT_AVATAR_STYLE = "width:28px;height:28px;min-width:28px;border-radius:50%;background:#152236;display:flex;align-items:center;justify-content:center;flex-shrink:0;align-self:flex-end;overflow:hidden;border:1.5px solid rgba(75,143,224,0.3);";
+var QT_AVATAR_SVG = '<img src="data:image/jpeg;base64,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" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">';
+var QT_AVATAR_STYLE = "width:32px;height:32px;min-width:32px;border-radius:50%;background:#E8ECF2;display:flex;align-items:center;justify-content:center;flex-shrink:0;align-self:flex-end;overflow:hidden;border:2px solid rgba(75,143,224,0.4);box-shadow:0 1px 4px rgba(0,0,0,0.15);";
 
 var QT_KB = [
   {k:["hello","hi ","hey","good morning","good afternoon","howdy"],
