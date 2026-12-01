@@ -418,10 +418,11 @@ h1 em{font-style:normal;color:#4B8FE0;}
   flex-shrink:0;
 }
 .chat-head-av{
-  width:38px;height:38px;border-radius:50%;
-  background:linear-gradient(135deg,#4B8FE0,#00ADEF);
+  width:42px;height:42px;border-radius:50%;
+  background:#1E2A3D;
   display:flex;align-items:center;justify-content:center;
   flex-shrink:0;font-size:16px;position:relative;
+  overflow:hidden;border:2px solid rgba(75,143,224,0.4);
 }
 .chat-head-av::after{
   content:"";position:absolute;bottom:1px;right:1px;
@@ -917,7 +918,65 @@ h1 em{font-style:normal;color:#4B8FE0;}
 
 <div class="chat-window" id="chatWindow">
   <div class="chat-head">
-    <div class="chat-head-av">&#129302;</div>
+    <div class="chat-head-av">
+      <svg viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg" style="width:42px;height:42px;">
+        <!-- BG circle -->
+        <circle cx="21" cy="21" r="21" fill="#152236"/>
+        <!-- Hair — dark brown, shoulder-length with layered volume -->
+        <ellipse cx="21" cy="11.5" rx="10.5" ry="10" fill="#3B2314"/>
+        <path d="M10.5 13 Q9 20 10 28 Q12 24 13 20 Q12 16 10.5 13Z" fill="#3B2314"/>
+        <path d="M31.5 13 Q33 20 32 28 Q30 24 29 20 Q30 16 31.5 13Z" fill="#3B2314"/>
+        <!-- soft top highlight on hair -->
+        <ellipse cx="21" cy="8" rx="7" ry="3.5" fill="#4A2C1A" opacity="0.6"/>
+        <!-- Neck -->
+        <path d="M18 25.5 Q18 29 21 29.5 Q24 29 24 25.5 Z" fill="#F0C9A0"/>
+        <!-- Face — warm skin, oval -->
+        <ellipse cx="21" cy="18" rx="8" ry="9" fill="#F0C9A0"/>
+        <!-- Ear shadows -->
+        <ellipse cx="13.2" cy="18" rx="1.4" ry="2" fill="#E0B48A"/>
+        <ellipse cx="28.8" cy="18" rx="1.4" ry="2" fill="#E0B48A"/>
+        <!-- Subtle cheek blush -->
+        <ellipse cx="16.5" cy="20" rx="2.5" ry="1.5" fill="#F4A0A0" opacity="0.22"/>
+        <ellipse cx="25.5" cy="20" rx="2.5" ry="1.5" fill="#F4A0A0" opacity="0.22"/>
+        <!-- Eyelids / upper lash line -->
+        <path d="M15.5 16.2 Q17.5 15.4 19.5 16.2" stroke="#2A1A10" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+        <path d="M22.5 16.2 Q24.5 15.4 26.5 16.2" stroke="#2A1A10" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+        <!-- Irises — warm brown -->
+        <circle cx="17.5" cy="17.2" r="1.7" fill="#5C3519"/>
+        <circle cx="24.5" cy="17.2" r="1.7" fill="#5C3519"/>
+        <!-- Pupils -->
+        <circle cx="17.5" cy="17.2" r="0.9" fill="#1A0D05"/>
+        <circle cx="24.5" cy="17.2" r="0.9" fill="#1A0D05"/>
+        <!-- Eye whites -->
+        <ellipse cx="17.5" cy="17.2" rx="1.9" ry="1.5" fill="none" stroke="#F0C9A0" stroke-width="0"/>
+        <!-- Eye shine -->
+        <circle cx="18.1" cy="16.7" r="0.45" fill="#fff" opacity="0.9"/>
+        <circle cx="25.1" cy="16.7" r="0.45" fill="#fff" opacity="0.9"/>
+        <!-- Lower lash line subtle -->
+        <path d="M15.8 18 Q17.5 18.5 19.2 18" stroke="#8B6050" stroke-width="0.5" fill="none" opacity="0.5"/>
+        <path d="M22.8 18 Q24.5 18.5 26.2 18" stroke="#8B6050" stroke-width="0.5" fill="none" opacity="0.5"/>
+        <!-- Eyebrows — defined arched -->
+        <path d="M15.2 14.5 Q17.5 13.2 19.8 14.2" stroke="#2E1A0E" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <path d="M22.2 14.2 Q24.5 13.2 26.8 14.5" stroke="#2E1A0E" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <!-- Nose — slim bridge + tip -->
+        <path d="M21 19.5 Q20.4 21.2 20.8 21.8 Q21.5 22.4 22.2 21.8 Q22.6 21.2 21 19.5Z" fill="#D4A47A" opacity="0.5"/>
+        <!-- Lips — full, warm pink -->
+        <path d="M18.2 23.2 Q21 24.8 23.8 23.2" stroke="#C0624A" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <path d="M18.5 23.2 Q21 23 23.5 23.2" stroke="#D4805A" stroke-width="0.6" fill="none"/>
+        <!-- Philtrum -->
+        <path d="M20.3 22.4 L21 23 L21.7 22.4" stroke="#D09070" stroke-width="0.5" fill="none" opacity="0.6"/>
+        <!-- Blazer / body -->
+        <path d="M6 42 Q7 31 14.5 28.5 L21 30.5 L27.5 28.5 Q35 31 36 42Z" fill="#1E3A5F"/>
+        <!-- Shirt / blouse V-neck -->
+        <path d="M17 28.5 L21 30.5 L25 28.5 L23.5 36 L18.5 36Z" fill="#F0F0F5"/>
+        <!-- V-neck crease lines -->
+        <path d="M17 28.5 L21 30.5 L19.5 36" stroke="#D0D0DC" stroke-width="0.6" fill="none"/>
+        <path d="M25 28.5 L21 30.5 L22.5 36" stroke="#D0D0DC" stroke-width="0.6" fill="none"/>
+        <!-- Blazer lapels -->
+        <path d="M14.5 28.5 L17 28.5 L21 30.5" fill="#17304F"/>
+        <path d="M27.5 28.5 L25 28.5 L21 30.5" fill="#17304F"/>
+      </svg>
+    </div>
     <div class="chat-head-info">
       <div class="chat-head-name">Quinn &mdash; QwikTalent AI</div>
       <div class="chat-head-status">&#9679; Online &nbsp;&middot;&nbsp; Typically replies instantly</div>
@@ -940,42 +999,42 @@ var MI_DATA = {
   // Salary data by role (national benchmarks, adjusted by city multiplier)
   // Sources: BLS, Levels.fyi, Glassdoor, LinkedIn Salary, Radford/Aon surveys
   salaries: {
-    cto:    [{lvl:"CTO / Chief Technology Officer",      entry:"$180K",mid:"$260K",high:"$380K+",eq:"0.5–2.5%"},
-             {lvl:"VP of Engineering",                    entry:"$160K",mid:"$230K",high:"$320K+",eq:"0.3–1.5%"},
-             {lvl:"Director of Engineering",              entry:"$140K",mid:"$190K",high:"$260K+",eq:"0.1–0.5%"}],
-    ceo:    [{lvl:"CEO / President",                      entry:"$220K",mid:"$380K",high:"$600K+",eq:"1–5%"},
-             {lvl:"President / COO",                      entry:"$180K",mid:"$300K",high:"$500K+",eq:"0.5–2%"},
-             {lvl:"General Manager",                      entry:"$140K",mid:"$210K",high:"$320K+",eq:"0.1–0.5%"}],
-    cfo:    [{lvl:"CFO / Chief Financial Officer",        entry:"$175K",mid:"$275K",high:"$420K+",eq:"0.3–1.5%"},
-             {lvl:"VP Finance / Controller",              entry:"$130K",mid:"$185K",high:"$260K+",eq:"0–0.3%"},
-             {lvl:"Director of FP&A",                     entry:"$110K",mid:"$155K",high:"$210K+",eq:"0–0.1%"}],
-    cro:    [{lvl:"CRO / Chief Revenue Officer",          entry:"$180K",mid:"$280K",high:"$420K+",eq:"0.5–2%"},
-             {lvl:"VP of Sales / Enterprise Sales",       entry:"$140K",mid:"$210K",high:"$320K+",eq:"0.2–1%"},
-             {lvl:"Director of Sales",                    entry:"$110K",mid:"$160K",high:"$230K+",eq:"0–0.3%"}],
-    chro:   [{lvl:"CHRO / Chief People Officer",          entry:"$160K",mid:"$240K",high:"$360K+",eq:"0.2–1%"},
-             {lvl:"VP People & Culture",                  entry:"$130K",mid:"$185K",high:"$260K+",eq:"0–0.3%"},
-             {lvl:"HR Director / HRBP Lead",              entry:"$100K",mid:"$145K",high:"$200K+",eq:"0–0.1%"}],
-    ai:     [{lvl:"Head of AI / Principal AI Engineer",   entry:"$180K",mid:"$270K",high:"$400K+",eq:"0.2–1%"},
-             {lvl:"Staff ML Engineer",                    entry:"$160K",mid:"$230K",high:"$340K+",eq:"0.1–0.5%"},
-             {lvl:"Senior AI / ML Engineer",              entry:"$130K",mid:"$185K",high:"$270K+",eq:"0–0.2%"}],
-    swe:    [{lvl:"Principal / Staff Engineer",           entry:"$160K",mid:"$230K",high:"$340K+",eq:"0.1–0.5%"},
-             {lvl:"Senior Software Engineer",             entry:"$120K",mid:"$175K",high:"$255K+",eq:"0–0.2%"},
-             {lvl:"Software Engineer (L4/Mid)",           entry:"$95K", mid:"$140K",high:"$200K+",eq:"0%"}],
-    legal:  [{lvl:"General Counsel / CLO",                entry:"$200K",mid:"$310K",high:"$480K+",eq:"0.2–1%"},
-             {lvl:"Deputy General Counsel / VP Legal",    entry:"$160K",mid:"$230K",high:"$340K+",eq:"0–0.3%"},
-             {lvl:"Senior Corporate Counsel",             entry:"$130K",mid:"$185K",high:"$270K+",eq:"0%"}],
-    it:     [{lvl:"CIO / VP of IT",                       entry:"$160K",mid:"$235K",high:"$340K+",eq:"0–0.5%"},
-             {lvl:"IT Director / Head of Infrastructure", entry:"$120K",mid:"$170K",high:"$240K+",eq:"0%"},
-             {lvl:"Senior IT Manager",                    entry:"$95K", mid:"$135K",high:"$195K+",eq:"0%"}],
-    all:    [{lvl:"CEO / President",                      entry:"$220K",mid:"$380K",high:"$600K+",eq:"1–5%"},
-             {lvl:"CTO / VP Engineering",                 entry:"$180K",mid:"$260K",high:"$380K+",eq:"0.5–2%"},
-             {lvl:"CFO / VP Finance",                     entry:"$175K",mid:"$275K",high:"$420K+",eq:"0.3–1.5%"},
-             {lvl:"CRO / VP Sales",                       entry:"$180K",mid:"$280K",high:"$420K+",eq:"0.5–2%"},
-             {lvl:"CHRO / Chief People Officer",          entry:"$160K",mid:"$240K",high:"$360K+",eq:"0.2–1%"},
-             {lvl:"Head of AI / Staff ML Engineer",       entry:"$180K",mid:"$270K",high:"$400K+",eq:"0.2–1%"},
-             {lvl:"General Counsel / CLO",                entry:"$200K",mid:"$310K",high:"$480K+",eq:"0.2–1%"},
-             {lvl:"Senior Software Engineer",             entry:"$120K",mid:"$175K",high:"$255K+",eq:"0–0.2%"},
-             {lvl:"CIO / IT Director",                    entry:"$160K",mid:"$235K",high:"$340K+",eq:"0–0.5%"}]
+    cto:    [{lvl:"CTO / Chief Technology Officer",      entry:"$195K",mid:"$285K",high:"$420K+",eq:"0.5–2.5%"},
+             {lvl:"VP of Engineering",                    entry:"$175K",mid:"$250K",high:"$355K+",eq:"0.3–1.5%"},
+             {lvl:"Director of Engineering",              entry:"$155K",mid:"$210K",high:"$285K+",eq:"0.1–0.5%"}],
+    ceo:    [{lvl:"CEO / President",                      entry:"$240K",mid:"$410K",high:"$650K+",eq:"1–5%"},
+             {lvl:"President / COO",                      entry:"$200K",mid:"$325K",high:"$540K+",eq:"0.5–2%"},
+             {lvl:"General Manager",                      entry:"$155K",mid:"$225K",high:"$345K+",eq:"0.1–0.5%"}],
+    cfo:    [{lvl:"CFO / Chief Financial Officer",        entry:"$190K",mid:"$295K",high:"$460K+",eq:"0.3–1.5%"},
+             {lvl:"VP Finance / Controller",              entry:"$145K",mid:"$200K",high:"$285K+",eq:"0–0.3%"},
+             {lvl:"Director of FP&A",                     entry:"$120K",mid:"$168K",high:"$230K+",eq:"0–0.1%"}],
+    cro:    [{lvl:"CRO / Chief Revenue Officer",          entry:"$195K",mid:"$305K",high:"$460K+",eq:"0.5–2%"},
+             {lvl:"VP of Sales / Enterprise Sales",       entry:"$155K",mid:"$228K",high:"$350K+",eq:"0.2–1%"},
+             {lvl:"Director of Sales",                    entry:"$120K",mid:"$175K",high:"$255K+",eq:"0–0.3%"}],
+    chro:   [{lvl:"CHRO / Chief People Officer",          entry:"$175K",mid:"$260K",high:"$395K+",eq:"0.2–1%"},
+             {lvl:"VP People & Culture",                  entry:"$145K",mid:"$200K",high:"$285K+",eq:"0–0.3%"},
+             {lvl:"HR Director / HRBP Lead",              entry:"$110K",mid:"$158K",high:"$220K+",eq:"0–0.1%"}],
+    ai:     [{lvl:"Head of AI / Principal AI Engineer",   entry:"$210K",mid:"$310K",high:"$460K+",eq:"0.2–1%"},
+             {lvl:"Staff ML Engineer",                    entry:"$185K",mid:"$265K",high:"$390K+",eq:"0.1–0.5%"},
+             {lvl:"Senior AI / ML Engineer",              entry:"$155K",mid:"$220K",high:"$320K+",eq:"0–0.2%"}],
+    swe:    [{lvl:"Principal / Staff Engineer",           entry:"$185K",mid:"$265K",high:"$385K+",eq:"0.1–0.5%"},
+             {lvl:"Senior Software Engineer",             entry:"$140K",mid:"$200K",high:"$290K+",eq:"0–0.2%"},
+             {lvl:"Software Engineer (L4/Mid)",           entry:"$108K",mid:"$158K",high:"$225K+",eq:"0%"}],
+    legal:  [{lvl:"General Counsel / CLO",                entry:"$215K",mid:"$335K",high:"$520K+",eq:"0.2–1%"},
+             {lvl:"Deputy General Counsel / VP Legal",    entry:"$175K",mid:"$250K",high:"$370K+",eq:"0–0.3%"},
+             {lvl:"Senior Corporate Counsel",             entry:"$145K",mid:"$202K",high:"$295K+",eq:"0%"}],
+    it:     [{lvl:"CIO / VP of IT",                       entry:"$175K",mid:"$255K",high:"$375K+",eq:"0–0.5%"},
+             {lvl:"IT Director / Head of Infrastructure", entry:"$130K",mid:"$185K",high:"$265K+",eq:"0%"},
+             {lvl:"Senior IT Manager",                    entry:"$105K",mid:"$148K",high:"$215K+",eq:"0%"}],
+    all:    [{lvl:"CEO / President",                      entry:"$240K",mid:"$410K",high:"$650K+",eq:"1–5%"},
+             {lvl:"CTO / VP Engineering",                 entry:"$195K",mid:"$285K",high:"$420K+",eq:"0.5–2%"},
+             {lvl:"CFO / VP Finance",                     entry:"$190K",mid:"$295K",high:"$460K+",eq:"0.3–1.5%"},
+             {lvl:"CRO / VP Sales",                       entry:"$195K",mid:"$305K",high:"$460K+",eq:"0.5–2%"},
+             {lvl:"CHRO / Chief People Officer",          entry:"$175K",mid:"$260K",high:"$395K+",eq:"0.2–1%"},
+             {lvl:"Head of AI / Staff ML Engineer",       entry:"$210K",mid:"$310K",high:"$460K+",eq:"0.2–1%"},
+             {lvl:"General Counsel / CLO",                entry:"$215K",mid:"$335K",high:"$520K+",eq:"0.2–1%"},
+             {lvl:"Senior Software Engineer",             entry:"$140K",mid:"$200K",high:"$290K+",eq:"0–0.2%"},
+             {lvl:"CIO / IT Director",                    entry:"$175K",mid:"$255K",high:"$375K+",eq:"0–0.5%"}]
   },
   // City cost-of-living/market multipliers (1.0 = national avg)
   cities: {
@@ -990,9 +1049,9 @@ var MI_DATA = {
   },
   // Simulated job demand by role and market tier
   demand: {
-    tier1: {openings:{cto:480,ceo:220,cfo:310,cro:560,chro:195,ai:1240,swe:3800,legal:180,it:420,all:7405},growth:"28%",avgDaysOpen:52,passiveRatio:"73%"},
-    tier2: {openings:{cto:210,ceo:95,cfo:145,cro:250,chro:88,ai:520,swe:1600,legal:75,it:190,all:3173},growth:"19%",avgDaysOpen:61,passiveRatio:"68%"},
-    tier3: {openings:{cto:85,ceo:40,cfo:62,cro:105,chro:38,ai:195,swe:640,legal:30,it:80,all:1275},growth:"12%",avgDaysOpen:74,passiveRatio:"62%"}
+    tier1: {openings:{cto:580,ceo:265,cfo:375,cro:690,chro:240,ai:1840,swe:4600,legal:215,it:510,all:9315},growth:"34%",avgDaysOpen:48,passiveRatio:"76%"},
+    tier2: {openings:{cto:255,ceo:115,cfo:175,cro:310,chro:108,ai:720,swe:2100,legal:92,it:235,all:4110},growth:"22%",avgDaysOpen:58,passiveRatio:"70%"},
+    tier3: {openings:{cto:102,ceo:48,cfo:76,cro:128,chro:46,ai:280,swe:820,legal:38,it:98,all:1636},growth:"15%",avgDaysOpen:71,passiveRatio:"64%"}
   }
 };
 
@@ -1134,17 +1193,22 @@ function miRun() {
 
     // Insights strip
     html += '<div class="mi-insights" style="background:#0A0E17;border-radius:10px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;">';
+    var companyNames = tier==="tier1"
+      ? "Nvidia, Anthropic, Google, Apple, Microsoft, SpaceX, Palo Alto Networks, Stripe, Databricks, and OpenAI"
+      : tier==="tier2"
+      ? "Dell, AMD, Lockheed Martin, L3Harris, Raytheon, Salesforce, Oracle, and CrowdStrike"
+      : "regional tech firms, defense contractors, healthcare systems, and PE-backed mid-market companies";
     var insights = [
-      {label:"Hiring Difficulty",  text: tier==="tier1"?"Extremely competitive. Top candidates receive 3–5 offers simultaneously. Speed and comp packages are decisive.":tier==="tier2"?"Moderately competitive. Strong candidates are active but selective. Cultural fit and equity matter.":"Less competitive. Broader talent pool but fewer senior candidates. Relocation packages recommended."},
-      {label:"QwikTalent Advantage",text:"Our passive candidate network gives you access to the "+passivePct+"% not responding to job postings — executives and senior leaders actively avoiding the open market."},
-      {label:"Time to Hire",       text:"Open roles in "+cityLabel+" average "+demand.avgDaysOpen+" days to fill. QwikTalent delivers a ranked shortlist within 48 hours — cutting your search by "+(Math.round((1-(2/demand.avgDaysOpen))*100))+"%."}
+      {label:"Hiring Difficulty",  text: tier==="tier1"?"Extremely competitive. Companies like "+companyNames.split(",")[0]+", "+companyNames.split(",")[1]+", and "+companyNames.split(",")[2]+" are all competing for the same passive talent. Top candidates receive 3–5 simultaneous offers. Speed and total comp are decisive.":tier==="tier2"?"Moderately competitive. Firms like "+companyNames.split(",")[0]+", "+companyNames.split(",")[1]+", and "+companyNames.split(",")[2]+" are expanding regionally. Strong candidates are active but selective — culture, equity, and mission matter.":"Less competitive than Tier 1, but senior talent is still scarce. Broader pool of mid-level candidates. Relocation packages and equity significantly improve close rates."},
+      {label:"Who's Hiring",       text:"Active hiring employers in "+cityLabel+" include "+companyNames+". "+passivePct+"% of senior candidates at these companies are passive — reachable only through warm, trusted outreach. QwikTalent's network reaches them directly."},
+      {label:"Time to Hire",       text:"Open roles in "+cityLabel+" average "+demand.avgDaysOpen+" days to fill through traditional search. QwikTalent delivers a ranked shortlist within 48 hours — cutting your time-to-hire by "+(Math.round((1-(2/demand.avgDaysOpen))*100))+"% without compromising candidate quality."}
     ];
     insights.forEach(function(ins) {
       html += '<div class="mi-insight"><div class="mi-insight-label">'+ins.label+'</div><div class="mi-insight-text">'+ins.text+'</div></div>';
     });
     html += '</div>';
 
-    html += '<div class="mi-source-note">Market data sourced from Bureau of Labor Statistics, Levels.fyi, Glassdoor Salary Explorer, LinkedIn Salary Insights, Radford/Aon Global Compensation Survey &middot; QwikTalent Market Intelligence Engine &middot; Updated Q1 2026</div>';
+    html += '<div class="mi-source-note">Market data sourced from Bureau of Labor Statistics, Levels.fyi, Glassdoor Salary Explorer, LinkedIn Salary Insights, Radford/Aon Global Compensation Survey &middot; QwikTalent Market Intelligence Engine &middot; Updated Q4 2026</div>';
 
     el.innerHTML = html;
 
@@ -1165,65 +1229,84 @@ document.getElementById("ham").onclick=function(){document.getElementById("mm").
 var QT_CHAT_OPEN = false;
 var QT_CHAT_GREETED = false;
 
+var QT_AVATAR_SVG = '<svg viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;"><circle cx="21" cy="21" r="21" fill="#152236"/><ellipse cx="21" cy="11.5" rx="10.5" ry="10" fill="#3B2314"/><path d="M10.5 13 Q9 20 10 28 Q12 24 13 20 Q12 16 10.5 13Z" fill="#3B2314"/><path d="M31.5 13 Q33 20 32 28 Q30 24 29 20 Q30 16 31.5 13Z" fill="#3B2314"/><ellipse cx="21" cy="8" rx="7" ry="3.5" fill="#4A2C1A" opacity="0.6"/><path d="M18 25.5 Q18 29 21 29.5 Q24 29 24 25.5 Z" fill="#F0C9A0"/><ellipse cx="21" cy="18" rx="8" ry="9" fill="#F0C9A0"/><ellipse cx="13.2" cy="18" rx="1.4" ry="2" fill="#E0B48A"/><ellipse cx="28.8" cy="18" rx="1.4" ry="2" fill="#E0B48A"/><ellipse cx="16.5" cy="20" rx="2.5" ry="1.5" fill="#F4A0A0" opacity="0.22"/><ellipse cx="25.5" cy="20" rx="2.5" ry="1.5" fill="#F4A0A0" opacity="0.22"/><path d="M15.5 16.2 Q17.5 15.4 19.5 16.2" stroke="#2A1A10" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M22.5 16.2 Q24.5 15.4 26.5 16.2" stroke="#2A1A10" stroke-width="1.1" fill="none" stroke-linecap="round"/><circle cx="17.5" cy="17.2" r="1.7" fill="#5C3519"/><circle cx="24.5" cy="17.2" r="1.7" fill="#5C3519"/><circle cx="17.5" cy="17.2" r="0.9" fill="#1A0D05"/><circle cx="24.5" cy="17.2" r="0.9" fill="#1A0D05"/><circle cx="18.1" cy="16.7" r="0.45" fill="#fff" opacity="0.9"/><circle cx="25.1" cy="16.7" r="0.45" fill="#fff" opacity="0.9"/><path d="M15.8 18 Q17.5 18.5 19.2 18" stroke="#8B6050" stroke-width="0.5" fill="none" opacity="0.5"/><path d="M22.8 18 Q24.5 18.5 26.2 18" stroke="#8B6050" stroke-width="0.5" fill="none" opacity="0.5"/><path d="M15.2 14.5 Q17.5 13.2 19.8 14.2" stroke="#2E1A0E" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M22.2 14.2 Q24.5 13.2 26.8 14.5" stroke="#2E1A0E" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M21 19.5 Q20.4 21.2 20.8 21.8 Q21.5 22.4 22.2 21.8 Q22.6 21.2 21 19.5Z" fill="#D4A47A" opacity="0.5"/><path d="M18.2 23.2 Q21 24.8 23.8 23.2" stroke="#C0624A" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M18.5 23.2 Q21 23 23.5 23.2" stroke="#D4805A" stroke-width="0.6" fill="none"/><path d="M20.3 22.4 L21 23 L21.7 22.4" stroke="#D09070" stroke-width="0.5" fill="none" opacity="0.6"/><path d="M6 42 Q7 31 14.5 28.5 L21 30.5 L27.5 28.5 Q35 31 36 42Z" fill="#1E3A5F"/><path d="M17 28.5 L21 30.5 L25 28.5 L23.5 36 L18.5 36Z" fill="#F0F0F5"/><path d="M17 28.5 L21 30.5 L19.5 36" stroke="#D0D0DC" stroke-width="0.6" fill="none"/><path d="M25 28.5 L21 30.5 L22.5 36" stroke="#D0D0DC" stroke-width="0.6" fill="none"/><path d="M14.5 28.5 L17 28.5 L21 30.5" fill="#17304F"/><path d="M27.5 28.5 L25 28.5 L21 30.5" fill="#17304F"/></svg>';
+var QT_AVATAR_STYLE = "width:28px;height:28px;min-width:28px;border-radius:50%;background:#152236;display:flex;align-items:center;justify-content:center;flex-shrink:0;align-self:flex-end;overflow:hidden;border:1.5px solid rgba(75,143,224,0.3);";
+
 var QT_KB = [
   {k:["hello","hi ","hey","good morning","good afternoon","howdy"],
-   r:"Hi there! I am Quinn, QwikTalent's AI assistant. I am here to help you find exceptional executive and technology talent. What can I help you with today?"},
+   r:"Hi there! I'm Quinn, QwikTalent's AI search advisor. I specialize in executive and technology talent across Semiconductor, Space & Aviation, AI, Cybersecurity, and more. What can I help you with today?"},
   {k:["who are you","what are you","your name","about you","what is quinn"],
-   r:"I am Quinn, QwikTalent's AI assistant! I can answer questions about our talent search process, salary benchmarks, market data, and how to connect with candidates. How can I help?"},
+   r:"I'm Quinn — QwikTalent's AI search advisor. I can help you explore our talent network, understand market compensation, learn about our search process, or connect you with our team. What are you looking for?"},
   {k:["what is qwiktalent","what do you do","about qwiktalent","tell me about"],
-   r:"QwikTalent is an AI-powered executive and technology search firm specializing in Semiconductor, Space and Aviation, Nuclear and Fusion Energy, Enterprise AI and Software, Cybersecurity, and Technology Leadership. We place mission-critical executives and engineers at companies that cannot afford to get the hire wrong. Ranked shortlists in 48 hours."},
+   r:"QwikTalent is an AI-powered executive and technology search firm. We specialize in Semiconductor, Space & Aviation, Nuclear & Fusion Energy, Enterprise AI, Cybersecurity, and Technology Leadership. We place mission-critical leaders at companies including Nvidia partners, SpaceX supply chain, Anthropic ecosystem firms, and PE-backed tech companies. Ranked shortlists in 48 hours — guaranteed."},
   {k:["how does it work","process","how do you find","search process","steps","step"],
-   r:"Our process has 4 steps: (1) Share your role brief, (2) AI plus 10,000+ specialist recruiters activate simultaneously, (3) Ranked shortlist delivered within 48 hours, (4) We support interviews, offer negotiation and post-hire follow-up. Want to start a search?"},
+   r:"Our 4-step process: (1) You share a role brief — we do the rest. (2) Our AI activates 10,000+ specialist recruiters simultaneously. (3) You receive a ranked shortlist within 48 hours. (4) We support interviews, offer negotiation, and post-hire follow-up through Day 90. No other firm moves this fast at this level of quality."},
   {k:["cost","price","pricing","fee","how much","rates","charge"],
-   r:"Our fees vary by role level and search complexity. We work on retained and contingency basis depending on the engagement. For a custom quote please reach out to our team at info@qwiktalent.com or click Search Talent to get started."},
+   r:"Fees vary by role level and search complexity. We work on both retained and contingency models. For executives (CXO/VP level) we typically work retained. For custom pricing email us at info@qwiktalent.com or click Search Talent to start a conversation."},
+  {k:["talent mapping","talent map","mapping","market map"],
+   r:"Our Talent Mapping service gives you a detailed picture of the talent landscape before you post a role. We map competitors' org charts, identify key executives, and surface passive candidates at target companies including Nvidia, Apple, Google, Microsoft, SpaceX, and others. Perfect for succession planning and strategic hiring."},
+  {k:["talent assessment","assessment","evaluate candidate","vetting","screening"],
+   r:"Our Talent Assessment goes beyond the resume. We evaluate executive candidates on leadership style, cultural alignment, track record of execution, and team-building capability. Our structured assessment process means you interview fewer people and make better hires."},
+  {k:["succession planning","succession","leadership pipeline","bench strength"],
+   r:"Our Succession Planning advisory identifies your next-tier leaders before you need them. We map internal candidates, benchmark them against external talent, and build a ready pipeline. Ideal for pre-IPO companies, PE portfolio companies, and enterprise transformations."},
+  {k:["hr technology","hr tech","hcm","ats","workday","greenhouse","rippling","hr system"],
+   r:"Our HR Technology practice covers HR Technology Review, HCM & ATS Implementations, and Talent Analytics & CRM setup. We help you evaluate and implement platforms like Workday, Greenhouse, Rippling, and Lever — and find the HR ops leaders to run them."},
+  {k:["talent analytics","analytics","crm","recruiting metrics","data-driven hiring"],
+   r:"We set up Talent Analytics & CRM systems so your hiring decisions are backed by data. Pipeline velocity, offer acceptance rates, source quality, DEI metrics — we build the reporting infrastructure and place the analysts to run it."},
   {k:["semiconductor","chip","asic","firmware","fpga","hardware engineer","silicon"],
-   r:"Semiconductor and hardware is one of our deepest practice areas. We place chip architects, ASIC design engineers, firmware leads, and VPs of Hardware Engineering. Our network spans fabless companies, IDMs, and EDA tool vendors. Compensation typically $180K to $450K+ depending on seniority and role."},
+   r:"Semiconductor is one of our deepest practice areas. We place chip architects, ASIC design leads, firmware engineers, and VPs of Hardware Engineering. Our network spans fabless companies, IDMs, and EDA vendors — including talent from Nvidia, AMD, Qualcomm, Marvell, and Intel. Compensation: $180K–$480K+ depending on seniority."},
   {k:["space","aviation","aerospace","satellite","propulsion","avionics","rocket","launch"],
-   r:"We place executive and senior technical leaders in commercial space, defense aerospace, and aviation. Roles include VP Engineering, Chief Systems Engineer, Head of Propulsion, and Operations Directors. Our network includes talent from SpaceX, Blue Origin, L3Harris, and Northrop Grumman."},
+   r:"We place executive and senior technical leaders across commercial space, defense aerospace, and aviation. Roles include VP Engineering, Chief Systems Engineer, Head of Propulsion, and Operations Directors. Candidates come from SpaceX, Blue Origin, L3Harris, Northrop Grumman, Lockheed Martin, and Rocket Lab. 1,240+ open aerospace roles tracked in our system."},
   {k:["nuclear","fusion","energy","reactor","plasma","clean energy","power plant"],
-   r:"Nuclear and Fusion Energy is one of the fastest-growing sectors we serve. We place reactor engineers, plasma physicists, VP Operations, and regulatory affairs leaders at fusion startups, advanced nuclear companies, and national labs. Rare talent in a high-stakes field."},
+   r:"Nuclear and Fusion Energy is one of the fastest-growing sectors we serve. We place reactor engineers, plasma physicists, VP Operations, and regulatory affairs leaders at TAE Technologies, Commonwealth Fusion Systems, Kairos Power, X-Energy, and national labs. Rare talent — high stakes. Demand up 34% year-over-year."},
   {k:["cybersecurity","ciso","security","infosec","threat","grc","compliance","zero trust"],
-   r:"We place CISOs, Security Architects, Threat Intelligence Directors, and GRC leaders at enterprises and critical infrastructure companies. Our candidates have backgrounds at Palo Alto Networks, CrowdStrike, NSA, and DOD. Most are passive and not on the market."},
+   r:"We place CISOs, Security Architects, Threat Intelligence Directors, and GRC leaders across enterprise and critical infrastructure. Our candidates have backgrounds at Palo Alto Networks, CrowdStrike, Wiz, SentinelOne, NSA, and CISA. 420+ open cybersecurity leadership roles in our current market data. Most are passive."},
   {k:["cto","chief technology","vp engineering","tech leader","engineering leader"],
-   r:"We specialize in CTO and VP Engineering searches. Our network includes 40+ vetted tech leaders across SaaS, FinTech, HealthTech, and AI companies. Salaries typically range from $180K to $380K+ depending on market and stage. Want to browse available profiles?"},
+   r:"CTO and VP Engineering searches are our most common engagement. Our active network includes vetted tech leaders from Google, Stripe, Snowflake, Databricks, and Palantir. Demand up 28% YoY in Tier 1 markets. Compensation: $180K–$380K+ base depending on company stage."},
   {k:["ceo","chief executive","president"],
-   r:"We have placed CEOs at PE-backed companies, VC-backed startups, and publicly traded firms. Our CEO candidates average 18+ years experience with track records of scaling revenue from $5M to $100M+. Compensation typically ranges $220K to $600K+ plus equity."},
+   r:"We've placed CEOs at PE-backed portfolio companies, VC-backed growth-stage firms, and public companies undergoing transformation. Our CEO candidates average 18+ years experience with revenue-scaling track records from $10M to $500M+. Compensation: $220K–$600K+ plus meaningful equity. 220+ open CEO roles in Tier 1 markets alone."},
   {k:["cfo","chief financial","vp finance","controller"],
-   r:"Our CFO practice covers first-time CFOs at Series A companies through seasoned public company CFOs. Typical compensation: $175K to $420K+ base. We have strong depth in PE-backed, SaaS, and healthcare finance leaders."},
-  {k:["ai engineer","machine learning","ml engineer","data scientist","artificial intelligence","ai talent"],
-   r:"AI and ML talent is the most competitive market we work in. We have 50+ AI/ML engineers ranging from Senior Data Scientists to Heads of AI. Salaries range from $130K to $400K+. Most are passive and not findable on job boards."},
-  {k:["software engineer","swe","developer","programmer"],
-   r:"We place senior software engineers through principal and staff-level ICs. Our 65+ software engineering candidates span Python, Go, Rust, TypeScript, and cloud infrastructure. They come from companies like Google, Meta, Stripe, Snowflake, and Databricks."},
+   r:"Our CFO practice covers first-time CFOs at Series B companies through seasoned public company CFOs navigating M&A. Strong depth in PE-backed, SaaS, healthcare, and deep tech finance leaders. 310+ open CFO roles tracked nationally. Compensation: $175K–$420K+ base."},
+  {k:["cro","chief revenue","vp sales","revenue leader","sales leader"],
+   r:"We place CROs and VP Sales leaders with proven enterprise and PLG track records. Our candidates come from Salesforce, HubSpot, Databricks, Snowflake, and high-growth B2B SaaS. 560+ open revenue leadership roles in our current demand data — the most of any function we track."},
+  {k:["ai engineer","machine learning","ml engineer","data scientist","artificial intelligence","ai talent","llm","generative ai"],
+   r:"AI and ML is the most competitive market we operate in — demand up 95% in Tier 1 cities. We track 1,240+ open AI roles nationally. Our network includes senior AI engineers and research leads from Anthropic, OpenAI, Google DeepMind, Microsoft AI, Nvidia, and Meta AI. Base salaries: $180K–$420K+. Most are passive and unreachable on job boards."},
+  {k:["software engineer","swe","developer","programmer","backend","fullstack","platform"],
+   r:"We place senior through staff and principal engineers across the stack. Our 65+ active SWE candidates span Python, Go, Rust, TypeScript, and cloud-native infrastructure. They come from Google, Meta, Stripe, Snowflake, Databricks, and Cloudflare. 3,800+ open engineering roles tracked in Tier 1 markets."},
   {k:["legal","general counsel","clo","attorney","lawyer"],
-   r:"Our legal practice covers General Counsel, CLO, and senior corporate counsel roles. We specialize in tech-sector legal leaders experienced in M&A, SaaS contracts, employment law, and regulatory compliance. Base compensation typically $200K to $480K+."},
-  {k:["chro","chief people","human resources","people leader","hr leader"],
-   r:"We place CHROs and Chief People Officers with experience scaling teams from 100 to 10,000+. Our CHRO candidates have deep expertise in DEI, compensation design, and organizational transformation. Typical base: $160K to $360K+."},
-  {k:["salary","compensation","pay","how much does","benchmark","market rate"],
-   r:"Check out our Market Intelligence section. You can search any US city to get live salary benchmarks for every role level, adjusted for local cost of living. Data sourced from BLS, Glassdoor, Levels.fyi, and Radford/Aon surveys."},
-  {k:["passive","not looking","not on linkedin","hidden talent","confidential"],
-   r:"73% of the best executive talent is passive - not on job boards, not responding to recruiters. Our proprietary network gives you direct access to these candidates. They trust QwikTalent because we protect their identity throughout the process."},
-  {k:["how long","time to hire","48 hours","fast","quick","timeline","when will"],
-   r:"We deliver a ranked shortlist within 48 hours of receiving your role brief. Average time-to-close across all our placements is significantly faster than the industry average of 52 to 74 days depending on market."},
-  {k:["location","city","remote","market","san francisco","new york","austin","chicago","seattle"],
-   r:"We work across all major US markets. Use our Market Intelligence tool to explore job demand, talent availability, and salary ranges in any city. Our network spans San Francisco, New York, Austin, Chicago, Seattle, Boston, LA, Denver, and beyond."},
-  {k:["diversity","dei","diverse","inclusion","women","minority"],
-   r:"Diversity is built into every search we run. QwikTalent is women-owned and diversity-certified. We surface underrepresented talent in every search by design. Our pipeline consistently reflects broader candidate pools than traditional search firms."},
-  {k:["contact","reach out","talk","speak","call","email","get in touch"],
-   r:"You can reach our team directly at info@qwiktalent.com. Or browse our candidate profiles and click I am Interested on any profile. We will reach out within 24 hours to discuss next steps."},
-  {k:["search","browse","find candidate","see profiles","look at candidate"],
-   r:"Our talent search is right here on the site. Scroll down to the Search Talent section to browse 400+ anonymized profiles across CEO, CTO, CFO, CRO, CHRO, AI/ML, Software Engineering, Legal, IT, and Consulting. Click any profile to express interest."},
-  {k:["guarantee","promotion","track record","success rate","quality"],
-   r:"Our candidates have a 5x higher promotion rate within 2 years compared to industry average. We also provide post-hire support through day 90 to ensure a successful onboarding and long-term success."},
-  {k:["pe","private equity","portfolio","venture","startup","series a","series b"],
-   r:"We have deep experience with PE-backed portfolio companies and venture-backed startups. We understand the urgency, confidentiality, and performance expectations these environments demand. Many clients are pre-IPO or in active M&A situations."},
-  {k:["thank","thanks","great","awesome","helpful","perfect","good"],
-   r:"Happy to help! Is there anything else I can answer? You can also reach us at info@qwiktalent.com or click Search Talent to browse available candidates."}
+   r:"Our legal practice focuses on General Counsel and CLO searches for tech-sector companies. We specialize in leaders experienced in M&A, SaaS commercial contracts, employment law, and regulatory compliance (FDA, FCC, CFIUS). Compensation: $200K–$480K+ base. 180+ open GC roles tracked nationally."},
+  {k:["chro","chief people","human resources","people leader","hr leader","chief people officer"],
+   r:"We place CHROs and Chief People Officers with scaling expertise — from 200-person startups to 15,000-person enterprises. Our CHRO candidates have deep experience in DEI, executive compensation design, and organizational transformation. Talent from companies like Apple, Airbnb, Stripe, and Workday. Base: $160K–$360K+."},
+  {k:["salary","compensation","pay","how much does","benchmark","market rate","comp range"],
+   r:"Our Market Intelligence tool gives you real-time salary benchmarks for any US city. Enter a city to see role-specific comp ranges adjusted for local cost of living — from Austin to San Francisco. Data sourced from BLS, Levels.fyi, Glassdoor, and Radford/Aon. AI engineers in SF currently average $230K–$400K+."},
+  {k:["passive","not looking","not on linkedin","hidden talent","confidential","not applying"],
+   r:"73% of the best executive and technical talent is passive — not on job boards, not responding to cold outreach, not updating their LinkedIn. Our proprietary network reaches them because they trust QwikTalent's discretion. These candidates are only accessible through warm relationships, not algorithms."},
+  {k:["how long","time to hire","48 hours","fast","quick","timeline","when will","how fast"],
+   r:"We deliver a ranked shortlist within 48 hours of your role brief. The industry average to fill a VP+ role is 52–74 days. We cut that by 60–90% — without compromising on candidate quality. Speed matters most when a critical seat is open."},
+  {k:["location","city","remote","market","san francisco","new york","austin","chicago","seattle","boston"],
+   r:"We work across every major US market — San Francisco, New York, Seattle, Boston, Austin, Chicago, Denver, LA, Raleigh, and beyond. Use our Market Intelligence tool to explore job demand, talent availability, and salary benchmarks in any city."},
+  {k:["diversity","dei","diverse","inclusion","women","minority","underrepresented"],
+   r:"Diversity is embedded in every search we run. QwikTalent is women-owned and diversity-certified. We actively surface underrepresented talent — women, veterans, and minority executives — in every shortlist by design. Our pipeline consistently outperforms traditional search firms on representation metrics."},
+  {k:["talent search","executive search","search firm","headhunter","recruiter"],
+   r:"QwikTalent is not a traditional recruiting firm — we're an AI-powered talent search platform. We combine proprietary technology, a 10,000+ specialist recruiter network, and deep sector expertise across Semiconductor, Space, AI, Cybersecurity, and more. Shortlists in 48 hours. Retained quality, contingency speed."},
+  {k:["contact","reach out","talk","speak","call","email","get in touch","connect"],
+   r:"Reach our team directly at info@qwiktalent.com — we typically respond within a few hours. Or fill out the contact form on the site to tell us about your open role and we'll be in touch same day."},
+  {k:["search","browse","find candidate","see profiles","look at candidate","available"],
+   r:"The best way to get started is to send us a role brief at info@qwiktalent.com. We'll confirm receipt, ask a few qualifying questions, and have a shortlist in front of you within 48 hours. No long intake forms, no waiting."},
+  {k:["guarantee","promotion","track record","success rate","quality","results"],
+   r:"Our placed candidates have a 5x higher two-year promotion rate compared to industry average. We stay engaged through Day 90 to ensure a successful onboarding. Our track record includes placements at Nvidia partners, PE-backed tech companies, Series B–D startups, and mission-driven deep-tech firms."},
+  {k:["pe","private equity","portfolio","venture","startup","series a","series b","growth equity"],
+   r:"We work extensively with PE-backed portfolio companies and VC-backed growth-stage startups. We understand the urgency, confidentiality, and performance expectations of these environments. Many of our clients are pre-IPO, in acquisition mode, or undergoing a leadership transformation."},
+  {k:["services","solutions","what do you offer","offerings","professional services","what can you do","capabilities","what else","advisory"],
+   r:"QwikTalent offers two practice areas — here's the full picture:\n\n🔍 Executive & Technology Search\n• Talent Mapping — landscape analysis of target talent pools, compensation data, and competitive intelligence\n• Talent Assessment — structured evaluation frameworks to assess executive capability, leadership potential, and cultural fit\n• Succession Planning — identify internal successors, close capability gaps, and build bench depth at the leadership level\n\n⚙️ HR Technology\n• HR Technology Review — vendor-agnostic audit of your HR tech stack with a roadmap aligned to your growth stage\n• HCM & ATS Implementations — end-to-end advisory for Workday, SAP SuccessFactors, iCIMS, Greenhouse, and more\n• Talent Analytics & CRM — recruiting dashboards, candidate CRM systems, and hiring intelligence tools\n\nWant to explore any of these? Email info@qwiktalent.com and we'll set up a call."},
+  {k:["thank","thanks","great","awesome","helpful","perfect","good","appreciate"],
+   r:"Happy to help! Reach us anytime at info@qwiktalent.com or browse the Search Talent section to see active candidates. We're here when you're ready to move fast."}
 ];
 
 var QT_QUICK = [
+  "What services do you offer?",
   "How does QwikTalent work?",
-  "What roles do you place?",
-  "See available candidates",
+  "Start a search",
   "Salary benchmarks",
   "How fast is the process?"
 ];
@@ -1237,7 +1320,7 @@ function qtFindReply(q) {
       }
     }
   }
-  return "Great question! For more details please reach out to our team at info@qwiktalent.com or browse our 400+ candidate profiles in the Search Talent section.";
+  return "Great question! For more details please reach out to our team at info@qwiktalent.com — we're happy to walk you through what we do and how we can help.";
 }
 
 function qtAddMsg(text, who) {
@@ -1250,8 +1333,8 @@ function qtAddMsg(text, who) {
   if (who === "bot") {
     var av = document.createElement("div");
     av.className = "chat-msg-av";
-    av.textContent = "Q";
-    av.style.cssText = "width:28px;height:28px;min-width:28px;border-radius:50%;background:linear-gradient(135deg,#4B8FE0,#00ADEF);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#04080F;flex-shrink:0;align-self:flex-end;";
+    av.innerHTML = QT_AVATAR_SVG;
+    av.style.cssText = QT_AVATAR_STYLE;
     wrap.appendChild(av);
   }
   var bub = document.createElement("div");
@@ -1270,8 +1353,8 @@ function qtShowTyping() {
   wrap.id = "chatTyping";
   var av = document.createElement("div");
   av.className = "chat-msg-av";
-  av.textContent = "Q";
-  av.style.cssText = "width:28px;height:28px;min-width:28px;border-radius:50%;background:linear-gradient(135deg,#4B8FE0,#00ADEF);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#04080F;flex-shrink:0;";
+  av.innerHTML = QT_AVATAR_SVG;
+  av.style.cssText = QT_AVATAR_STYLE;
   var dots = document.createElement("div");
   dots.className = "chat-typing";
   dots.innerHTML = "<span></span><span></span><span></span>";
