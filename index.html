@@ -262,6 +262,60 @@ h1 em{font-style:normal;color:#4B8FE0;}
 @media(max-width:900px){.mi-stats-row{grid-template-columns:repeat(2,1fr);}.mi-grid{grid-template-columns:1fr;}.mi-insights{grid-template-columns:1fr;}}
 @media(max-width:640px){.mi-sec{padding-left:20px;padding-right:20px;}.mi-search-row{flex-direction:column;}.mi-btn{width:100%;}}
 
+/* MI extras — top companies, work mode, perks */
+.mi-companies-card{background:#fff;border:1.5px solid #E2E6F0;border-radius:10px;padding:24px;}
+.mi-companies-title{font-size:15px;font-weight:700;color:#0A0E17;margin-bottom:18px;display:flex;align-items:center;gap:8px;}
+.mi-companies-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+.mi-co{background:#F7F8FC;border:1.5px solid #E8EAF2;border-radius:8px;padding:12px 10px;text-align:center;transition:border-color .15s,transform .15s;}
+.mi-co:hover{border-color:#4B8FE0;transform:translateY(-2px);}
+.mi-co-name{font-size:11px;font-weight:700;color:#0A0E17;line-height:1.3;margin-bottom:3px;}
+.mi-co-sector{font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;font-size:9px;color:#9BA3BC;letter-spacing:.05em;text-transform:uppercase;}
+.mi-co-badge{display:inline-block;margin-top:5px;font-size:8px;font-weight:700;padding:2px 5px;border-radius:3px;letter-spacing:.05em;}
+.mi-co-badge.hot{background:rgba(231,76,60,.1);color:#C0392B;border:1px solid rgba(231,76,60,.2);}
+.mi-co-badge.active{background:rgba(75,143,224,.1);color:#3578CC;border:1px solid rgba(75,143,224,.2);}
+.mi-co-badge.scale{background:rgba(0,174,239,.1);color:#007BAC;border:1px solid rgba(0,174,239,.2);}
+/* work mode donut */
+.mi-workmode-card{background:#fff;border:1.5px solid #E2E6F0;border-radius:10px;padding:24px;}
+.mi-workmode-title{font-size:15px;font-weight:700;color:#0A0E17;margin-bottom:18px;display:flex;align-items:center;gap:8px;}
+.mi-workmode-inner{display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:center;}
+.mi-donut-wrap{position:relative;width:120px;height:120px;flex-shrink:0;}
+.mi-donut-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;}
+.mi-donut-pct{font-size:22px;font-weight:800;color:#0A0E17;letter-spacing:-1px;line-height:1;}
+.mi-donut-sub{font-size:9px;color:#9BA3BC;letter-spacing:.08em;text-transform:uppercase;margin-top:2px;}
+.mi-workmode-legend{display:flex;flex-direction:column;gap:10px;}
+.mi-wm-row{display:flex;align-items:center;gap:10px;}
+.mi-wm-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.mi-wm-label{font-size:13px;color:#2D3448;font-weight:500;flex:1;}
+.mi-wm-pct{font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;font-size:12px;font-weight:700;color:#0A0E17;}
+/* perks card */
+.mi-perks-card{background:#fff;border:1.5px solid #E2E6F0;border-radius:10px;padding:24px;}
+.mi-perks-title{font-size:15px;font-weight:700;color:#0A0E17;margin-bottom:18px;display:flex;align-items:center;gap:8px;}
+.mi-perks-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.mi-perk{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:7px;background:#F7F8FC;border:1px solid #E8EAF2;}
+.mi-perk-icon{font-size:16px;flex-shrink:0;}
+.mi-perk-label{font-size:12px;font-weight:600;color:#2D3448;flex:1;}
+.mi-perk-pct{font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;font-size:11px;font-weight:700;color:#4B8FE0;}
+/* freeform role search */
+.mi-role-wrap{position:relative;flex:1;min-width:220px;}
+.mi-role-input{
+  width:100%;padding:14px 16px 14px 40px;font-size:14px;font-family:inherit;
+  border:2px solid #C8CEDF;border-radius:8px;outline:none;color:#0A0E17;background:#fff;
+  transition:border-color .2s,box-shadow .2s;
+}
+.mi-role-input:focus{border-color:#4B8FE0;box-shadow:0 0 0 3px rgba(75,143,224,.1);}
+.mi-role-dropdown{
+  position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:200;
+  background:#fff;border:1.5px solid #C8CEDF;border-radius:8px;
+  box-shadow:0 8px 24px rgba(0,0,0,.12);max-height:260px;overflow-y:auto;
+  display:none;
+}
+.mi-role-dropdown.open{display:block;}
+.mi-role-opt{padding:10px 16px;font-size:13px;color:#2D3448;cursor:pointer;transition:background .1s;}
+.mi-role-opt:hover,.mi-role-opt.active{background:#EEF4FF;color:#3578CC;}
+.mi-role-opt-group{padding:6px 16px 2px;font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#9BA3BC;font-weight:700;}
+@media(max-width:900px){.mi-companies-grid{grid-template-columns:repeat(3,1fr);}.mi-workmode-inner{grid-template-columns:1fr;}.mi-perks-grid{grid-template-columns:1fr;}}
+@media(max-width:640px){.mi-companies-grid{grid-template-columns:repeat(2,1fr);}}
+
 /* REVIEWS */
 .rev-sec{background:#0A0E17;padding:88px 48px;}
 .rev-sec > *{max-width:1200px;margin-left:auto;margin-right:auto;}
@@ -435,12 +489,16 @@ h1 em{font-style:normal;color:#4B8FE0;}
 .chat-head-close{background:none;border:none;color:rgba(255,255,255,0.4);cursor:pointer;padding:4px;font-size:18px;line-height:1;transition:color .2s;}
 .chat-head-close:hover{color:#fff;}
 .chat-msgs{
-  flex:1;overflow-y:auto;padding:16px;
+  flex:1;overflow-y:scroll;padding:16px;
   display:flex;flex-direction:column;gap:10px;
   min-height:0;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(75,143,224,0.45) rgba(255,255,255,0.06);
 }
-.chat-msgs::-webkit-scrollbar{width:3px;}
-.chat-msgs::-webkit-scrollbar-thumb{background:rgba(75,143,224,0.25);border-radius:2px;}
+.chat-msgs::-webkit-scrollbar{width:5px;}
+.chat-msgs::-webkit-scrollbar-track{background:rgba(255,255,255,0.04);border-radius:3px;}
+.chat-msgs::-webkit-scrollbar-thumb{background:rgba(75,143,224,0.45);border-radius:3px;}
+.chat-msgs::-webkit-scrollbar-thumb:hover{background:rgba(75,143,224,0.7);}
 .chat-msg{display:flex;align-items:flex-end;gap:8px;max-width:100%;}
 .chat-msg.bot{flex-direction:row;}
 .chat-msg.user{flex-direction:row-reverse;}
@@ -799,18 +857,57 @@ h1 em{font-style:normal;color:#4B8FE0;}
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);"><circle cx="11" cy="11" r="7" stroke="#9BA3BC" stroke-width="1.5"/><path d="M20 20l-3-3" stroke="#9BA3BC" stroke-width="1.5" stroke-linecap="round"/></svg>
       <input id="mi-city" type="text" placeholder="Enter city or metro area... e.g. San Francisco, Austin, New York"/>
     </div>
-    <select id="mi-role" class="mi-select">
-      <option value="all">All Roles</option>
-      <option value="cto">CTO / VP Engineering</option>
-      <option value="ceo">CEO / President</option>
-      <option value="cfo">CFO / VP Finance</option>
-      <option value="cro">CRO / VP Sales</option>
-      <option value="chro">CHRO / Chief People Officer</option>
-      <option value="ai">AI / ML Engineer</option>
-      <option value="swe">Software Engineer</option>
-      <option value="legal">General Counsel / CLO</option>
-      <option value="it">CIO / IT Director</option>
-    </select>
+    <div class="mi-role-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);z-index:1;pointer-events:none;"><circle cx="11" cy="11" r="7" stroke="#9BA3BC" stroke-width="1.5"/><path d="M20 20l-3-3" stroke="#9BA3BC" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <input id="mi-role-input" class="mi-role-input" placeholder="Search or select a role..." autocomplete="off" value="All Roles"/>
+      <input type="hidden" id="mi-role" value="all"/>
+      <div id="mi-role-dropdown" class="mi-role-dropdown">
+        <div class="mi-role-opt-group">── All Markets ──</div>
+        <div class="mi-role-opt" data-val="all">All Roles</div>
+        <div class="mi-role-opt-group">── Executive Leadership ──</div>
+        <div class="mi-role-opt" data-val="ceo">CEO / President</div>
+        <div class="mi-role-opt" data-val="cto">CTO / VP Engineering</div>
+        <div class="mi-role-opt" data-val="cfo">CFO / VP Finance</div>
+        <div class="mi-role-opt" data-val="cro">CRO / VP Sales</div>
+        <div class="mi-role-opt" data-val="chro">CHRO / Chief People Officer</div>
+        <div class="mi-role-opt" data-val="legal">General Counsel / CLO</div>
+        <div class="mi-role-opt-group">── AI &amp; Software ──</div>
+        <div class="mi-role-opt" data-val="ai">Head of AI / Principal AI Engineer</div>
+        <div class="mi-role-opt" data-val="ai">Staff ML Engineer</div>
+        <div class="mi-role-opt" data-val="ai">Applied AI Scientist</div>
+        <div class="mi-role-opt" data-val="swe">Principal / Staff Engineer</div>
+        <div class="mi-role-opt" data-val="swe">Senior Software Engineer</div>
+        <div class="mi-role-opt" data-val="swe">Platform / Infrastructure Engineer</div>
+        <div class="mi-role-opt-group">── Semiconductor &amp; Hardware ──</div>
+        <div class="mi-role-opt" data-val="cto">VP Silicon / Hardware Engineering</div>
+        <div class="mi-role-opt" data-val="swe">ASIC / VLSI Design Engineer</div>
+        <div class="mi-role-opt" data-val="swe">Firmware Engineer</div>
+        <div class="mi-role-opt" data-val="swe">Physical Design Engineer</div>
+        <div class="mi-role-opt" data-val="swe">Process Integration Engineer</div>
+        <div class="mi-role-opt-group">── Space &amp; Aviation ──</div>
+        <div class="mi-role-opt" data-val="cto">VP / Director of Systems Engineering</div>
+        <div class="mi-role-opt" data-val="swe">Avionics / Flight Software Engineer</div>
+        <div class="mi-role-opt" data-val="swe">GNC / Propulsion Engineer</div>
+        <div class="mi-role-opt" data-val="swe">Mission Systems Architect</div>
+        <div class="mi-role-opt" data-val="swe">Satellite Systems Engineer</div>
+        <div class="mi-role-opt-group">── Nuclear &amp; Fusion Energy ──</div>
+        <div class="mi-role-opt" data-val="cto">Chief Nuclear Officer / VP Reactor Design</div>
+        <div class="mi-role-opt" data-val="swe">Nuclear / Plasma Physicist</div>
+        <div class="mi-role-opt" data-val="swe">Reactor / Core Design Engineer</div>
+        <div class="mi-role-opt" data-val="swe">I&amp;C Systems Engineer</div>
+        <div class="mi-role-opt-group">── Cybersecurity ──</div>
+        <div class="mi-role-opt" data-val="it">CISO / Chief Security Officer</div>
+        <div class="mi-role-opt" data-val="it">VP Security Engineering</div>
+        <div class="mi-role-opt" data-val="swe">Security Architect</div>
+        <div class="mi-role-opt" data-val="swe">Red Team / Penetration Tester</div>
+        <div class="mi-role-opt" data-val="swe">Cloud Security Engineer</div>
+        <div class="mi-role-opt-group">── IT &amp; Infrastructure ──</div>
+        <div class="mi-role-opt" data-val="it">CIO / VP of IT</div>
+        <div class="mi-role-opt" data-val="it">IT Director / Head of Infrastructure</div>
+        <div class="mi-role-opt" data-val="it">DevOps / SRE Lead</div>
+        <div class="mi-role-opt" data-val="it">Cloud Architect (AWS / Azure / GCP)</div>
+      </div>
+    </div>
     <button id="mi-btn" class="mi-btn">Analyze Market &rarr;</button>
   </div>
 
@@ -1052,6 +1149,78 @@ var MI_DATA = {
     tier1: {openings:{cto:580,ceo:265,cfo:375,cro:690,chro:240,ai:1840,swe:4600,legal:215,it:510,all:9315},growth:"34%",avgDaysOpen:48,passiveRatio:"76%"},
     tier2: {openings:{cto:255,ceo:115,cfo:175,cro:310,chro:108,ai:720,swe:2100,legal:92,it:235,all:4110},growth:"22%",avgDaysOpen:58,passiveRatio:"70%"},
     tier3: {openings:{cto:102,ceo:48,cfo:76,cro:128,chro:46,ai:280,swe:820,legal:38,it:98,all:1636},growth:"15%",avgDaysOpen:71,passiveRatio:"64%"}
+  },
+  // Top hiring companies by tier (name, sector, badge)
+  topCompanies: {
+    tier1: [
+      {n:"Nvidia",        s:"Semiconductors", b:"hot"},
+      {n:"Anthropic",     s:"Enterprise AI",  b:"hot"},
+      {n:"OpenAI",        s:"Enterprise AI",  b:"hot"},
+      {n:"SpaceX",        s:"Space & Aviation",b:"active"},
+      {n:"Palo Alto Ntwks",s:"Cybersecurity", b:"active"},
+      {n:"Google",        s:"Cloud / AI",     b:"active"},
+      {n:"Databricks",    s:"Data & AI",      b:"scale"},
+      {n:"Stripe",        s:"Fintech",        b:"scale"},
+      {n:"Microsoft",     s:"Cloud / AI",     b:"active"},
+      {n:"Apple",         s:"Hardware / SW",  b:"active"}
+    ],
+    tier2: [
+      {n:"Lockheed Martin",s:"Defense",       b:"active"},
+      {n:"L3Harris",      s:"Defense Tech",   b:"active"},
+      {n:"Raytheon RTX",  s:"Aerospace",      b:"active"},
+      {n:"Dell Technologies",s:"Enterprise IT",b:"scale"},
+      {n:"AMD",           s:"Semiconductors", b:"hot"},
+      {n:"CrowdStrike",   s:"Cybersecurity",  b:"hot"},
+      {n:"Salesforce",    s:"SaaS / CRM",     b:"scale"},
+      {n:"Oracle",        s:"Cloud / ERP",    b:"scale"},
+      {n:"CACI Intl",     s:"Gov't Tech",     b:"active"},
+      {n:"Booz Allen",    s:"Consulting",     b:"active"}
+    ],
+    tier3: [
+      {n:"SAIC",          s:"Gov't IT",       b:"active"},
+      {n:"Leidos",        s:"Defense Tech",   b:"active"},
+      {n:"Parsons Corp",  s:"Critical Infra", b:"active"},
+      {n:"Hexcel",        s:"Aero Materials", b:"scale"},
+      {n:"Teledyne",      s:"Instruments",    b:"scale"},
+      {n:"Kimley-Horn",   s:"Engineering",    b:"active"},
+      {n:"Waystar",       s:"Health Tech",    b:"hot"},
+      {n:"CEVA Logistics",s:"Supply Chain",   b:"scale"},
+      {n:"Clearfield",    s:"Fiber / Net",    b:"scale"},
+      {n:"Paladin Labs",  s:"PE-backed Tech", b:"active"}
+    ]
+  },
+  // Work mode split by tier (% remote / hybrid / in-office)
+  workMode: {
+    tier1: {remote:38, hybrid:48, office:14},
+    tier2: {remote:28, hybrid:52, office:20},
+    tier3: {remote:18, hybrid:44, office:38}
+  },
+  // Top perks employees want (Glassdoor/LinkedIn data, 2026)
+  perks: {
+    tier1: [
+      {icon:"🧠",label:"Mental Health Coverage",  pct:"87%"},
+      {icon:"🏠",label:"Flexible Remote Work",    pct:"84%"},
+      {icon:"📈",label:"Equity / RSUs",           pct:"81%"},
+      {icon:"🎓",label:"L&D / Learning Budget",   pct:"74%"},
+      {icon:"🏥",label:"Comprehensive Healthcare", pct:"71%"},
+      {icon:"🍼",label:"Parental Leave (20+ wks)", pct:"68%"}
+    ],
+    tier2: [
+      {icon:"💰",label:"Performance Bonus",       pct:"82%"},
+      {icon:"🏠",label:"Hybrid Flexibility",      pct:"79%"},
+      {icon:"🏥",label:"Full Medical / Dental",   pct:"76%"},
+      {icon:"🎓",label:"Tuition Reimbursement",   pct:"68%"},
+      {icon:"🧠",label:"Mental Health Benefits",  pct:"65%"},
+      {icon:"📈",label:"401k Match (6%+)",        pct:"63%"}
+    ],
+    tier3: [
+      {icon:"💰",label:"Competitive Base Salary", pct:"88%"},
+      {icon:"🏥",label:"Healthcare Coverage",     pct:"83%"},
+      {icon:"🏠",label:"Remote / Hybrid Option",  pct:"72%"},
+      {icon:"🚗",label:"Vehicle Allowance",       pct:"58%"},
+      {icon:"🎓",label:"Professional Development",pct:"55%"},
+      {icon:"💼",label:"Signing Bonus",           pct:"52%"}
+    ]
   }
 };
 
@@ -1208,6 +1377,56 @@ function miRun() {
     });
     html += '</div>';
 
+    // ── Top Hiring Companies ──────────────────────────────────────────────────
+    var cos = MI_DATA.topCompanies[tier];
+    html += '<div class="mi-companies-card">';
+    html += '<div class="mi-companies-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 21V7l9-4 9 4v14" stroke="#4B8FE0" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="#4B8FE0" stroke-width="1.5"/><path d="M9 10h.01M15 10h.01M9 14h.01M15 14h.01" stroke="#4B8FE0" stroke-width="1.5" stroke-linecap="round"/></svg>Top Hiring Companies &mdash; '+cityLabel+' Area</div>';
+    html += '<div class="mi-companies-grid">';
+    cos.forEach(function(c) {
+      html += '<div class="mi-co"><div class="mi-co-name">'+c.n+'</div><div class="mi-co-sector">'+c.s+'</div><span class="mi-co-badge '+c.b+'">'+(c.b==="hot"?"🔥 HOT":c.b==="active"?"✅ ACTIVE":"📈 SCALING")+'</span></div>';
+    });
+    html += '</div>';
+    html += '<div style="margin-top:12px;font-size:11px;color:#9BA3BC;">Representative employers actively recruiting in '+cityLabel+'. '+passivePct+'% of their senior hires are sourced passively — only reachable through targeted outreach.</div>';
+    html += '</div>';
+
+    // ── Work Mode Split ───────────────────────────────────────────────────────
+    var wm = MI_DATA.workMode[tier];
+    var wmDominant = wm.hybrid >= wm.remote && wm.hybrid >= wm.office ? "Hybrid" : wm.remote > wm.office ? "Remote-First" : "In-Office";
+    // SVG donut (remote=blue, hybrid=indigo, office=gray)
+    var donutR = 48, donutCX = 60, donutCY = 60, donutCircum = 2*Math.PI*donutR;
+    function donutSlice(pct, offset, color) {
+      var len = donutCircum * pct / 100;
+      return '<circle cx="'+donutCX+'" cy="'+donutCY+'" r="'+donutR+'" fill="none" stroke="'+color+'" stroke-width="20" stroke-dasharray="'+len+' '+(donutCircum-len)+'" stroke-dashoffset="'+(donutCircum - offset * donutCircum / 100)+'" transform="rotate(-90 '+donutCX+' '+donutCY+')" />';
+    }
+    var d1 = donutSlice(wm.remote, 0, "#4B8FE0");
+    var d2 = donutSlice(wm.hybrid, wm.remote, "#0055FF");
+    var d3 = donutSlice(wm.office, wm.remote+wm.hybrid, "#C8CEDF");
+    html += '<div class="mi-workmode-card">';
+    html += '<div class="mi-workmode-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="10" height="8" rx="1.5" stroke="#4B8FE0" stroke-width="1.5"/><path d="M12 10l4-3v10l-4-3" stroke="#4B8FE0" stroke-width="1.5" stroke-linejoin="round"/><path d="M17 9h3M17 12h3M17 15h3" stroke="#4B8FE0" stroke-width="1.5" stroke-linecap="round"/></svg>Work Mode Preferences &mdash; '+cityLabel+' Talent</div>';
+    html += '<div class="mi-workmode-inner">';
+    html += '<div class="mi-donut-wrap"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">'+d1+d2+d3+'<circle cx="60" cy="60" r="38" fill="#fff"/></svg>';
+    html += '<div class="mi-donut-label"><div class="mi-donut-pct">'+wm.hybrid+'%</div><div class="mi-donut-sub">'+wmDominant+'</div></div></div>';
+    html += '<div class="mi-workmode-legend">';
+    html += '<div class="mi-wm-row"><div class="mi-wm-dot" style="background:#4B8FE0;"></div><div class="mi-wm-label">Fully Remote</div><div class="mi-wm-pct">'+wm.remote+'%</div></div>';
+    html += '<div class="mi-wm-row"><div class="mi-wm-dot" style="background:#0055FF;"></div><div class="mi-wm-label">Hybrid (2–3 days)</div><div class="mi-wm-pct">'+wm.hybrid+'%</div></div>';
+    html += '<div class="mi-wm-row"><div class="mi-wm-dot" style="background:#C8CEDF;"></div><div class="mi-wm-label">5 Days In-Office</div><div class="mi-wm-pct">'+wm.office+'%</div></div>';
+    html += '</div></div>';
+    html += '<div style="margin-top:12px;font-size:11px;color:#9BA3BC;">'+cityLabel+' senior talent '+(tier==="tier1"?"strongly prefers":tier==="tier2"?"generally prefers":"is open to")+' hybrid or remote arrangements. Rigid return-to-office mandates reduce candidate pool by an estimated '+(tier==="tier1"?62:tier==="tier2"?48:34)+'%.</div>';
+    html += '</div>';
+
+    // ── Employee Perks Preferences ────────────────────────────────────────────
+    var perks = MI_DATA.perks[tier];
+    var perksSource = tier==="tier1"?"Top-tier tech & AI talent":"Growth market professionals";
+    html += '<div class="mi-perks-card">';
+    html += '<div class="mi-perks-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6Z" stroke="#F39C12" stroke-width="1.5" stroke-linejoin="round"/></svg>What Employees Want &mdash; '+perksSource+' (Glassdoor 2026)</div>';
+    html += '<div class="mi-perks-grid">';
+    perks.forEach(function(p) {
+      html += '<div class="mi-perk"><span class="mi-perk-icon">'+p.icon+'</span><span class="mi-perk-label">'+p.label+'</span><span class="mi-perk-pct">'+p.pct+'</span></div>';
+    });
+    html += '</div>';
+    html += '<div style="margin-top:12px;font-size:11px;color:#9BA3BC;">% of '+cityLabel+'-area candidates rating benefit as "very important" in offer evaluation. Firms that lead on 3+ of these perks close 2.4× faster.</div>';
+    html += '</div>';
+
     html += '<div class="mi-source-note">Market data sourced from Bureau of Labor Statistics, Levels.fyi, Glassdoor Salary Explorer, LinkedIn Salary Insights, Radford/Aon Global Compensation Survey &middot; QwikTalent Market Intelligence Engine &middot; Updated Q4 2026</div>';
 
     el.innerHTML = html;
@@ -1217,6 +1436,44 @@ function miRun() {
 
 document.getElementById("mi-btn").onclick = miRun;
 document.getElementById("mi-city").onkeydown = function(e) { if(e.key==="Enter") miRun(); };
+
+// ── Custom role dropdown wiring ──────────────────────────────────────────────
+(function() {
+  var inp = document.getElementById("mi-role-input");
+  var hid = document.getElementById("mi-role");
+  var dd  = document.getElementById("mi-role-dropdown");
+  var opts = dd.querySelectorAll(".mi-role-opt");
+
+  function showDd() { dd.classList.add("open"); }
+  function hideDd() { setTimeout(function(){dd.classList.remove("open");},150); }
+
+  inp.addEventListener("focus", function() { inp.select(); showDd(); });
+  inp.addEventListener("blur", hideDd);
+
+  inp.addEventListener("input", function() {
+    var q = inp.value.toLowerCase();
+    opts.forEach(function(o) {
+      o.style.display = o.textContent.toLowerCase().indexOf(q)>-1 ? "" : "none";
+    });
+    showDd();
+  });
+
+  opts.forEach(function(o) {
+    o.addEventListener("mousedown", function(e) {
+      e.preventDefault();
+      inp.value = o.textContent;
+      hid.value = o.dataset.val;
+      opts.forEach(function(x){x.classList.remove("active");});
+      o.classList.add("active");
+      dd.classList.remove("open");
+    });
+  });
+
+  // Click outside closes
+  document.addEventListener("click", function(e) {
+    if (!inp.contains(e.target) && !dd.contains(e.target)) dd.classList.remove("open");
+  });
+})();
 
 
 document.onkeydown=function(e){
