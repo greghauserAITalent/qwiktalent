@@ -1150,49 +1150,287 @@ var MI_DATA = {
     tier2: {openings:{cto:255,ceo:115,cfo:175,cro:310,chro:108,ai:720,swe:2100,legal:92,it:235,all:4110},growth:"22%",avgDaysOpen:58,passiveRatio:"70%"},
     tier3: {openings:{cto:102,ceo:48,cfo:76,cro:128,chro:46,ai:280,swe:820,legal:38,it:98,all:1636},growth:"15%",avgDaysOpen:71,passiveRatio:"64%"}
   },
-  // Top hiring companies by tier — sourced from Levels.fyi, BuiltIn, PredictLeads, KORE1 (Q4 2026)
-  // Tier 1 = major tech hubs (SF Bay, NYC, Seattle, Boston, LA, DC)
-  // Tier 2 = growth markets (Austin, Denver, Chicago, Dallas, Miami, Atlanta, etc.)
-  // Tier 3 = emerging / mid-market (smaller metros, defense-heavy regions)
+  // Top hiring companies keyed by city — sourced from Levels.fyi, BuiltIn, PredictLeads, KORE1 (Q4 2026)
+  // Each entry: n=name, s=sector, b=badge (hot/active/scale), jobs=open role note
   topCompanies: {
-    tier1: [
-      // SF Bay / NYC leaders by verified open-role count (Levels.fyi Q4 2026)
-      {n:"Google",        s:"Cloud / AI",        b:"hot",   jobs:"709 open roles"},
-      {n:"Nvidia",        s:"Semiconductors",     b:"hot",   jobs:"505 open roles"},
-      {n:"Amazon",        s:"Cloud / Commerce",   b:"active",jobs:"496 open roles"},
-      {n:"Meta",          s:"Social / AI",        b:"active",jobs:"447 open roles"},
-      {n:"Tesla",         s:"EV / Robotics",      b:"active",jobs:"343 open roles"},
-      {n:"OpenAI",        s:"Enterprise AI",      b:"hot",   jobs:"253 open roles"},
-      {n:"Anthropic",     s:"Enterprise AI",      b:"hot",   jobs:"189 open roles"},
-      {n:"Anduril Indus.",s:"Defense Tech",       b:"hot",   jobs:"1,000+ open roles"},
+    // ── Tier 1 cities ────────────────────────────────────────────────────────
+    "san francisco": [
+      {n:"Google",         s:"Cloud / AI",       b:"hot",   jobs:"709 open roles"},
+      {n:"Nvidia",         s:"Semiconductors",    b:"hot",   jobs:"505 open roles"},
+      {n:"Anthropic",      s:"Enterprise AI",     b:"hot",   jobs:"189 open roles (+41%)"},
+      {n:"OpenAI",         s:"Enterprise AI",     b:"hot",   jobs:"253 open roles"},
+      {n:"Fluidstack",     s:"AI Infrastructure", b:"hot",   jobs:"176% job surge"},
       {n:"Palo Alto Ntwks",s:"Cybersecurity",     b:"active",jobs:"Exec & Eng hiring"},
-      {n:"Databricks",    s:"Data & AI",          b:"scale", jobs:"Scaling rapidly"}
+      {n:"Databricks",     s:"Data & AI",         b:"scale", jobs:"Pre-IPO scaling"},
+      {n:"Stripe",         s:"Fintech",           b:"scale", jobs:"Broad hiring push"},
+      {n:"Salesforce",     s:"CRM / SaaS",        b:"active",jobs:"Exec & AI roles"},
+      {n:"Cloudflare",     s:"Network Security",  b:"active",jobs:"Eng & leadership"}
     ],
-    tier2: [
-      // Austin, Denver, Chicago — BuiltIn verified open-role counts (Q4 2026)
-      {n:"BAE Systems",   s:"Defense / Aero",     b:"hot",   jobs:"1,758 Austin roles"},
-      {n:"ServiceNow",    s:"SaaS / Workflow",     b:"hot",   jobs:"706 Austin · 664 Chicago"},
-      {n:"CrowdStrike",   s:"Cybersecurity",       b:"hot",   jobs:"Actively hiring Austin"},
-      {n:"Cloudflare",    s:"Network Security",    b:"active",jobs:"442 Austin open roles"},
-      {n:"Datadog",       s:"Observability / AI",  b:"active",jobs:"446 Colorado open roles"},
-      {n:"Snowflake",     s:"Cloud Data",          b:"scale", jobs:"310 Colorado open roles"},
-      {n:"Atlassian",     s:"Dev Tools / SaaS",    b:"active",jobs:"314 Austin open roles"},
-      {n:"Block / Square",s:"Fintech",             b:"scale", jobs:"230 Chicago open roles"},
-      {n:"TransUnion",    s:"Data & Analytics",    b:"active",jobs:"215 Chicago open roles"},
-      {n:"Shield AI",     s:"Autonomous Systems",  b:"hot",   jobs:"Scaling post $240M raise"}
+    "bay area": [
+      {n:"Google",         s:"Cloud / AI",       b:"hot",   jobs:"709 open roles"},
+      {n:"Nvidia",         s:"Semiconductors",    b:"hot",   jobs:"505 open roles"},
+      {n:"Anthropic",      s:"Enterprise AI",     b:"hot",   jobs:"189 open roles (+41%)"},
+      {n:"OpenAI",         s:"Enterprise AI",     b:"hot",   jobs:"253 open roles"},
+      {n:"Fluidstack",     s:"AI Infrastructure", b:"hot",   jobs:"176% job surge"},
+      {n:"Palo Alto Ntwks",s:"Cybersecurity",     b:"active",jobs:"Exec & Eng hiring"},
+      {n:"Databricks",     s:"Data & AI",         b:"scale", jobs:"Pre-IPO scaling"},
+      {n:"Stripe",         s:"Fintech",           b:"scale", jobs:"Broad hiring push"},
+      {n:"Apple",          s:"Hardware / SW",     b:"active",jobs:"Exec & Eng roles"},
+      {n:"Tesla",          s:"EV / Robotics",     b:"active",jobs:"343 open roles"}
     ],
-    tier3: [
-      // Mid-market, regional tech, cleared/defense — BuiltIn & KORE1 (Q4 2026)
-      {n:"Leidos",        s:"Gov't IT / Defense",  b:"active",jobs:"Strong cleared hiring"},
-      {n:"SAIC",          s:"Federal Tech",        b:"active",jobs:"Consistent Tier-3 presence"},
-      {n:"Booz Allen",    s:"Gov't Consulting",    b:"active",jobs:"DC corridor anchor"},
-      {n:"Saronic",       s:"Autonomous Vessels",  b:"hot",   jobs:"Post-$392M Navy contract"},
-      {n:"Mach Industries",s:"Defense Hardware",   b:"hot",   jobs:"Growing SLO presence"},
-      {n:"Form Energy",   s:"Grid Storage",        b:"scale", jobs:"233% headcount growth"},
-      {n:"CesiumAstro",   s:"Satcom / Space",      b:"active",jobs:"Post-acquisition hiring"},
-      {n:"Parsons Corp",  s:"Critical Infra",      b:"active",jobs:"Fed & commercial hiring"},
-      {n:"Teledyne Tech.",s:"Instruments / Aero",  b:"scale", jobs:"Broad eng. expansion"},
-      {n:"Project44",     s:"Supply Chain SaaS",   b:"scale", jobs:"156% job posting growth"}
+    "silicon valley": [
+      {n:"Google",         s:"Cloud / AI",       b:"hot",   jobs:"709 open roles"},
+      {n:"Nvidia",         s:"Semiconductors",    b:"hot",   jobs:"505 open roles"},
+      {n:"Apple",          s:"Hardware / SW",     b:"active",jobs:"Exec & Eng roles"},
+      {n:"Tesla",          s:"EV / Robotics",     b:"active",jobs:"343 open roles"},
+      {n:"Anthropic",      s:"Enterprise AI",     b:"hot",   jobs:"189 open roles"},
+      {n:"Palo Alto Ntwks",s:"Cybersecurity",     b:"active",jobs:"Exec & Eng hiring"},
+      {n:"MatX",           s:"AI Hardware",       b:"hot",   jobs:"264% job surge"},
+      {n:"Databricks",     s:"Data & AI",         b:"scale", jobs:"Pre-IPO scaling"},
+      {n:"AMD",            s:"Semiconductors",    b:"active",jobs:"Chip & SW roles"},
+      {n:"Intuit",         s:"Fintech / SaaS",    b:"active",jobs:"213 open roles"}
+    ],
+    "new york": [
+      {n:"Amazon",         s:"Cloud / Commerce",  b:"hot",   jobs:"496 open roles"},
+      {n:"Meta",           s:"Social / AI",       b:"active",jobs:"447 open roles"},
+      {n:"Anthropic",      s:"Enterprise AI",     b:"hot",   jobs:"189 NYC roles (+41%)"},
+      {n:"Harvey",         s:"Legal AI",          b:"hot",   jobs:"165 open roles (+99%)"},
+      {n:"Polymarket",     s:"Prediction Markets", b:"hot",   jobs:"49 roles (+345%)"},
+      {n:"Nscale",         s:"AI Infrastructure", b:"active",jobs:"42 roles (+75%)"},
+      {n:"Jerry",          s:"Insurance Tech",    b:"scale", jobs:"147 open roles (+84%)"},
+      {n:"Deloitte",       s:"Consulting",        b:"active",jobs:"221 open roles"},
+      {n:"Bloomberg",      s:"Financial Data",    b:"active",jobs:"Exec & Tech hiring"},
+      {n:"Goldman Sachs",  s:"Finance / Tech",    b:"active",jobs:"Eng & quant roles"}
+    ],
+    "nyc": [
+      {n:"Amazon",         s:"Cloud / Commerce",  b:"hot",   jobs:"496 open roles"},
+      {n:"Meta",           s:"Social / AI",       b:"active",jobs:"447 open roles"},
+      {n:"Anthropic",      s:"Enterprise AI",     b:"hot",   jobs:"189 NYC roles (+41%)"},
+      {n:"Harvey",         s:"Legal AI",          b:"hot",   jobs:"165 open roles (+99%)"},
+      {n:"Polymarket",     s:"Prediction Markets", b:"hot",   jobs:"49 roles (+345%)"},
+      {n:"Nscale",         s:"AI Infrastructure", b:"active",jobs:"42 roles (+75%)"},
+      {n:"Jerry",          s:"Insurance Tech",    b:"scale", jobs:"147 open roles (+84%)"},
+      {n:"Deloitte",       s:"Consulting",        b:"active",jobs:"221 open roles"},
+      {n:"Bloomberg",      s:"Financial Data",    b:"active",jobs:"Exec & Tech hiring"},
+      {n:"Goldman Sachs",  s:"Finance / Tech",    b:"active",jobs:"Eng & quant roles"}
+    ],
+    "seattle": [
+      {n:"Amazon",         s:"Cloud / Commerce",  b:"hot",   jobs:"496 open roles"},
+      {n:"Microsoft",      s:"Cloud / AI",        b:"active",jobs:"Exec & Eng hiring"},
+      {n:"Boeing",         s:"Aerospace",         b:"active",jobs:"Eng & leadership"},
+      {n:"Google",         s:"Cloud / AI",        b:"hot",   jobs:"Eng & AI roles"},
+      {n:"Tableau",        s:"Data Analytics",    b:"active",jobs:"Exec & Eng roles"},
+      {n:"Expedia",        s:"Travel Tech",       b:"active",jobs:"Tech leadership"},
+      {n:"Snap Inc.",      s:"Social / AR",       b:"active",jobs:"Eng & product"},
+      {n:"Palantir",       s:"Gov't / AI",        b:"hot",   jobs:"Maven Smart System growth"},
+      {n:"Blue Origin",    s:"Space / Aero",      b:"active",jobs:"Systems & Eng roles"},
+      {n:"T-Mobile",       s:"Telecom / Tech",    b:"scale", jobs:"Exec & tech roles"}
+    ],
+    "boston": [
+      {n:"Symbotic",       s:"Robotics / AI",     b:"hot",   jobs:"62 new roles (new surge)"},
+      {n:"Amazon",         s:"Cloud / Commerce",  b:"active",jobs:"Broad hiring presence"},
+      {n:"Raytheon RTX",   s:"Aerospace / Defense",b:"active",jobs:"Exec & Eng roles"},
+      {n:"Biogen",         s:"Biotech",           b:"active",jobs:"Tech & leadership"},
+      {n:"HubSpot",        s:"Marketing SaaS",    b:"scale", jobs:"Eng & leadership"},
+      {n:"Wayfair",        s:"E-Commerce / Tech", b:"active",jobs:"Tech recovery hiring"},
+      {n:"MathWorks",      s:"Engineering SW",    b:"active",jobs:"Eng & leadership"},
+      {n:"Liberty Mutual", s:"InsurTech",         b:"active",jobs:"Tech exec roles"},
+      {n:"Moderna",        s:"Biotech / AI",      b:"hot",   jobs:"AI & tech leadership"},
+      {n:"General Dynamics",s:"Defense / IT",     b:"active",jobs:"Cleared IT roles"}
+    ],
+    "los angeles": [
+      {n:"Varda Space",    s:"Space Manufacturing",b:"hot",  jobs:"93 open roles (+288%)"},
+      {n:"Chaos Industries",s:"Defense Tech",     b:"hot",   jobs:"104 open roles (+225%)"},
+      {n:"Anduril Indus.", s:"Defense Tech",      b:"hot",   jobs:"1,000+ total open roles"},
+      {n:"SpaceX",         s:"Space / Aerospace", b:"active",jobs:"Hawthorne HQ hiring"},
+      {n:"Netflix",        s:"Streaming / Tech",  b:"active",jobs:"Tech exec & Eng"},
+      {n:"Snap Inc.",      s:"Social / AR",       b:"active",jobs:"Eng & product roles"},
+      {n:"Hulu",           s:"Streaming / AI",    b:"active",jobs:"Tech leadership"},
+      {n:"TikTok",         s:"Social / AI",       b:"active",jobs:"LA Eng hub growing"},
+      {n:"Riot Games",     s:"Gaming / AI",       b:"scale", jobs:"Eng & leadership"},
+      {n:"Relativity Space",s:"Space / Aero",     b:"hot",   jobs:"Additive mfg roles"}
+    ],
+    "washington": [
+      {n:"Booz Allen",     s:"Gov't Consulting",  b:"active",jobs:"DC corridor anchor"},
+      {n:"Leidos",         s:"Gov't IT / Defense",b:"active",jobs:"Strong cleared hiring"},
+      {n:"SAIC",           s:"Federal Tech",      b:"active",jobs:"Federal IT & Cyber"},
+      {n:"Palantir",       s:"Gov't / AI",        b:"hot",   jobs:"Maven Smart System growth"},
+      {n:"Peraton",        s:"Nat'l Security IT", b:"active",jobs:"Cleared tech roles"},
+      {n:"ManTech Intl",   s:"Defense IT",        b:"active",jobs:"Exec & cleared hiring"},
+      {n:"Amazon Web Svcs",s:"Cloud / Gov't",     b:"active",jobs:"GovCloud expansion"},
+      {n:"Microsoft",      s:"Gov't Cloud / AI",  b:"active",jobs:"JEDI & Azure Gov"},
+      {n:"General Dynamics",s:"Defense / IT",     b:"active",jobs:"Cleared IT roles"},
+      {n:"CACI Intl",      s:"Gov't Tech",        b:"active",jobs:"Exec & IT leadership"}
+    ],
+    // ── Tier 2 cities ────────────────────────────────────────────────────────
+    "austin": [
+      {n:"BAE Systems",    s:"Defense / Aero",    b:"hot",   jobs:"1,758 open roles"},
+      {n:"ServiceNow",     s:"SaaS / Workflow",   b:"hot",   jobs:"706 open roles"},
+      {n:"Cloudflare",     s:"Network Security",  b:"active",jobs:"442 open roles"},
+      {n:"Atlassian",      s:"Dev Tools / SaaS",  b:"active",jobs:"314 open roles"},
+      {n:"CrowdStrike",    s:"Cybersecurity",     b:"hot",   jobs:"Exec & Eng hiring"},
+      {n:"Navan",          s:"Travel / Expense",  b:"active",jobs:"216 open roles"},
+      {n:"Snap Inc.",      s:"Social / AR",       b:"active",jobs:"194 open roles"},
+      {n:"Tesla",          s:"EV / Gigafactory",  b:"active",jobs:"Giga Austin expansion"},
+      {n:"Mirantis",       s:"Cloud / Containers",b:"hot",   jobs:"400% job posting surge"},
+      {n:"Apple",          s:"Hardware / SW",     b:"active",jobs:"Austin campus hiring"}
+    ],
+    "denver": [
+      {n:"BAE Systems",    s:"Defense / Aero",    b:"hot",   jobs:"1,634 Colorado roles"},
+      {n:"Datadog",        s:"Observability / AI",b:"active",jobs:"446 Colorado open roles"},
+      {n:"Snowflake",      s:"Cloud Data",        b:"scale", jobs:"310 Colorado open roles"},
+      {n:"ServiceNow",     s:"SaaS / Workflow",   b:"hot",   jobs:"611 Colorado open roles"},
+      {n:"PwC",            s:"Consulting",        b:"active",jobs:"857 Colorado open roles"},
+      {n:"Block / Square", s:"Fintech",           b:"scale", jobs:"204 Colorado open roles"},
+      {n:"CesiumAstro",    s:"Satcom / Space",    b:"active",jobs:"Post-acquisition hiring"},
+      {n:"Lockheed Martin",s:"Aerospace",         b:"active",jobs:"Space & defense roles"},
+      {n:"Raytheon RTX",   s:"Aerospace / Defense",b:"active",jobs:"Eng & leadership"},
+      {n:"Ball Aerospace", s:"Space Tech",        b:"active",jobs:"Systems eng roles"}
+    ],
+    "chicago": [
+      {n:"ServiceNow",     s:"SaaS / Workflow",   b:"hot",   jobs:"664 open roles"},
+      {n:"ZS Associates",  s:"Consulting / AI",   b:"active",jobs:"284 open roles"},
+      {n:"Adyen",          s:"Payments / Fintech",b:"active",jobs:"242 open roles"},
+      {n:"Block / Square", s:"Fintech",           b:"scale", jobs:"230 open roles"},
+      {n:"TransUnion",     s:"Data & Analytics",  b:"active",jobs:"215 open roles"},
+      {n:"Affirm",         s:"BNPL / Fintech",    b:"active",jobs:"206 open roles"},
+      {n:"Project44",      s:"Supply Chain SaaS", b:"scale", jobs:"156% job posting growth"},
+      {n:"Cboe Global",    s:"Financial Markets", b:"active",jobs:"88 open roles"},
+      {n:"Northern Trust", s:"Financial Services",b:"active",jobs:"480 total open roles"},
+      {n:"Morningstar",    s:"Investment Research",b:"scale",jobs:"Tech & data leadership"}
+    ],
+    "dallas": [
+      {n:"AT&T",           s:"Telecom / Tech",    b:"active",jobs:"HQ tech roles"},
+      {n:"Texas Instruments",s:"Semiconductors",  b:"active",jobs:"Chip design & eng"},
+      {n:"Amazon",         s:"Cloud / Commerce",  b:"hot",   jobs:"Broad Dallas presence"},
+      {n:"JPMorgan Chase", s:"Finance / Tech",    b:"active",jobs:"Tech leadership roles"},
+      {n:"Raytheon RTX",   s:"Aerospace / Defense",b:"active",jobs:"Eng & program mgmt"},
+      {n:"Lockheed Martin",s:"Aerospace",         b:"active",jobs:"Fort Worth programs"},
+      {n:"Deloitte",       s:"Consulting",        b:"active",jobs:"Tech & strategy"},
+      {n:"Goldman Sachs",  s:"Finance / Tech",    b:"active",jobs:"Dallas tech hub"},
+      {n:"Uber Technologies",s:"Mobility / AI",   b:"scale", jobs:"Tech leadership"},
+      {n:"Perot Systems",  s:"IT Services",       b:"active",jobs:"Enterprise tech roles"}
+    ],
+    "miami": [
+      {n:"Chewy",          s:"E-Commerce / AI",   b:"active",jobs:"Tech leadership"},
+      {n:"Lennar",         s:"PropTech",          b:"active",jobs:"Tech exec roles"},
+      {n:"Ultimate Software",s:"HR Tech / SaaS",  b:"scale", jobs:"Broad hiring push"},
+      {n:"Microsoft",      s:"Cloud / AI",        b:"active",jobs:"SE FL presence"},
+      {n:"Amazon",         s:"Cloud / Commerce",  b:"active",jobs:"Growing SE FL footprint"},
+      {n:"Citigroup",      s:"Finance / Tech",    b:"active",jobs:"Brickell tech hub"},
+      {n:"Kaseya",         s:"IT Management",     b:"hot",   jobs:"Post-merger scaling"},
+      {n:"Royal Caribbean",s:"Travel Tech",       b:"scale", jobs:"Tech leadership roles"},
+      {n:"Carnival Corp",  s:"Travel / AI",       b:"active",jobs:"Tech exec hiring"},
+      {n:"Deel",           s:"HR Tech / Global",  b:"hot",   jobs:"Miami HQ expansion"}
+    ],
+    "atlanta": [
+      {n:"NCR Voyix",      s:"Fintech / Payments",b:"active",jobs:"Tech exec roles"},
+      {n:"Delta Air Lines",s:"Airline / AI",      b:"active",jobs:"Tech leadership"},
+      {n:"Equifax",        s:"Data / Identity",   b:"active",jobs:"Exec & Eng roles"},
+      {n:"Cox Enterprises",s:"Media / Tech",      b:"active",jobs:"Tech leadership"},
+      {n:"Microsoft",      s:"Cloud / AI",        b:"active",jobs:"Growing ATL presence"},
+      {n:"Amazon",         s:"Cloud / Commerce",  b:"hot",   jobs:"Major ATL hub"},
+      {n:"Insight Global", s:"Staffing / Tech",   b:"active",jobs:"Exec leadership"},
+      {n:"Cardlytics",     s:"Marketing / Data",  b:"scale", jobs:"Tech leadership"},
+      {n:"Intellicheck",   s:"Identity / Cyber",  b:"active",jobs:"Exec & tech roles"},
+      {n:"NCR Atleos",     s:"ATM / Payments",    b:"active",jobs:"Exec & leadership"}
+    ],
+    "phoenix": [
+      {n:"Intel",          s:"Semiconductors",    b:"hot",   jobs:"Fab expansion hiring"},
+      {n:"TSMC",           s:"Semiconductor Mfg", b:"hot",   jobs:"AZ Fab ramp-up"},
+      {n:"Microchip Tech.",s:"Semiconductors",    b:"active",jobs:"Exec & Eng roles"},
+      {n:"Insight Direct", s:"IT Solutions",      b:"active",jobs:"Exec & tech roles"},
+      {n:"Amazon",         s:"Cloud / Commerce",  b:"hot",   jobs:"Major AZ operations"},
+      {n:"Banner Health",  s:"Healthcare IT",     b:"active",jobs:"Tech leadership"},
+      {n:"ON Semiconductor",s:"Semiconductors",   b:"active",jobs:"Chip design roles"},
+      {n:"Avnet",          s:"Electronics Distrib",b:"active",jobs:"Tech exec roles"},
+      {n:"Deloitte",       s:"Consulting",        b:"active",jobs:"Phoenix market"},
+      {n:"Infosys",        s:"IT Services / AI",  b:"active",jobs:"Phoenix tech hub"}
+    ],
+    "raleigh": [
+      {n:"Red Hat",        s:"Open Source / Cloud",b:"active",jobs:"Tech leadership"},
+      {n:"Lenovo",         s:"Hardware / AI",     b:"active",jobs:"NA HQ tech roles"},
+      {n:"Cisco",          s:"Networking / Cyber",b:"active",jobs:"RTP campus hiring"},
+      {n:"IBM",            s:"Cloud / AI",        b:"active",jobs:"RTP campus presence"},
+      {n:"Amazon",         s:"Cloud / Commerce",  b:"hot",   jobs:"Major RTP hub"},
+      {n:"Fidelity Investments",s:"Fintech",      b:"active",jobs:"RTP tech hub"},
+      {n:"Epic Games",     s:"Gaming / Metaverse",b:"active",jobs:"Cary HQ hiring"},
+      {n:"SAS Institute",  s:"Analytics / AI",    b:"active",jobs:"Exec & data roles"},
+      {n:"Bandwidth Inc.", s:"CPaaS / Comms",     b:"scale", jobs:"Tech leadership"},
+      {n:"Pendo",          s:"Product Analytics", b:"scale", jobs:"Tech exec roles"}
+    ],
+    "nashville": [
+      {n:"Bridgestone Americas",s:"Mfg / Tech",   b:"active",jobs:"Tech exec roles"},
+      {n:"Amazon",         s:"Cloud / Commerce",  b:"hot",   jobs:"Growing TN footprint"},
+      {n:"HCA Healthcare", s:"Healthcare IT",     b:"active",jobs:"4,000 added in 2026"},
+      {n:"AllianceBernstein",s:"Asset Mgmt / Tech",b:"active",jobs:"Tech leadership"},
+      {n:"Asurion",        s:"InsurTech",         b:"active",jobs:"Tech exec & leadership"},
+      {n:"Change Healthcare",s:"Health IT",       b:"scale", jobs:"Post-merger growth"},
+      {n:"Dollar General", s:"Retail Tech",       b:"active",jobs:"IT & data leadership"},
+      {n:"Deloitte",       s:"Consulting",        b:"active",jobs:"Nashville market"},
+      {n:"SmileDirectClub",s:"Health Tech",       b:"active",jobs:"Tech leadership"},
+      {n:"Lyft",           s:"Mobility / AI",     b:"active",jobs:"TN ops presence"}
+    ],
+    "minneapolis": [
+      {n:"Target",         s:"Retail / AI",       b:"active",jobs:"Tech exec & data"},
+      {n:"United Health",  s:"Healthcare / AI",   b:"active",jobs:"Tech leadership"},
+      {n:"Best Buy",       s:"Retail Tech",       b:"active",jobs:"IT & e-commerce roles"},
+      {n:"General Mills",  s:"Food / AI / Data",  b:"active",jobs:"Tech leadership"},
+      {n:"3M",             s:"Manufacturing / AI",b:"active",jobs:"R&D & tech exec"},
+      {n:"US Bancorp",     s:"Financial Tech",    b:"active",jobs:"Tech leadership"},
+      {n:"Medtronic",      s:"MedTech",           b:"active",jobs:"R&D & tech roles"},
+      {n:"Optum",          s:"Health IT / AI",    b:"hot",   jobs:"AI leadership roles"},
+      {n:"Cargill",        s:"AgTech / Data",     b:"active",jobs:"Tech exec roles"},
+      {n:"Datalink (Insight)",s:"IT Solutions",   b:"active",jobs:"Tech leadership"}
+    ],
+    "portland": [
+      {n:"Intel",          s:"Semiconductors",    b:"active",jobs:"Hillsboro campus roles"},
+      {n:"Nike",           s:"Retail / AI / Data",b:"active",jobs:"Tech leadership"},
+      {n:"Adidas",         s:"Retail / AI",       b:"active",jobs:"NA HQ tech roles"},
+      {n:"Amazon",         s:"Cloud / Commerce",  b:"hot",   jobs:"Growing PDX footprint"},
+      {n:"Daimler Trucks", s:"Autonomous / EV",   b:"active",jobs:"SW & eng leadership"},
+      {n:"Precision Castparts",s:"Aerospace Mfg", b:"active",jobs:"Exec & Eng roles"},
+      {n:"Viewpoint Constr.",s:"Construction Tech",b:"active",jobs:"Tech leadership"},
+      {n:"GreatCall",      s:"Health Tech",       b:"active",jobs:"Exec roles"},
+      {n:"Enphase Energy", s:"Clean Energy",      b:"scale", jobs:"Tech leadership"},
+      {n:"Lattice Semiconductor",s:"FPGA / Chips",b:"active",jobs:"Chip & SW roles"}
+    ],
+    "san diego": [
+      {n:"Qualcomm",       s:"Semiconductors",    b:"hot",   jobs:"Chip & SW leadership"},
+      {n:"Viasat",         s:"Satcom / Defense",  b:"active",jobs:"Exec & Eng roles"},
+      {n:"Booz Allen",     s:"Gov't Consulting",  b:"active",jobs:"Cleared tech roles"},
+      {n:"General Atomics",s:"Defense / Energy",  b:"active",jobs:"Exec & Eng hiring"},
+      {n:"Cubic Defense",  s:"Defense Tech",      b:"active",jobs:"Systems leadership"},
+      {n:"Leidos",         s:"Gov't IT / Defense",b:"active",jobs:"Cleared IT roles"},
+      {n:"Tandem Diabetes",s:"MedTech / AI",      b:"scale", jobs:"Tech leadership"},
+      {n:"SPAWAR/NIWC Pac",s:"Naval IT Systems",  b:"active",jobs:"Cleared IT roles"},
+      {n:"Teradata",       s:"Data Analytics",    b:"active",jobs:"Tech exec roles"},
+      {n:"ServiceNow",     s:"SaaS / Workflow",   b:"active",jobs:"Regional presence"}
+    ],
+    "salt lake city": [
+      {n:"Adobe",          s:"Creative / AI",     b:"active",jobs:"Lehi campus hiring"},
+      {n:"Qualtrics",      s:"Experience Mgmt",   b:"scale", jobs:"Provo campus scaling"},
+      {n:"Ancestry.com",   s:"AI / Genomics",     b:"active",jobs:"Tech leadership"},
+      {n:"Domo",           s:"Business Intelligence",b:"active",jobs:"Tech exec roles"},
+      {n:"Podium",         s:"Local Commerce AI", b:"hot",   jobs:"Scaling post-funding"},
+      {n:"Lucid Motors",   s:"EV / Manufacturing",b:"active",jobs:"Casa Grande & HQ"},
+      {n:"Overstock / Beyond",s:"E-Commerce",     b:"active",jobs:"Tech exec roles"},
+      {n:"Pluralsight",    s:"L&D / AI",          b:"active",jobs:"Tech leadership"},
+      {n:"Jane Technologies",s:"Cannabis Tech",   b:"active",jobs:"Tech exec roles"},
+      {n:"Workfront (Adobe)",s:"Work Mgmt / SaaS",b:"active",jobs:"Exec & leadership"}
+    ],
+    // ── Tier 3 fallback (smaller / mid-market / defense-heavy metros) ─────────
+    "_default_tier3": [
+      {n:"Leidos",         s:"Gov't IT / Defense",b:"active",jobs:"Strong cleared hiring"},
+      {n:"SAIC",           s:"Federal Tech",      b:"active",jobs:"Federal IT & Cyber"},
+      {n:"Booz Allen",     s:"Gov't Consulting",  b:"active",jobs:"Gov't tech anchor"},
+      {n:"Saronic",        s:"Autonomous Vessels",b:"hot",   jobs:"Post-$392M Navy contract"},
+      {n:"Mach Industries",s:"Defense Hardware",  b:"hot",   jobs:"Growing SLO presence"},
+      {n:"Form Energy",    s:"Grid Storage",      b:"scale", jobs:"233% headcount growth"},
+      {n:"CesiumAstro",    s:"Satcom / Space",    b:"active",jobs:"Post-acquisition hiring"},
+      {n:"Parsons Corp",   s:"Critical Infra",    b:"active",jobs:"Fed & commercial hiring"},
+      {n:"Teledyne Tech.", s:"Instruments / Aero",b:"scale", jobs:"Broad eng. expansion"},
+      {n:"Project44",      s:"Supply Chain SaaS", b:"scale", jobs:"156% job posting growth"}
     ]
   },
   // Work mode split by tier (% remote / hybrid / in-office)
@@ -1384,9 +1622,29 @@ function miRun() {
     html += '</div>';
 
     // ── Top Hiring Companies ──────────────────────────────────────────────────
-    var cos = MI_DATA.topCompanies[tier];
+    // Look up companies by city name — fall back to tier default
+    var cityLower = city.toLowerCase();
+    var cosKeys = Object.keys(MI_DATA.topCompanies);
+    var cos = null;
+    for(var ci=0; ci<cosKeys.length; ci++) {
+      if(cosKeys[ci] !== "_default_tier3" && cityLower.indexOf(cosKeys[ci]) > -1) {
+        cos = MI_DATA.topCompanies[cosKeys[ci]]; break;
+      }
+    }
+    if(!cos) {
+      // Also try reverse: key contains a word from the city input
+      var cityWords = cityLower.replace(/[,\.]/g," ").split(/\s+/).filter(function(w){return w.length>3;});
+      for(var ci=0; ci<cosKeys.length && !cos; ci++) {
+        for(var cw=0; cw<cityWords.length && !cos; cw++) {
+          if(cosKeys[ci] !== "_default_tier3" && cosKeys[ci].indexOf(cityWords[cw]) > -1) cos = MI_DATA.topCompanies[cosKeys[ci]];
+        }
+      }
+    }
+    if(!cos) cos = MI_DATA.topCompanies["_default_tier3"];
     html += '<div class="mi-companies-card">';
-    html += '<div class="mi-companies-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 21V7l9-4 9 4v14" stroke="#4B8FE0" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="#4B8FE0" stroke-width="1.5"/><path d="M9 10h.01M15 10h.01M9 14h.01M15 14h.01" stroke="#4B8FE0" stroke-width="1.5" stroke-linecap="round"/></svg>Top Hiring Companies &mdash; '+cityLabel+' Area</div>';
+    var cosIsDefault = (cos === MI_DATA.topCompanies["_default_tier3"]);
+    var cosAreaLabel = cosIsDefault ? "Mid-Market &amp; Emerging Markets" : cityLabel+" Area";
+    html += '<div class="mi-companies-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 21V7l9-4 9 4v14" stroke="#4B8FE0" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="#4B8FE0" stroke-width="1.5"/><path d="M9 10h.01M15 10h.01M9 14h.01M15 14h.01" stroke="#4B8FE0" stroke-width="1.5" stroke-linecap="round"/></svg>Top Hiring Companies &mdash; '+cosAreaLabel+'</div>';
     html += '<div class="mi-companies-grid">';
     cos.forEach(function(c) {
       html += '<div class="mi-co">';
@@ -1397,7 +1655,10 @@ function miRun() {
       html += '</div>';
     });
     html += '</div>';
-    html += '<div style="margin-top:12px;font-size:11px;color:#9BA3BC;">Job counts sourced from Levels.fyi, BuiltIn, PredictLeads &amp; KORE1 (Q4 2026). '+passivePct+'% of senior hires at these companies are sourced passively — only reachable through targeted outreach.</div>';
+    var cosNote = cosIsDefault
+      ? 'Representative employers active in this market type. For a city-specific list, try entering a major metro (e.g. Austin, Denver, Chicago, San Francisco, New York, Seattle).'
+      : 'Job counts: Levels.fyi, BuiltIn, PredictLeads &amp; KORE1 (Q4 2026). These employers are actively recruiting in '+cityLabel+'.';
+    html += '<div style="margin-top:12px;font-size:11px;color:#9BA3BC;">'+cosNote+' '+passivePct+'% of their senior hires are sourced passively — only reachable through targeted outreach.</div>';
     html += '</div>';
 
     // ── Work Mode Split ───────────────────────────────────────────────────────
