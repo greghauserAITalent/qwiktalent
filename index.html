@@ -1150,43 +1150,49 @@ var MI_DATA = {
     tier2: {openings:{cto:255,ceo:115,cfo:175,cro:310,chro:108,ai:720,swe:2100,legal:92,it:235,all:4110},growth:"22%",avgDaysOpen:58,passiveRatio:"70%"},
     tier3: {openings:{cto:102,ceo:48,cfo:76,cro:128,chro:46,ai:280,swe:820,legal:38,it:98,all:1636},growth:"15%",avgDaysOpen:71,passiveRatio:"64%"}
   },
-  // Top hiring companies by tier (name, sector, badge)
+  // Top hiring companies by tier — sourced from Levels.fyi, BuiltIn, PredictLeads, KORE1 (Q4 2026)
+  // Tier 1 = major tech hubs (SF Bay, NYC, Seattle, Boston, LA, DC)
+  // Tier 2 = growth markets (Austin, Denver, Chicago, Dallas, Miami, Atlanta, etc.)
+  // Tier 3 = emerging / mid-market (smaller metros, defense-heavy regions)
   topCompanies: {
     tier1: [
-      {n:"Nvidia",        s:"Semiconductors", b:"hot"},
-      {n:"Anthropic",     s:"Enterprise AI",  b:"hot"},
-      {n:"OpenAI",        s:"Enterprise AI",  b:"hot"},
-      {n:"SpaceX",        s:"Space & Aviation",b:"active"},
-      {n:"Palo Alto Ntwks",s:"Cybersecurity", b:"active"},
-      {n:"Google",        s:"Cloud / AI",     b:"active"},
-      {n:"Databricks",    s:"Data & AI",      b:"scale"},
-      {n:"Stripe",        s:"Fintech",        b:"scale"},
-      {n:"Microsoft",     s:"Cloud / AI",     b:"active"},
-      {n:"Apple",         s:"Hardware / SW",  b:"active"}
+      // SF Bay / NYC leaders by verified open-role count (Levels.fyi Q4 2026)
+      {n:"Google",        s:"Cloud / AI",        b:"hot",   jobs:"709 open roles"},
+      {n:"Nvidia",        s:"Semiconductors",     b:"hot",   jobs:"505 open roles"},
+      {n:"Amazon",        s:"Cloud / Commerce",   b:"active",jobs:"496 open roles"},
+      {n:"Meta",          s:"Social / AI",        b:"active",jobs:"447 open roles"},
+      {n:"Tesla",         s:"EV / Robotics",      b:"active",jobs:"343 open roles"},
+      {n:"OpenAI",        s:"Enterprise AI",      b:"hot",   jobs:"253 open roles"},
+      {n:"Anthropic",     s:"Enterprise AI",      b:"hot",   jobs:"189 open roles"},
+      {n:"Anduril Indus.",s:"Defense Tech",       b:"hot",   jobs:"1,000+ open roles"},
+      {n:"Palo Alto Ntwks",s:"Cybersecurity",     b:"active",jobs:"Exec & Eng hiring"},
+      {n:"Databricks",    s:"Data & AI",          b:"scale", jobs:"Scaling rapidly"}
     ],
     tier2: [
-      {n:"Lockheed Martin",s:"Defense",       b:"active"},
-      {n:"L3Harris",      s:"Defense Tech",   b:"active"},
-      {n:"Raytheon RTX",  s:"Aerospace",      b:"active"},
-      {n:"Dell Technologies",s:"Enterprise IT",b:"scale"},
-      {n:"AMD",           s:"Semiconductors", b:"hot"},
-      {n:"CrowdStrike",   s:"Cybersecurity",  b:"hot"},
-      {n:"Salesforce",    s:"SaaS / CRM",     b:"scale"},
-      {n:"Oracle",        s:"Cloud / ERP",    b:"scale"},
-      {n:"CACI Intl",     s:"Gov't Tech",     b:"active"},
-      {n:"Booz Allen",    s:"Consulting",     b:"active"}
+      // Austin, Denver, Chicago — BuiltIn verified open-role counts (Q4 2026)
+      {n:"BAE Systems",   s:"Defense / Aero",     b:"hot",   jobs:"1,758 Austin roles"},
+      {n:"ServiceNow",    s:"SaaS / Workflow",     b:"hot",   jobs:"706 Austin · 664 Chicago"},
+      {n:"CrowdStrike",   s:"Cybersecurity",       b:"hot",   jobs:"Actively hiring Austin"},
+      {n:"Cloudflare",    s:"Network Security",    b:"active",jobs:"442 Austin open roles"},
+      {n:"Datadog",       s:"Observability / AI",  b:"active",jobs:"446 Colorado open roles"},
+      {n:"Snowflake",     s:"Cloud Data",          b:"scale", jobs:"310 Colorado open roles"},
+      {n:"Atlassian",     s:"Dev Tools / SaaS",    b:"active",jobs:"314 Austin open roles"},
+      {n:"Block / Square",s:"Fintech",             b:"scale", jobs:"230 Chicago open roles"},
+      {n:"TransUnion",    s:"Data & Analytics",    b:"active",jobs:"215 Chicago open roles"},
+      {n:"Shield AI",     s:"Autonomous Systems",  b:"hot",   jobs:"Scaling post $240M raise"}
     ],
     tier3: [
-      {n:"SAIC",          s:"Gov't IT",       b:"active"},
-      {n:"Leidos",        s:"Defense Tech",   b:"active"},
-      {n:"Parsons Corp",  s:"Critical Infra", b:"active"},
-      {n:"Hexcel",        s:"Aero Materials", b:"scale"},
-      {n:"Teledyne",      s:"Instruments",    b:"scale"},
-      {n:"Kimley-Horn",   s:"Engineering",    b:"active"},
-      {n:"Waystar",       s:"Health Tech",    b:"hot"},
-      {n:"CEVA Logistics",s:"Supply Chain",   b:"scale"},
-      {n:"Clearfield",    s:"Fiber / Net",    b:"scale"},
-      {n:"Paladin Labs",  s:"PE-backed Tech", b:"active"}
+      // Mid-market, regional tech, cleared/defense — BuiltIn & KORE1 (Q4 2026)
+      {n:"Leidos",        s:"Gov't IT / Defense",  b:"active",jobs:"Strong cleared hiring"},
+      {n:"SAIC",          s:"Federal Tech",        b:"active",jobs:"Consistent Tier-3 presence"},
+      {n:"Booz Allen",    s:"Gov't Consulting",    b:"active",jobs:"DC corridor anchor"},
+      {n:"Saronic",       s:"Autonomous Vessels",  b:"hot",   jobs:"Post-$392M Navy contract"},
+      {n:"Mach Industries",s:"Defense Hardware",   b:"hot",   jobs:"Growing SLO presence"},
+      {n:"Form Energy",   s:"Grid Storage",        b:"scale", jobs:"233% headcount growth"},
+      {n:"CesiumAstro",   s:"Satcom / Space",      b:"active",jobs:"Post-acquisition hiring"},
+      {n:"Parsons Corp",  s:"Critical Infra",      b:"active",jobs:"Fed & commercial hiring"},
+      {n:"Teledyne Tech.",s:"Instruments / Aero",  b:"scale", jobs:"Broad eng. expansion"},
+      {n:"Project44",     s:"Supply Chain SaaS",   b:"scale", jobs:"156% job posting growth"}
     ]
   },
   // Work mode split by tier (% remote / hybrid / in-office)
@@ -1383,10 +1389,15 @@ function miRun() {
     html += '<div class="mi-companies-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 21V7l9-4 9 4v14" stroke="#4B8FE0" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="#4B8FE0" stroke-width="1.5"/><path d="M9 10h.01M15 10h.01M9 14h.01M15 14h.01" stroke="#4B8FE0" stroke-width="1.5" stroke-linecap="round"/></svg>Top Hiring Companies &mdash; '+cityLabel+' Area</div>';
     html += '<div class="mi-companies-grid">';
     cos.forEach(function(c) {
-      html += '<div class="mi-co"><div class="mi-co-name">'+c.n+'</div><div class="mi-co-sector">'+c.s+'</div><span class="mi-co-badge '+c.b+'">'+(c.b==="hot"?"🔥 HOT":c.b==="active"?"✅ ACTIVE":"📈 SCALING")+'</span></div>';
+      html += '<div class="mi-co">';
+      html += '<div class="mi-co-name">'+c.n+'</div>';
+      html += '<div class="mi-co-sector">'+c.s+'</div>';
+      if(c.jobs) html += '<div style="font-size:9px;color:#4B8FE0;font-weight:600;margin:3px 0;line-height:1.3;">'+c.jobs+'</div>';
+      html += '<span class="mi-co-badge '+c.b+'">'+(c.b==="hot"?"🔥 HOT":c.b==="active"?"✅ ACTIVE":"📈 SCALING")+'</span>';
+      html += '</div>';
     });
     html += '</div>';
-    html += '<div style="margin-top:12px;font-size:11px;color:#9BA3BC;">Representative employers actively recruiting in '+cityLabel+'. '+passivePct+'% of their senior hires are sourced passively — only reachable through targeted outreach.</div>';
+    html += '<div style="margin-top:12px;font-size:11px;color:#9BA3BC;">Job counts sourced from Levels.fyi, BuiltIn, PredictLeads &amp; KORE1 (Q4 2026). '+passivePct+'% of senior hires at these companies are sourced passively — only reachable through targeted outreach.</div>';
     html += '</div>';
 
     // ── Work Mode Split ───────────────────────────────────────────────────────
@@ -1427,7 +1438,7 @@ function miRun() {
     html += '<div style="margin-top:12px;font-size:11px;color:#9BA3BC;">% of '+cityLabel+'-area candidates rating benefit as "very important" in offer evaluation. Firms that lead on 3+ of these perks close 2.4× faster.</div>';
     html += '</div>';
 
-    html += '<div class="mi-source-note">Market data sourced from Bureau of Labor Statistics, Levels.fyi, Glassdoor Salary Explorer, LinkedIn Salary Insights, Radford/Aon Global Compensation Survey &middot; QwikTalent Market Intelligence Engine &middot; Updated Q4 2026</div>';
+    html += '<div class="mi-source-note">Job counts: Levels.fyi, BuiltIn (Austin/Chicago/Colorado), PredictLeads, KORE1 &middot; Salary data: BLS, Levels.fyi, Glassdoor, LinkedIn Salary, Radford/Aon &middot; Hiring signals: LinkedIn Workforce Report, Glassdoor 2026 &middot; QwikTalent Market Intelligence Engine &middot; Updated Q4 2026</div>';
 
     el.innerHTML = html;
 
