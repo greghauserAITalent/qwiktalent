@@ -1160,15 +1160,7 @@ h1 em{font-style:normal;color:#4B8FE0;}
 
     <!-- OVERVIEW PANEL -->
     <div id="tmc-panel-overview" class="tmc-panel active">
-      <div id="tmc-api-setup-notice" class="tmc-api-setup" style="display:none;">
-        <strong>&#x26A1; Activate Live Data — Free Adzuna API Key</strong><br>
-        Job counts and salary figures shown below are <strong>estimated models</strong>. To pull real-time data refreshed every 24 hours, add a free Adzuna API key (no credit card, 250 req/month free):<br><br>
-        1. Register at <a href="https://developer.adzuna.com/signup" target="_blank">developer.adzuna.com/signup</a> → get your <code>app_id</code> and <code>app_key</code><br>
-        2. Open this HTML file in a text editor and find <code>TMCAPI.APP_ID</code> near the top of the <code>&lt;script&gt;</code> block<br>
-        3. Replace <code>'YOUR_ADZUNA_APP_ID'</code> and <code>'YOUR_ADZUNA_APP_KEY'</code> with your credentials<br>
-        4. Data is cached for 24 hours in localStorage — no repeated API calls on each search<br><br>
-        <strong>What goes live:</strong> active job count per city/role, mean salary, salary histogram (P25–P90). All other figures remain model-estimated with source citations.
-      </div>
+      <div id="tmc-api-setup-notice" class="tmc-api-setup" style="display:none;"></div>
       <div class="tmc-kpi-row" id="tmc-kpi-row"></div>
       <div class="tmc-charts-grid">
         <div class="tmc-chart-card">
@@ -3177,7 +3169,7 @@ var TMCAPI = {
   APP_ID:  'YOUR_ADZUNA_APP_ID',   /* Replace after registering             */
   APP_KEY: 'YOUR_ADZUNA_APP_KEY',  /* Replace after registering             */
 
-  CACHE_TTL: 86400000, /* 24 hours in ms */
+  CACHE_TTL: 604800000, /* 7 days in ms */
   CACHE_NS:  'tmc_live_',
 
   /* ── Cache read/write ───────────────────────────────────────────────── */
@@ -3335,12 +3327,18 @@ var TMCAPI = {
       return;
     }
     if (setupNotice) setupNotice.style.display = 'none';
+    var ageMin = liveData._cacheAgeMin || 0;
     var when = liveData._fromCache
-      ? 'cached ' + liveData._cacheAgeMin + 'min ago'
+      ? (ageMin < 60 ? 'cached ' + ageMin + 'm ago'
+          : ageMin < 1440 ? 'cached ' + Math.round(ageMin/60) + 'h ago'
+          : 'cached ' + Math.round(ageMin/1440) + 'd ago')
       : 'just fetched';
+    var remainMin = Math.round((TMCAPI.CACHE_TTL/60000) - ageMin);
     var nextRefresh = liveData._fromCache
-      ? Math.round((TMCAPI.CACHE_TTL/60000) - liveData._cacheAgeMin) + 'min'
-      : '24hr';
+      ? (remainMin < 60 ? remainMin + 'm'
+          : remainMin < 1440 ? Math.round(remainMin/60) + 'h'
+          : Math.round(remainMin/1440) + 'd')
+      : '7d';
     el.innerHTML = '<span class="tmc-fresh-badge live">&#x25CF; LIVE — Adzuna API · ' + when + ' · refreshes in ' + nextRefresh + '</span>'
       + ' <button class="tmc-refresh-btn" onclick="TMCAPI.forceRefresh()">&#x21BB; Refresh</button>';
   },
