@@ -3540,17 +3540,21 @@ var TMC = {
     if(label) label.textContent = role;
     // Build compensation bands — use real adjSalRows from miRun if present
     var bands;
-    if(d.adjSalRows && d.adjSalRows.length >= 3) {
-      // adjSalRows shape: {lvl, entry (number $), mid (number $), high (string), eq (string)}
+    if(d.adjSalRows && d.adjSalRows.length >= 1) {
+      // adjSalRows shape: {lvl, entry: "$195K", mid: "$285K", high: "$420K+", eq: "0.5–2%"}
+      // Both entry and mid are dollar strings — parse them to K integers
+      var parseSalK = function(s) {
+        if(!s) return 0;
+        return parseInt(String(s).replace(/[$K+,]/g,'')) || 0;
+      };
       var rows = d.adjSalRows;
       var pctLabels = ['P25 — Entry/Below Market','P50 — Market Median','P75 — Competitive','P90 — Premium'];
-      // Pick 4 evenly spaced rows across the range
+      // Pick 4 evenly spaced rows across the range (repeat last if fewer than 4)
       var indices = [0, Math.floor(rows.length*0.33), Math.floor(rows.length*0.66), rows.length-1];
       bands = indices.map(function(idx, i) {
         var r = rows[Math.min(idx, rows.length-1)];
-        // entry and mid are numbers in dollars; convert to K
-        var baseK  = Math.round((r.entry || r.mid || d.comp * 1000) / 1000);
-        var midK   = Math.round((r.mid   || r.entry || d.comp * 1000) / 1000);
+        var baseK  = parseSalK(r.entry) || parseSalK(r.mid) || d.comp;
+        var midK   = parseSalK(r.mid)   || parseSalK(r.entry) || d.comp;
         var bonusK = Math.round(midK * (i===0?0.08:i===1?0.12:i===2?0.18:0.25));
         var eqK    = Math.round(midK * (i===0?0.04:i===1?0.09:i===2?0.16:0.28));
         return { l: pctLabels[i], base: baseK, bonus: bonusK, equity: eqK };
@@ -3980,8 +3984,10 @@ var TMC = {
       // Use actual values already computed by miRun()
       var adjSalRows = miCtx.adjSalRows || [];
       var medSal = adjSalRows.length ? adjSalRows[Math.floor(adjSalRows.length/2)] : null;
-      // adjSalRows shape: {lvl, entry (number $), mid (number $), high (string), eq (string)}
-      var compK = medSal ? Math.round((medSal.mid || medSal.entry || 0) / 1000) : Math.round((tier===1?195:tier===2?152:101) * miCtx.mult);
+      // adjSalRows shape: {lvl, entry: "$195K", mid: "$285K", high: "$420K+", eq: "..."}
+      // entry/mid are dollar strings — parse them
+      var parseSalK = function(s){ return parseInt(String(s||'').replace(/[$K+,]/g,''))||0; };
+      var compK = medSal ? (parseSalK(medSal.mid) || parseSalK(medSal.entry)) : 0;
       if(!compK || isNaN(compK)) compK = Math.round((tier===1?195:tier===2?152:101) * (miCtx.mult||1));
       var compIdx = tier===1?92:tier===2?105:118;
       var oppScore = Math.min(100, Math.round(
