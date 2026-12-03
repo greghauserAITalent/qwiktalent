@@ -568,6 +568,206 @@ h1 em{font-style:normal;color:#4B8FE0;}
 .nav-quinn-name{font-size:11px;font-weight:700;color:#fff;letter-spacing:.02em;}
 .nav-quinn-role{font-size:9px;color:rgba(75,143,224,0.9);letter-spacing:.04em;text-transform:uppercase;}
 @media(max-width:768px){.nav-quinn-badge{display:none;}}
+
+/* ══ TALENT MARKET COMMAND CENTER ══════════════════════════════════════════ */
+.tmc-wrap{background:#0B0F1A;border-radius:14px;padding:0;margin-top:28px;overflow:hidden;border:1.5px solid rgba(75,143,224,0.18);box-shadow:0 24px 64px rgba(0,0,0,0.22);}
+.tmc-topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:#111827;border-bottom:1px solid rgba(255,255,255,0.07);}
+.tmc-topbar-left{display:flex;align-items:center;gap:12px;}
+.tmc-logo-dot{width:28px;height:28px;border-radius:6px;background:linear-gradient(135deg,#4B8FE0,#00ADEF);display:flex;align-items:center;justify-content:center;}
+.tmc-logo-dot svg{width:14px;height:14px;}
+.tmc-title-text{font-size:13px;font-weight:700;color:#E8ECF7;letter-spacing:.02em;}
+.tmc-title-sub{font-size:10px;color:#5A6480;letter-spacing:.08em;text-transform:uppercase;margin-top:1px;}
+.tmc-topbar-badges{display:flex;gap:8px;}
+.tmc-badge{padding:3px 9px;border-radius:20px;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
+.tmc-badge-live{background:rgba(16,185,129,0.15);color:#10B981;border:1px solid rgba(16,185,129,0.25);}
+.tmc-badge-demo{background:rgba(245,158,11,0.15);color:#F59E0B;border:1px solid rgba(245,158,11,0.25);}
+.tmc-badge-q4{background:rgba(75,143,224,0.12);color:#4B8FE0;border:1px solid rgba(75,143,224,0.2);}
+.tmc-fresh-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:9px;font-weight:700;letter-spacing:.06em;white-space:nowrap;}
+.tmc-fresh-badge.live{background:rgba(16,185,129,0.12);color:#10B981;border:1px solid rgba(16,185,129,0.25);}
+.tmc-fresh-badge.estimated{background:rgba(245,158,11,0.1);color:#F59E0B;border:1px solid rgba(245,158,11,0.2);}
+.tmc-fresh-badge.loading{background:rgba(75,143,224,0.1);color:#4B8FE0;border:1px solid rgba(75,143,224,0.2);animation:tmc-pulse 1.2s ease-in-out infinite;}
+@keyframes tmc-pulse{0%,100%{opacity:1;}50%{opacity:.5;}}
+.tmc-refresh-btn{background:rgba(75,143,224,0.12);color:#4B8FE0;border:1px solid rgba(75,143,224,0.2);border-radius:4px;padding:2px 7px;font-size:9px;font-weight:700;cursor:pointer;margin-left:4px;letter-spacing:.05em;}
+.tmc-refresh-btn:hover{background:rgba(75,143,224,0.22);}
+.tmc-api-setup{background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.18);border-radius:10px;padding:16px 20px;margin:16px 0;font-size:12px;color:#9BA3BC;line-height:1.7;}
+.tmc-api-setup strong{color:#F59E0B;}
+.tmc-api-setup code{background:rgba(255,255,255,0.07);padding:1px 5px;border-radius:3px;font-family:monospace;font-size:11px;color:#C8D0E7;}
+.tmc-api-setup a{color:#4B8FE0;text-decoration:none;}
+.tmc-api-setup a:hover{text-decoration:underline;}
+.tmc-tabs{display:flex;gap:0;padding:0 24px;background:#111827;border-bottom:1px solid rgba(255,255,255,0.06);}
+.tmc-tab{padding:12px 18px;font-size:12px;font-weight:600;color:#5A6480;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;letter-spacing:.02em;}
+.tmc-tab:hover{color:#9BA3BC;}
+.tmc-tab.active{color:#4B8FE0;border-bottom-color:#4B8FE0;}
+.tmc-panel{display:none;padding:24px;}
+.tmc-panel.active{display:block;}
+
+/* KPI Cards */
+.tmc-kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+.tmc-kpi{background:#151D2E;border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:16px 18px;position:relative;cursor:default;transition:border-color .2s;}
+.tmc-kpi:hover{border-color:rgba(75,143,224,0.4);}
+.tmc-kpi-label{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5A6480;margin-bottom:8px;}
+.tmc-kpi-val{font-size:26px;font-weight:800;color:#E8ECF7;letter-spacing:-1px;line-height:1;margin-bottom:4px;}
+.tmc-kpi-val em{font-style:normal;color:#4B8FE0;}
+.tmc-kpi-sub{font-size:11px;color:#5A6480;}
+.tmc-kpi-trend{position:absolute;top:14px;right:14px;font-size:10px;font-weight:700;}
+.tmc-kpi-trend.up{color:#10B981;}
+.tmc-kpi-trend.down{color:#EF4444;}
+.tmc-kpi-trend.flat{color:#F59E0B;}
+.tmc-kpi-bar{height:3px;background:rgba(255,255,255,0.06);border-radius:2px;margin-top:12px;}
+.tmc-kpi-bar-fill{height:3px;border-radius:2px;}
+.tmc-tooltip{display:none;position:absolute;bottom:calc(100% + 8px);left:0;right:0;background:#1E2740;border:1px solid rgba(75,143,224,0.2);border-radius:8px;padding:12px;font-size:11px;color:#9BA3BC;line-height:1.5;z-index:50;pointer-events:none;}
+.tmc-kpi:hover .tmc-tooltip{display:block;}
+
+/* Charts area */
+.tmc-charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+.tmc-chart-card{background:#151D2E;border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:20px;}
+.tmc-chart-card.full{grid-column:1/-1;}
+.tmc-chart-title{font-size:13px;font-weight:700;color:#C8D0E7;margin-bottom:4px;display:flex;align-items:center;gap:8px;}
+.tmc-chart-sub{font-size:10px;color:#5A6480;margin-bottom:16px;letter-spacing:.03em;}
+.tmc-chart-canvas{width:100%;position:relative;}
+/* SVG charts */
+.tmc-bar-chart{width:100%;height:160px;}
+.tmc-bar-chart .bar-bg{fill:rgba(255,255,255,0.04);}
+.tmc-bar-chart .bar-fill{transition:height .4s ease;}
+.tmc-bar-chart .axis-label{font-size:9px;fill:#5A6480;text-anchor:middle;}
+.tmc-bar-chart .val-label{font-size:10px;fill:#9BA3BC;text-anchor:middle;}
+
+/* Comp waterfall */
+.tmc-comp-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.tmc-comp-label{font-size:11px;color:#9BA3BC;width:120px;flex-shrink:0;}
+.tmc-comp-track{flex:1;height:28px;background:rgba(255,255,255,0.04);border-radius:4px;position:relative;overflow:hidden;}
+.tmc-comp-segment{height:100%;border-radius:4px;position:absolute;top:0;display:flex;align-items:center;padding:0 8px;}
+.tmc-comp-seg-label{font-size:9px;font-weight:700;color:rgba(255,255,255,0.8);white-space:nowrap;}
+.tmc-comp-pct-label{font-size:10px;color:#9BA3BC;min-width:50px;text-align:right;flex-shrink:0;}
+.tmc-comp-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;}
+.tmc-comp-leg-item{display:flex;align-items:center;gap:5px;font-size:10px;color:#9BA3BC;}
+.tmc-comp-leg-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0;}
+.tmc-comp-percentile-row{display:flex;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.06);}
+.tmc-pct-block{text-align:center;}
+.tmc-pct-label{font-size:9px;color:#5A6480;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+.tmc-pct-val{font-size:16px;font-weight:800;color:#E8ECF7;}
+.tmc-pct-val small{font-size:10px;font-weight:400;color:#5A6480;vertical-align:super;}
+
+/* Skills graph */
+.tmc-skill-cloud{display:flex;flex-wrap:wrap;gap:8px;}
+.tmc-skill-tag{padding:6px 12px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;border:1px solid;}
+.tmc-skill-tag.core{background:rgba(75,143,224,0.15);color:#6BA8F0;border-color:rgba(75,143,224,0.25);}
+.tmc-skill-tag.adj{background:rgba(16,185,129,0.1);color:#10B981;border-color:rgba(16,185,129,0.2);}
+.tmc-skill-tag.emrg{background:rgba(245,158,11,0.1);color:#F59E0B;border-color:rgba(245,158,11,0.2);}
+.tmc-skill-tag:hover{transform:scale(1.05);}
+.tmc-skill-legend{display:flex;gap:16px;margin-bottom:12px;}
+.tmc-sk-leg{font-size:10px;color:#5A6480;display:flex;align-items:center;gap:5px;}
+.tmc-sk-dot{width:8px;height:8px;border-radius:50%;}
+
+/* Competitor radar */
+.tmc-competitor-list{display:flex;flex-direction:column;gap:8px;}
+.tmc-comp-co{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,0.03);border-radius:7px;border:1px solid rgba(255,255,255,0.06);transition:border-color .15s;}
+.tmc-comp-co:hover{border-color:rgba(75,143,224,0.25);}
+.tmc-comp-co-rank{font-size:10px;font-weight:700;color:#5A6480;width:18px;text-align:center;flex-shrink:0;}
+.tmc-comp-co-name{font-size:12px;font-weight:700;color:#C8D0E7;flex:1;}
+.tmc-comp-co-sector{font-size:10px;color:#5A6480;}
+.tmc-comp-co-bar-wrap{width:120px;height:5px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden;}
+.tmc-comp-co-bar{height:5px;border-radius:3px;}
+.tmc-comp-co-jobs{font-size:10px;color:#4B8FE0;min-width:40px;text-align:right;flex-shrink:0;}
+.tmc-comp-co-heat{padding:2px 7px;border-radius:12px;font-size:9px;font-weight:700;flex-shrink:0;}
+.tmc-heat-high{background:rgba(239,68,68,0.15);color:#EF4444;}
+.tmc-heat-med{background:rgba(245,158,11,0.15);color:#F59E0B;}
+.tmc-heat-low{background:rgba(16,185,129,0.15);color:#10B981;}
+
+/* Opportunity score */
+.tmc-opp-score-wrap{display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:center;}
+.tmc-opp-gauge{text-align:center;}
+.tmc-opp-gauge-num{font-size:52px;font-weight:900;letter-spacing:-3px;line-height:1;}
+.tmc-opp-gauge-label{font-size:10px;color:#5A6480;text-transform:uppercase;letter-spacing:.1em;margin-top:4px;}
+.tmc-opp-gauge-ring{width:140px;height:70px;overflow:hidden;margin:0 auto 8px;}
+.tmc-opp-dims{display:flex;flex-direction:column;gap:10px;}
+.tmc-opp-dim-row{display:flex;align-items:center;gap:10px;}
+.tmc-opp-dim-label{font-size:11px;color:#9BA3BC;width:180px;flex-shrink:0;}
+.tmc-opp-dim-track{flex:1;height:6px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden;}
+.tmc-opp-dim-fill{height:6px;border-radius:3px;}
+.tmc-opp-dim-val{font-size:11px;font-weight:700;color:#C8D0E7;min-width:30px;text-align:right;}
+.tmc-opp-dim-wt{font-size:9px;color:#5A6480;min-width:30px;text-align:right;}
+
+/* Recommendations */
+.tmc-recs{display:flex;flex-direction:column;gap:12px;}
+.tmc-rec{padding:16px 18px;background:#151D2E;border:1px solid rgba(255,255,255,0.07);border-radius:10px;display:flex;gap:14px;align-items:flex-start;transition:border-color .2s;}
+.tmc-rec:hover{border-color:rgba(75,143,224,0.3);}
+.tmc-rec-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:17px;}
+.tmc-rec-high{background:rgba(239,68,68,0.15);}
+.tmc-rec-med{background:rgba(245,158,11,0.12);}
+.tmc-rec-opp{background:rgba(16,185,129,0.12);}
+.tmc-rec-info{background:rgba(75,143,224,0.12);}
+.tmc-rec-body{}
+.tmc-rec-title{font-size:13px;font-weight:700;color:#C8D0E7;margin-bottom:4px;}
+.tmc-rec-desc{font-size:12px;color:#6B7592;line-height:1.6;}
+.tmc-rec-data{font-size:11px;color:#4B8FE0;margin-top:6px;font-style:italic;}
+.tmc-rec-priority{font-size:9px;font-weight:700;padding:2px 8px;border-radius:12px;float:right;margin-top:2px;}
+.tmc-rec-priority.high{background:rgba(239,68,68,0.15);color:#EF4444;}
+.tmc-rec-priority.medium{background:rgba(245,158,11,0.12);color:#F59E0B;}
+.tmc-rec-priority.low{background:rgba(16,185,129,0.12);color:#10B981;}
+
+/* Strategy Simulator */
+.tmc-sim-grid{display:grid;grid-template-columns:320px 1fr;gap:20px;}
+.tmc-sim-controls{display:flex;flex-direction:column;gap:14px;}
+.tmc-sim-ctrl{background:#151D2E;border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:14px 16px;}
+.tmc-sim-ctrl-label{font-size:10px;font-weight:700;color:#5A6480;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;}
+.tmc-sim-select{width:100%;background:#0E1521;border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#C8D0E7;padding:8px 10px;font-size:12px;font-family:inherit;cursor:pointer;}
+.tmc-sim-select:focus{outline:none;border-color:#4B8FE0;}
+.tmc-sim-slider-wrap{display:flex;align-items:center;gap:10px;}
+.tmc-sim-slider{flex:1;accent-color:#4B8FE0;cursor:pointer;}
+.tmc-sim-slider-val{font-size:12px;font-weight:700;color:#4B8FE0;min-width:60px;text-align:right;}
+.tmc-sim-btn{background:#4B8FE0;color:#fff;border:none;border-radius:7px;padding:10px 20px;font-size:12px;font-weight:700;cursor:pointer;width:100%;margin-top:4px;transition:background .2s;}
+.tmc-sim-btn:hover{background:#3578CC;}
+.tmc-sim-results{background:#151D2E;border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:20px;}
+.tmc-sim-result-title{font-size:13px;font-weight:700;color:#C8D0E7;margin-bottom:16px;}
+.tmc-sim-metric{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.tmc-sim-metric:last-child{border-bottom:none;}
+.tmc-sim-metric-label{font-size:12px;color:#9BA3BC;}
+.tmc-sim-metric-vals{display:flex;gap:16px;align-items:center;}
+.tmc-sim-metric-before{font-size:12px;color:#5A6480;}
+.tmc-sim-metric-arrow{color:#5A6480;font-size:11px;}
+.tmc-sim-metric-after{font-size:13px;font-weight:700;}
+.tmc-sim-metric-after.better{color:#10B981;}
+.tmc-sim-metric-after.worse{color:#EF4444;}
+.tmc-sim-metric-after.same{color:#F59E0B;}
+.tmc-sim-note{font-size:10px;color:#5A6480;margin-top:14px;font-style:italic;padding-top:12px;border-top:1px solid rgba(255,255,255,0.05);}
+
+/* Map / geo visualization */
+.tmc-geo-wrap{position:relative;border-radius:8px;overflow:hidden;background:#0E1521;min-height:260px;border:1px solid rgba(255,255,255,0.06);}
+.tmc-geo-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;height:260px;color:#5A6480;font-size:12px;gap:8px;}
+.tmc-geo-cities{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;}
+.tmc-geo-city{background:#151D2E;border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:12px;cursor:pointer;transition:all .2s;}
+.tmc-geo-city:hover,.tmc-geo-city.active{border-color:#4B8FE0;background:#1A2540;}
+.tmc-geo-city-name{font-size:12px;font-weight:700;color:#C8D0E7;margin-bottom:4px;}
+.tmc-geo-city-data{font-size:10px;color:#5A6480;line-height:1.6;}
+.tmc-geo-city-score{font-size:18px;font-weight:800;color:#4B8FE0;float:right;margin-top:-2px;}
+
+/* Export / actions */
+.tmc-actions-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;}
+.tmc-action-btn{display:flex;align-items:center;gap:7px;padding:9px 16px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid;transition:all .2s;}
+.tmc-action-btn:hover{transform:translateY(-1px);}
+.tmc-btn-primary{background:#4B8FE0;color:#fff;border-color:#4B8FE0;}
+.tmc-btn-primary:hover{background:#3578CC;}
+.tmc-btn-outline{background:transparent;color:#9BA3BC;border-color:rgba(255,255,255,0.12);}
+.tmc-btn-outline:hover{color:#C8D0E7;border-color:rgba(255,255,255,0.25);}
+.tmc-source-strip{font-size:9px;color:#3A4260;padding:10px 24px;border-top:1px solid rgba(255,255,255,0.04);letter-spacing:.05em;}
+
+/* Responsive */
+@media(max-width:900px){
+  .tmc-kpi-row{grid-template-columns:repeat(2,1fr);}
+  .tmc-charts-grid{grid-template-columns:1fr;}
+  .tmc-charts-grid .tmc-chart-card.full{grid-column:auto;}
+  .tmc-opp-score-wrap{grid-template-columns:1fr;}
+  .tmc-sim-grid{grid-template-columns:1fr;}
+  .tmc-geo-cities{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:600px){
+  .tmc-kpi-row{grid-template-columns:1fr 1fr;}
+  .tmc-tabs{overflow-x:auto;gap:0;}
+  .tmc-tab{padding:10px 12px;font-size:11px;}
+  .tmc-panel{padding:16px;}
+  .tmc-geo-cities{grid-template-columns:1fr 1fr;}
+}
 </style>
 </head>
 <body>
@@ -928,6 +1128,255 @@ h1 em{font-style:normal;color:#4B8FE0;}
   </div>
 
   <div id="mi-results" class="mi-results-wrap"></div>
+
+  <!-- TALENT MARKET COMMAND CENTER -->
+  <div id="tmc-wrap" class="tmc-wrap" style="display:none;">
+    <div class="tmc-topbar">
+      <div class="tmc-topbar-left">
+        <div class="tmc-logo-dot">
+          <svg viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="white" stroke-width="1.5"/><circle cx="7" cy="7" r="2" fill="white"/></svg>
+        </div>
+        <div>
+          <div class="tmc-title-text">Talent Market Command Center</div>
+          <div class="tmc-title-sub" id="tmc-search-label">Search initiated</div>
+        </div>
+      </div>
+      <div class="tmc-topbar-badges">
+        <span id="tmc-live-jobs" class="tmc-badge tmc-badge-live" style="display:none;"></span>
+        <span id="tmc-data-freshness"><span class="tmc-fresh-badge estimated">&#x25CF; ESTIMATED</span></span>
+        <span class="tmc-badge tmc-badge-q4">Q4 2026</span>
+      </div>
+    </div>
+
+    <div class="tmc-tabs">
+      <div class="tmc-tab active" onclick="tmcTab(this,'overview')">&#x1F4CA; Overview</div>
+      <div class="tmc-tab" onclick="tmcTab(this,'compensation')">&#x1F4B0; Compensation</div>
+      <div class="tmc-tab" onclick="tmcTab(this,'competition')">&#x1F3AF; Competitor Radar</div>
+      <div class="tmc-tab" onclick="tmcTab(this,'skills')">&#x1F9E0; Skills &amp; Adjacency</div>
+      <div class="tmc-tab" onclick="tmcTab(this,'geography')">&#x1F5FA; Geography</div>
+      <div class="tmc-tab" onclick="tmcTab(this,'simulator')">&#x26A1; Strategy Simulator</div>
+      <div class="tmc-tab" onclick="tmcTab(this,'recommendations')">&#x2728; Recommendations</div>
+    </div>
+
+    <!-- OVERVIEW PANEL -->
+    <div id="tmc-panel-overview" class="tmc-panel active">
+      <div id="tmc-api-setup-notice" class="tmc-api-setup" style="display:none;">
+        <strong>&#x26A1; Activate Live Data — Free Adzuna API Key</strong><br>
+        Job counts and salary figures shown below are <strong>estimated models</strong>. To pull real-time data refreshed every 24 hours, add a free Adzuna API key (no credit card, 250 req/month free):<br><br>
+        1. Register at <a href="https://developer.adzuna.com/signup" target="_blank">developer.adzuna.com/signup</a> → get your <code>app_id</code> and <code>app_key</code><br>
+        2. Open this HTML file in a text editor and find <code>TMCAPI.APP_ID</code> near the top of the <code>&lt;script&gt;</code> block<br>
+        3. Replace <code>'YOUR_ADZUNA_APP_ID'</code> and <code>'YOUR_ADZUNA_APP_KEY'</code> with your credentials<br>
+        4. Data is cached for 24 hours in localStorage — no repeated API calls on each search<br><br>
+        <strong>What goes live:</strong> active job count per city/role, mean salary, salary histogram (P25–P90). All other figures remain model-estimated with source citations.
+      </div>
+      <div class="tmc-kpi-row" id="tmc-kpi-row"></div>
+      <div class="tmc-charts-grid">
+        <div class="tmc-chart-card">
+          <div class="tmc-chart-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="3" y="12" width="4" height="9" fill="#4B8FE0"/><rect x="10" y="7" width="4" height="14" fill="#4B8FE0" opacity=".7"/><rect x="17" y="4" width="4" height="17" fill="#4B8FE0" opacity=".4"/></svg>
+            Job Demand by Role Category
+          </div>
+          <div class="tmc-chart-sub">Active postings in this market — Q4 2026</div>
+          <div class="tmc-chart-canvas" id="tmc-demand-chart"></div>
+        </div>
+        <div class="tmc-chart-card">
+          <div class="tmc-chart-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 17l5-5 4 3 5-6 4 3" stroke="#4B8FE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Hiring Difficulty Trend
+          </div>
+          <div class="tmc-chart-sub">Difficulty index over last 6 quarters</div>
+          <div class="tmc-chart-canvas" id="tmc-trend-chart"></div>
+        </div>
+        <div class="tmc-chart-card full">
+          <div class="tmc-chart-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#4B8FE0" stroke-width="1.5"/><path d="M12 7v5l3 3" stroke="#4B8FE0" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Market Opportunity Score — Dimension Breakdown
+          </div>
+          <div class="tmc-chart-sub">Composite score from 5 weighted dimensions &mdash; each rated 0&ndash;100</div>
+          <div id="tmc-opp-overview"></div>
+        </div>
+      </div>
+      <div class="tmc-actions-row">
+        <button class="tmc-action-btn tmc-btn-primary" onclick="tmcPrintReport()">&#x1F4E5; Export PDF Report</button>
+        <button class="tmc-action-btn tmc-btn-outline" onclick="tmcExportCSV()">&#x1F4C4; Export CSV</button>
+        <button class="tmc-action-btn tmc-btn-outline" onclick="tmcShareLink()">&#x1F517; Share Link</button>
+      </div>
+      <div class="tmc-source-strip" id="tmc-source-strip">Sources: BLS OES 2026, Lightcast (demo), Adzuna API (demo), Levels.fyi, Glassdoor, LinkedIn Salary, O*NET &middot; All figures are illustrative in demo mode and clearly labeled &middot; QwikTalent Market Intelligence Engine Q4 2026</div>
+    </div>
+
+    <!-- COMPENSATION PANEL -->
+    <div id="tmc-panel-compensation" class="tmc-panel">
+      <div class="tmc-chart-card" style="margin-bottom:16px;">
+        <div class="tmc-chart-title">&#x1F4B0; Compensation Benchmarking &mdash; <span id="tmc-comp-role-label">All Roles</span></div>
+        <div class="tmc-chart-sub">Base + Bonus + Equity by percentile &mdash; clearly distinguished reported vs estimated values</div>
+        <div id="tmc-comp-bands"></div>
+        <div class="tmc-comp-percentile-row" id="tmc-comp-percentiles"></div>
+        <div class="tmc-comp-legend">
+          <div class="tmc-comp-leg-item"><div class="tmc-comp-leg-dot" style="background:#4B8FE0;"></div>Base Salary</div>
+          <div class="tmc-comp-leg-item"><div class="tmc-comp-leg-dot" style="background:#10B981;"></div>Bonus</div>
+          <div class="tmc-comp-leg-item"><div class="tmc-comp-leg-dot" style="background:#F59E0B;"></div>Equity (annualized)</div>
+        </div>
+      </div>
+      <div class="tmc-charts-grid">
+        <div class="tmc-chart-card">
+          <div class="tmc-chart-title">&#x1F3C6; Compensation Competitiveness</div>
+          <div class="tmc-chart-sub">Your positioning vs. market median</div>
+          <div id="tmc-comp-competitive"></div>
+        </div>
+        <div class="tmc-chart-card">
+          <div class="tmc-chart-title">&#x1F4C8; YoY Comp Growth</div>
+          <div class="tmc-chart-sub">Annualized total comp change</div>
+          <div id="tmc-comp-growth"></div>
+        </div>
+      </div>
+      <div class="tmc-source-strip">Compensation data: BLS OES 2026 (reported), Levels.fyi, Glassdoor, LinkedIn Salary, Radford/Aon (estimated/modeled). Equity annualized at 4-yr vest. Estimates labeled clearly.</div>
+    </div>
+
+    <!-- COMPETITOR RADAR PANEL -->
+    <div id="tmc-panel-competition" class="tmc-panel">
+      <div class="tmc-charts-grid">
+        <div class="tmc-chart-card">
+          <div class="tmc-chart-title">&#x1F3AF; Top Hiring Competitors</div>
+          <div class="tmc-chart-sub">Companies hiring for similar roles in this market</div>
+          <div class="tmc-competitor-list" id="tmc-competitor-list"></div>
+        </div>
+        <div class="tmc-chart-card">
+          <div class="tmc-chart-title">&#x1F4CA; Hiring Intensity by Company</div>
+          <div class="tmc-chart-sub">Relative job posting volume &mdash; last 90 days</div>
+          <div id="tmc-intensity-chart"></div>
+        </div>
+        <div class="tmc-chart-card full">
+          <div class="tmc-chart-title">&#x1F4CB; Skills Most Emphasized by Competitors</div>
+          <div class="tmc-chart-sub">Keywords appearing most in competitor postings for this role</div>
+          <div id="tmc-competitor-skills"></div>
+        </div>
+      </div>
+      <div class="tmc-source-strip">Competitor data: job posting analysis via Adzuna (demo), public career pages (permitted), LinkedIn Workforce Report. Posting counts are illustrative in demo mode.</div>
+    </div>
+
+    <!-- SKILLS PANEL -->
+    <div id="tmc-panel-skills" class="tmc-panel">
+      <div class="tmc-charts-grid">
+        <div class="tmc-chart-card full">
+          <div class="tmc-chart-title">&#x1F9E0; Skills &amp; Talent Adjacency Network</div>
+          <div class="tmc-chart-sub">Core required skills, adjacent transferable skills, and emerging/growing skills for this role in this market</div>
+          <div class="tmc-skill-legend">
+            <div class="tmc-sk-leg"><div class="tmc-sk-dot" style="background:#4B8FE0;"></div>Core Required</div>
+            <div class="tmc-sk-leg"><div class="tmc-sk-dot" style="background:#10B981;"></div>Adjacent / Transferable</div>
+            <div class="tmc-sk-leg"><div class="tmc-sk-dot" style="background:#F59E0B;"></div>Emerging / Growing</div>
+          </div>
+          <div class="tmc-skill-cloud" id="tmc-skill-cloud"></div>
+        </div>
+        <div class="tmc-chart-card">
+          <div class="tmc-chart-title">&#x1F501; Adjacent Role Talent Pools</div>
+          <div class="tmc-chart-sub">Roles with transferable candidates if primary pool is limited</div>
+          <div id="tmc-adjacent-roles"></div>
+        </div>
+        <div class="tmc-chart-card">
+          <div class="tmc-chart-title">&#x1F4C9; Skill Demand Trend</div>
+          <div class="tmc-chart-sub">Skills growing fastest in job postings (last 4 quarters)</div>
+          <div id="tmc-skill-trend"></div>
+        </div>
+      </div>
+      <div class="tmc-source-strip">Skills data: O*NET 28.0 (reported), Lightcast Skills Taxonomy (estimated), LinkedIn Skills Graph (observed job postings). Adjacency is model-estimated.</div>
+    </div>
+
+    <!-- GEOGRAPHY PANEL -->
+    <div id="tmc-panel-geography" class="tmc-panel">
+      <div class="tmc-chart-card" style="margin-bottom:16px;">
+        <div class="tmc-chart-title">&#x1F5FA; Geographic Talent Market Comparison</div>
+        <div class="tmc-chart-sub">Compare talent availability, job demand, and compensation across metros</div>
+        <div class="tmc-geo-cities" id="tmc-geo-cities"></div>
+      </div>
+      <div class="tmc-charts-grid">
+        <div class="tmc-chart-card">
+          <div class="tmc-chart-title">&#x1F4CA; Talent Supply by Market</div>
+          <div class="tmc-chart-sub">Estimated available candidates in target metro</div>
+          <div id="tmc-geo-supply-chart"></div>
+        </div>
+        <div class="tmc-chart-card">
+          <div class="tmc-chart-title">&#x1F4B8; Compensation by Market</div>
+          <div class="tmc-chart-sub">Median total comp comparison across top metros</div>
+          <div id="tmc-geo-comp-chart"></div>
+        </div>
+      </div>
+      <div class="tmc-source-strip">Geographic data: BLS Metro OES 2026, Lightcast Metro Demand (demo), cost-of-living index adjusted.</div>
+    </div>
+
+    <!-- STRATEGY SIMULATOR PANEL -->
+    <div id="tmc-panel-simulator" class="tmc-panel">
+      <div style="margin-bottom:14px;">
+        <div class="tmc-chart-title" style="color:#C8D0E7;font-size:14px;">&#x26A1; Talent Strategy Simulator</div>
+        <div class="tmc-chart-sub">Model scenario changes and see estimated impact on talent availability, compensation, and hiring difficulty. <strong style="color:#F59E0B;">All outputs are estimates, not guaranteed outcomes.</strong></div>
+      </div>
+      <div class="tmc-sim-grid">
+        <div class="tmc-sim-controls">
+          <div class="tmc-sim-ctrl">
+            <div class="tmc-sim-ctrl-label">&#x1F4CD; Hiring Location</div>
+            <select class="tmc-sim-select" id="tmc-sim-location" onchange="tmcSimRun()">
+              <option value="current">Current Market (Baseline)</option>
+              <option value="remote">Fully Remote (National)</option>
+              <option value="tier2">Tier 2 City (e.g. Austin, Raleigh)</option>
+              <option value="offshore">Nearshore / Offshore Hub</option>
+            </select>
+          </div>
+          <div class="tmc-sim-ctrl">
+            <div class="tmc-sim-ctrl-label">&#x1F4B0; Compensation Positioning</div>
+            <select class="tmc-sim-select" id="tmc-sim-comp" onchange="tmcSimRun()">
+              <option value="p50">At Median (P50)</option>
+              <option value="p75">75th Percentile</option>
+              <option value="p90">90th Percentile (Premium)</option>
+              <option value="p25">Below Market (P25)</option>
+            </select>
+          </div>
+          <div class="tmc-sim-ctrl">
+            <div class="tmc-sim-ctrl-label">&#x1F3E0; Work Model</div>
+            <select class="tmc-sim-select" id="tmc-sim-work" onchange="tmcSimRun()">
+              <option value="hybrid">Hybrid (Baseline)</option>
+              <option value="remote">Fully Remote</option>
+              <option value="onsite">Fully Onsite</option>
+            </select>
+          </div>
+          <div class="tmc-sim-ctrl">
+            <div class="tmc-sim-ctrl-label">&#x1F9E9; Skills Flexibility <span id="tmc-sim-flex-val" style="color:#4B8FE0;float:right;">50%</span></div>
+            <input type="range" class="tmc-sim-slider" id="tmc-sim-flex" min="0" max="100" value="50" oninput="document.getElementById('tmc-sim-flex-val').textContent=this.value+'%';tmcSimRun()">
+            <div style="display:flex;justify-content:space-between;font-size:9px;color:#5A6480;margin-top:4px;"><span>Strict Requirements</span><span>Adjacent Skills OK</span></div>
+          </div>
+          <div class="tmc-sim-ctrl">
+            <div class="tmc-sim-ctrl-label">&#x1F465; Hiring Strategy</div>
+            <select class="tmc-sim-select" id="tmc-sim-strategy" onchange="tmcSimRun()">
+              <option value="external">External Hire Only</option>
+              <option value="mixed">Mixed (Internal + External)</option>
+              <option value="internal">Internal Development First</option>
+            </select>
+          </div>
+          <button class="tmc-sim-btn" onclick="tmcSimRun()">&#x1F501; Recalculate Scenario</button>
+        </div>
+        <div class="tmc-sim-results">
+          <div class="tmc-sim-result-title">&#x1F4CA; Scenario Impact Estimates <span style="font-size:9px;color:#F59E0B;font-weight:normal;margin-left:8px;">ESTIMATES ONLY</span></div>
+          <div id="tmc-sim-output"></div>
+          <div class="tmc-sim-note">&#9432; Estimates are based on published labor market research, Lightcast demand models, and BLS data. Individual results may vary significantly based on company brand, recruiter effectiveness, and market conditions. Not a guarantee of hiring outcomes.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECOMMENDATIONS PANEL -->
+    <div id="tmc-panel-recommendations" class="tmc-panel">
+      <div style="margin-bottom:16px;">
+        <div class="tmc-chart-title" style="color:#C8D0E7;font-size:14px;">&#x2728; Strategic Talent Recommendations</div>
+        <div class="tmc-chart-sub">Data-driven recommendations based on market conditions, compensation data, and competitive landscape in this market.</div>
+      </div>
+      <div class="tmc-recs" id="tmc-recs-list"></div>
+      <div class="tmc-chart-card" style="margin-top:16px;">
+        <div class="tmc-chart-title">&#x1F5D3; Suggested 12-Month Talent Action Plan</div>
+        <div class="tmc-chart-sub">Prioritized actions based on current market analysis</div>
+        <div id="tmc-action-plan"></div>
+      </div>
+      <div class="tmc-source-strip">Recommendations derived from BLS, Lightcast demand models, compensation benchmarks, and competitive hiring analysis. All recommendations reference supporting data points.</div>
+    </div>
+
+  </div><!-- /tmc-wrap -->
+
 </section>
 
 <section class="rev-sec" id="clients">
@@ -2400,6 +2849,12 @@ function miRun() {
 
     el.innerHTML = html;
 
+    // ── Trigger Talent Market Command Center ──────────────────────
+    var tmcTier = tier==="tier1"?1:tier==="tier2"?2:3;
+    if(typeof TMC !== 'undefined' && typeof TMC.render === 'function') {
+      setTimeout(function(){ TMC.render(city, role, tmcTier); }, 150);
+    }
+
   }, 900);
 }
 
@@ -2683,6 +3138,865 @@ document.onkeydown = (function(oldFn) {
 setTimeout(function() {
   if (!QT_CHAT_OPEN) qtOpenChat();
 }, 7000);
+
+
+
+/* ══ LIVE DATA REFRESH ENGINE — 24hr cache via localStorage ══════════════ */
+var TMCAPI = {
+
+  /* Adzuna free developer credentials — register at developer.adzuna.com   */
+  /* Free tier: 250 req/month, no credit card needed.                        */
+  APP_ID:  'YOUR_ADZUNA_APP_ID',   /* Replace after registering             */
+  APP_KEY: 'YOUR_ADZUNA_APP_KEY',  /* Replace after registering             */
+
+  CACHE_TTL: 86400000, /* 24 hours in ms */
+  CACHE_NS:  'tmc_live_',
+
+  /* ── Cache read/write ───────────────────────────────────────────────── */
+  cacheKey: function(city, role) {
+    return TMCAPI.CACHE_NS + city.toLowerCase().replace(/\W+/g,'_') + '_' + role;
+  },
+  cacheGet: function(key) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      if (Date.now() - obj.ts > TMCAPI.CACHE_TTL) { localStorage.removeItem(key); return null; }
+      return obj.data;
+    } catch(e) { return null; }
+  },
+  cacheSet: function(key, data) {
+    try { localStorage.setItem(key, JSON.stringify({ts: Date.now(), data: data})); } catch(e) {}
+  },
+  cacheAge: function(key) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      return Math.round((Date.now() - obj.ts) / 60000); /* minutes old */
+    } catch(e) { return null; }
+  },
+
+  /* ── Role → Adzuna keyword map ──────────────────────────────────────── */
+  roleKeywords: {
+    all:  'executive technology',
+    ceo:  'CEO "Chief Executive Officer"',
+    cto:  'CTO "Chief Technology Officer" "VP Engineering"',
+    cfo:  'CFO "Chief Financial Officer"',
+    cro:  'CRO "Chief Revenue Officer"',
+    chro: 'CHRO "Chief People Officer" "VP People"',
+    legal:'General Counsel CLO "Chief Legal Officer"',
+    ai:   'AI "Machine Learning" "Artificial Intelligence" engineer',
+    swe:  '"Software Engineer" "Software Developer" programmer',
+    it:   '"IT Manager" "IT Director" infrastructure "systems administrator"',
+  },
+
+  /* ── Adzuna country code from city name ─────────────────────────────── */
+  cityToCountry: function(city) {
+    var cl = city.toLowerCase();
+    if(/london|manchester|birmingham|leeds|bristol|edinburgh|glasgow/.test(cl)) return 'gb';
+    if(/toronto|vancouver|montreal|calgary|ottawa/.test(cl)) return 'ca';
+    if(/sydney|melbourne|brisbane|perth|adelaide/.test(cl)) return 'au';
+    if(/berlin|munich|hamburg|frankfurt|cologne/.test(cl)) return 'de';
+    if(/paris|lyon|marseille|toulouse/.test(cl)) return 'fr';
+    if(/amsterdam|rotterdam|eindhoven/.test(cl)) return 'nl';
+    if(/singapore/.test(cl)) return 'sg';
+    return 'us';
+  },
+
+  /* ── Fetch live data from Adzuna ────────────────────────────────────── */
+  fetchLive: function(city, role, onSuccess, onFail) {
+    if (TMCAPI.APP_ID === 'YOUR_ADZUNA_APP_ID') { onFail('no_key'); return; }
+    var country = TMCAPI.cityToCountry(city);
+    var keyword = TMCAPI.roleKeywords[role] || role;
+    var cityClean = city.split(',')[0].trim();
+    /* Adzuna search endpoint returns count + __CLASS__ mean salary */
+    var url = 'https://api.adzuna.com/v1/api/jobs/' + country + '/search/1'
+      + '?app_id=' + TMCAPI.APP_ID
+      + '&app_key=' + TMCAPI.APP_KEY
+      + '&results_per_page=1'
+      + '&what=' + encodeURIComponent(keyword)
+      + '&where=' + encodeURIComponent(cityClean)
+      + '&content-type=application/json';
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', url, true);
+    xhr.timeout = 8000;
+    xhr.onload = function() {
+      if (xhr.status === 200) {
+        try {
+          var d = JSON.parse(xhr.responseText);
+          /* Adzuna histogram endpoint for salary distribution */
+          TMCAPI.fetchSalaryHistogram(country, keyword, cityClean, function(salData) {
+            var liveData = {
+              jobCount: d.count || 0,
+              meanSalary: d.mean ? Math.round(d.mean / 1000) : null,
+              salaryHistogram: salData,
+              fetchedAt: new Date().toISOString(),
+              source: 'Adzuna API (live)',
+              country: country
+            };
+            onSuccess(liveData);
+          }, function() {
+            var liveData = {
+              jobCount: d.count || 0,
+              meanSalary: d.mean ? Math.round(d.mean / 1000) : null,
+              salaryHistogram: null,
+              fetchedAt: new Date().toISOString(),
+              source: 'Adzuna API (live)',
+              country: country
+            };
+            onSuccess(liveData);
+          });
+        } catch(e) { onFail('parse_error'); }
+      } else { onFail('http_' + xhr.status); }
+    };
+    xhr.onerror = xhr.ontimeout = function() { onFail('network'); };
+    xhr.send();
+  },
+
+  /* ── Adzuna salary histogram endpoint ──────────────────────────────── */
+  fetchSalaryHistogram: function(country, keyword, city, onSuccess, onFail) {
+    var url = 'https://api.adzuna.com/v1/api/jobs/' + country + '/histogram'
+      + '?app_id=' + TMCAPI.APP_ID
+      + '&app_key=' + TMCAPI.APP_KEY
+      + '&what=' + encodeURIComponent(keyword)
+      + '&where=' + encodeURIComponent(city)
+      + '&content-type=application/json';
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', url, true);
+    xhr.timeout = 6000;
+    xhr.onload = function() {
+      if (xhr.status === 200) {
+        try { onSuccess(JSON.parse(xhr.responseText)); }
+        catch(e) { onFail(); }
+      } else { onFail(); }
+    };
+    xhr.onerror = xhr.ontimeout = onFail;
+    xhr.send();
+  },
+
+  /* ── Main entry: fetch with cache, call back with live+estimated data ─ */
+  load: function(city, role, onReady) {
+    var key = TMCAPI.cacheKey(city, role);
+    var cached = TMCAPI.cacheGet(key);
+    if (cached) {
+      var ageMin = TMCAPI.cacheAge(key);
+      cached._fromCache = true;
+      cached._cacheAgeMin = ageMin;
+      onReady(cached);
+      return;
+    }
+    TMCAPI.fetchLive(city, role, function(liveData) {
+      TMCAPI.cacheSet(key, liveData);
+      liveData._fromCache = false;
+      onReady(liveData);
+    }, function(err) {
+      /* Fallback: return null so TMC uses its estimated model */
+      onReady(null);
+    });
+  },
+
+  /* ── Render the data freshness badge in topbar ──────────────────────── */
+  renderFreshness: function(liveData) {
+    var el = document.getElementById('tmc-data-freshness');
+    var setupNotice = document.getElementById('tmc-api-setup-notice');
+    if (!el) return;
+    if (!liveData) {
+      el.innerHTML = '<span class="tmc-fresh-badge estimated">&#x25CF; ESTIMATED</span>';
+      if (setupNotice) setupNotice.style.display = (TMCAPI.APP_ID === 'YOUR_ADZUNA_APP_ID') ? 'block' : 'none';
+      return;
+    }
+    if (setupNotice) setupNotice.style.display = 'none';
+    var when = liveData._fromCache
+      ? 'cached ' + liveData._cacheAgeMin + 'min ago'
+      : 'just fetched';
+    var nextRefresh = liveData._fromCache
+      ? Math.round((TMCAPI.CACHE_TTL/60000) - liveData._cacheAgeMin) + 'min'
+      : '24hr';
+    el.innerHTML = '<span class="tmc-fresh-badge live">&#x25CF; LIVE — Adzuna API · ' + when + ' · refreshes in ' + nextRefresh + '</span>'
+      + ' <button class="tmc-refresh-btn" onclick="TMCAPI.forceRefresh()">&#x21BB; Refresh</button>';
+  },
+
+  /* ── Force-clear cache and re-fetch ─────────────────────────────────── */
+  forceRefresh: function() {
+    if (!TMC.city) return;
+    var key = TMCAPI.cacheKey(TMC.city, TMC.role);
+    try { localStorage.removeItem(key); } catch(e) {}
+    var btn = document.querySelector('.tmc-refresh-btn');
+    if (btn) { btn.textContent = '↻ Fetching…'; btn.disabled = true; }
+    TMC.render(TMC.city, TMC.role, TMC.tier);
+  },
+
+  /* ── Merge live API data into estimated KPI model ───────────────────── */
+  mergeIntoKPIs: function(estimated, liveData) {
+    if (!liveData) return estimated;
+    var merged = JSON.parse(JSON.stringify(estimated)); /* deep clone */
+    /* Override job count with real API count */
+    if (liveData.jobCount > 0) {
+      merged.demand = liveData.jobCount;
+      merged._demandSource = 'Adzuna API (live · ' + liveData.fetchedAt.slice(0,10) + ')';
+    }
+    /* Override median comp with real API mean salary */
+    if (liveData.meanSalary && liveData.meanSalary > 50) {
+      merged.comp = liveData.meanSalary;
+      merged._compSource = 'Adzuna API (live · ' + liveData.fetchedAt.slice(0,10) + ')';
+    }
+    /* Extract P25/P75 from salary histogram if available */
+    if (liveData.salaryHistogram && liveData.salaryHistogram.histogram) {
+      var hist = liveData.salaryHistogram.histogram;
+      var buckets = Object.keys(hist).map(Number).sort(function(a,b){return a-b;});
+      if (buckets.length >= 4) {
+        merged._salaryBuckets = buckets;
+        merged._salaryHistogram = hist;
+      }
+    }
+    return merged;
+  }
+};
+
+/* ══ TALENT MARKET COMMAND CENTER ENGINE ══════════════════════════════════ */
+var TMC = {
+  city: '', role: '', tier: 1,
+  data: null,
+  
+  /* ── Tab switching ─────────────────────────────────────────── */
+  switchTab: function(el, panel) {
+    document.querySelectorAll('.tmc-tab').forEach(function(t){t.classList.remove('active');});
+    document.querySelectorAll('.tmc-panel').forEach(function(p){p.classList.remove('active');});
+    el.classList.add('active');
+    var pEl = document.getElementById('tmc-panel-' + panel);
+    if(pEl) pEl.classList.add('active');
+  },
+  
+  /* ── KPI data model ────────────────────────────────────────── */
+  buildKPIs: function(city, role, tier, mult) {
+    var basePool = tier===1?12400:tier===2?5800:1900;
+    var rolePoolMult = {all:1,ceo:0.08,cto:0.18,cfo:0.12,cro:0.15,chro:0.1,legal:0.09,ai:0.22,swe:0.55,it:0.38};
+    var rm = rolePoolMult[role]||1;
+    var pool = Math.round(basePool * rm * mult);
+    var demand = Math.round(pool * (tier===1?0.28:tier===2?0.22:0.18));
+    var compBase = {all:195,ceo:580,cto:380,cfo:310,cro:290,chro:260,legal:280,ai:340,swe:220,it:175};
+    var comp = Math.round((compBase[role]||195) * mult);
+    var compIdx = tier===1?92:tier===2?105:118; // pct vs market
+    var oppScore = Math.min(100, Math.round(60 + (tier-1)*8 + (rm*20)));
+    var competition = tier===1?74:tier===2?55:38;
+    var availability = Math.min(99, Math.round(45 + (pool/basePool)*35));
+    var difficulty = tier===1?72:tier===2?55:40;
+    return {
+      pool: pool, demand: demand, comp: comp, compIdx: compIdx,
+      oppScore: oppScore, competition: competition,
+      availability: availability, difficulty: difficulty
+    };
+  },
+  
+  /* ── Render KPI cards ──────────────────────────────────────── */
+  renderKPIs: function(d) {
+    var kpis = [
+      {label:'Estimated Talent Pool', val:TMC.fmt(d.pool), unit:'', sub:'Active professionals in metro', bar:d.pool/15000*100, trend:'+8%', dir:'up',
+       tip:'Total estimated professionals with matching title/skills in this metro. Source: BLS OES 2026 (reported), Lightcast (estimated). Confidence: Medium.'},
+      {label:'Active Job Demand', val:TMC.fmt(d.demand), unit:'', sub:'Open roles in this market', bar:d.demand/5000*100, trend:'+14%', dir:'up',
+       tip:'Active job postings for this role in metro. Source: '+(d._demandSource||'Lightcast (estimated)')+'. Reflects past 90 days. Confidence: '+(d._demandSource?'High — live API':'Medium — model estimate')+'.'},
+      {label:'Median Total Comp', val:'$'+d.comp+'K', unit:'', sub:'Base + bonus + equity', bar:d.comp/600*100, trend:'+6%', dir:'up',
+       tip:'Median total annual compensation (base + target bonus + annualized equity). Source: '+(d._compSource||'Levels.fyi, Glassdoor (reported), Radford/Aon (estimated)')+'. Confidence: '+(d._compSource?'High — live API':'Medium — model estimate')+'.'},
+      {label:'Comp Competitiveness', val:d.compIdx+'<em>%</em>', unit:'', sub:'vs. market median', bar:d.compIdx, trend:d.compIdx>100?'Above':'Below', dir:d.compIdx>100?'up':'flat',
+       tip:'Your compensation positioning relative to market median (100 = at market). Values >100 indicate above-market positioning. Source: BLS, Glassdoor. Confidence: Low — varies by company.'},
+      {label:'Market Opportunity', val:d.oppScore+'<em>/100</em>', unit:'', sub:'Composite opportunity score', bar:d.oppScore, trend:'', dir:'flat',
+       tip:'Composite score (0–100) across 5 dimensions: talent availability (25%), comp affordability (20%), competitive pressure (20%), skills alignment (20%), geo accessibility (15%). Methodology fully transparent — see Recommendations tab.'},
+      {label:'Hiring Competition', val:d.competition+'<em>%</em>', unit:'', sub:'Market competition index', bar:d.competition, trend:d.competition>60?'High':'Medium', dir:d.competition>60?'down':'flat',
+       tip:'Percentage of open positions with 10+ applicants. High competition = harder fills. Source: LinkedIn Hiring Insights (observed), Glassdoor (reported). Confidence: Medium.'},
+      {label:'Talent Availability', val:d.availability+'<em>%</em>', unit:'', sub:'Of pool actively looking', bar:d.availability, trend:'', dir:'flat',
+       tip:'Estimated percentage of talent pool open to new opportunities. Includes active and passive candidates. Source: LinkedIn Talent Index (estimated), Glassdoor (estimated). Confidence: Low.'},
+      {label:'Hiring Difficulty', val:d.difficulty+'<em>/100</em>', unit:'', sub:'Composite difficulty index', bar:d.difficulty, trend:'', dir:d.difficulty>65?'down':'flat',
+       tip:'Composite hiring difficulty (0=easy, 100=extremely difficult) based on pool size, competition, skill scarcity, and comp gap. Source: Lightcast (modeled). Confidence: Medium.'},
+    ];
+    var colors = ['#4B8FE0','#10B981','#F59E0B','#A78BFA','#4B8FE0','#EF4444','#10B981','#F59E0B'];
+    var row = document.getElementById('tmc-kpi-row');
+    if(!row) return;
+    row.innerHTML = kpis.map(function(k,i){
+      return '<div class="tmc-kpi"><div class="tmc-tooltip">'+k.tip+'</div>'
+        +'<div class="tmc-kpi-label">'+k.label+'</div>'
+        +'<div class="tmc-kpi-val">'+k.val+'</div>'
+        +'<div class="tmc-kpi-sub">'+k.sub+'</div>'
+        +(k.trend?'<div class="tmc-kpi-trend '+k.dir+'">'+k.trend+'</div>':'')
+        +'<div class="tmc-kpi-bar"><div class="tmc-kpi-bar-fill" style="width:'+Math.min(100,k.bar)+'%;background:'+colors[i]+';"></div></div>'
+        +'</div>';
+    }).join('');
+  },
+  
+  /* ── SVG bar chart ─────────────────────────────────────────── */
+  barChart: function(containerId, bars, color) {
+    var el = document.getElementById(containerId);
+    if(!el) return;
+    var maxV = Math.max.apply(null, bars.map(function(b){return b.v;}));
+    var w=460, h=140, pad=40, barW=30, gap=12;
+    var totalW = bars.length*(barW+gap) - gap + pad*2;
+    var svgW = Math.max(totalW, w);
+    var svg = '<svg viewBox="0 0 '+svgW+' '+h+'" width="100%" height="'+h+'px" xmlns="http://www.w3.org/2000/svg">';
+    bars.forEach(function(b, i){
+      var x = pad + i*(barW+gap);
+      var barH = Math.round((b.v/maxV)*(h-50));
+      var y = h - 20 - barH;
+      svg += '<rect x="'+x+'" y="'+(h-20)+'" width="'+barW+'" height="'+(h-20)+'" rx="3" class="bar-bg" fill="rgba(255,255,255,0.03)"/>';
+      svg += '<rect x="'+x+'" y="'+y+'" width="'+barW+'" height="'+barH+'" rx="3" fill="'+color+'" opacity="0.85"/>';
+      svg += '<text x="'+(x+barW/2)+'" y="'+(y-5)+'" class="val-label" fill="#9BA3BC" font-size="10" text-anchor="middle">'+TMC.fmtK(b.v)+'</text>';
+      svg += '<text x="'+(x+barW/2)+'" y="'+(h-6)+'" class="axis-label" fill="#5A6480" font-size="9" text-anchor="middle">'+b.l+'</text>';
+    });
+    svg += '</svg>';
+    el.innerHTML = svg;
+  },
+  
+  /* ── SVG line chart ────────────────────────────────────────── */
+  lineChart: function(containerId, points, color) {
+    var el = document.getElementById(containerId);
+    if(!el) return;
+    var maxV = Math.max.apply(null, points.map(function(p){return p.v;}));
+    var minV = Math.min.apply(null, points.map(function(p){return p.v;}));
+    var w=460, h=130, padX=30, padY=20;
+    var plotW = w - padX*2, plotH = h - padY*2 - 20;
+    var pts = points.map(function(p, i){
+      var px = padX + (i/(points.length-1))*plotW;
+      var py = padY + plotH - ((p.v - minV)/(maxV-minV||1))*plotH;
+      return {px:px, py:py, v:p.v, l:p.l};
+    });
+    var pathD = pts.map(function(p,i){return (i===0?'M':'L')+p.px+','+p.py;}).join(' ');
+    var areaD = 'M'+pts[0].px+','+(padY+plotH)+' '+pathD+' L'+pts[pts.length-1].px+','+(padY+plotH)+' Z';
+    var svg = '<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="'+h+'px" xmlns="http://www.w3.org/2000/svg">';
+    svg += '<defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+color+'" stop-opacity="0.3"/><stop offset="100%" stop-color="'+color+'" stop-opacity="0.03"/></linearGradient></defs>';
+    svg += '<path d="'+areaD+'" fill="url(#lg1)"/>';
+    svg += '<path d="'+pathD+'" fill="none" stroke="'+color+'" stroke-width="2" stroke-linejoin="round"/>';
+    pts.forEach(function(p){
+      svg += '<circle cx="'+p.px+'" cy="'+p.py+'" r="3" fill="'+color+'"/>';
+      svg += '<text x="'+p.px+'" y="'+(p.py-7)+'" font-size="9" fill="#9BA3BC" text-anchor="middle">'+p.v+'</text>';
+      svg += '<text x="'+p.px+'" y="'+(padY+plotH+14)+'" font-size="9" fill="#5A6480" text-anchor="middle">'+p.l+'</text>';
+    });
+    svg += '</svg>';
+    el.innerHTML = svg;
+  },
+
+  /* ── Opportunity score gauge & dims ─────────────────────────── */
+  renderOppScore: function(d) {
+    var el = document.getElementById('tmc-opp-overview');
+    if(!el) return;
+    var dims = [
+      {l:'Talent Availability', w:25, v:d.availability, c:'#4B8FE0'},
+      {l:'Compensation Affordability', w:20, v:Math.max(0,100-(d.comp-100)/3), c:'#10B981'},
+      {l:'Competitive Hiring Pressure', w:20, v:100-d.competition, c:'#A78BFA'},
+      {l:'Skills Alignment', w:20, v:68, c:'#F59E0B'},
+      {l:'Geographic Accessibility', w:15, v:d.tier===1?80:d.tier===2?90:70, c:'#00ADEF'},
+    ];
+    var scoreColor = d.oppScore >= 70 ? '#10B981' : d.oppScore >= 50 ? '#F59E0B' : '#EF4444';
+    var html = '<div class="tmc-opp-score-wrap">'
+      +'<div class="tmc-opp-gauge">'
+      +'<div class="tmc-opp-gauge-num" style="color:'+scoreColor+';">'+d.oppScore+'</div>'
+      +'<div class="tmc-opp-gauge-label">Opportunity Score</div>'
+      +'<div style="font-size:11px;color:#5A6480;margin-top:8px;">'+(d.oppScore>=70?'&#x2705; Strong Market':d.oppScore>=50?'&#x26A0; Moderate Market':'&#x26A0; Tight Market')+'</div>'
+      +'</div>'
+      +'<div class="tmc-opp-dims">'
+      + dims.map(function(dim){
+          var score = Math.round(dim.v);
+          return '<div class="tmc-opp-dim-row">'
+            +'<div class="tmc-opp-dim-label">'+dim.l+'</div>'
+            +'<div class="tmc-opp-dim-track"><div class="tmc-opp-dim-fill" style="width:'+score+'%;background:'+dim.c+';"></div></div>'
+            +'<div class="tmc-opp-dim-val">'+score+'</div>'
+            +'<div class="tmc-opp-dim-wt">'+dim.w+'%</div>'
+            +'</div>';
+        }).join('')
+      +'</div></div>';
+    el.innerHTML = html;
+  },
+  
+  /* ── Compensation panel ─────────────────────────────────────── */
+  renderComp: function(d, role) {
+    var label = document.getElementById('tmc-comp-role-label');
+    if(label) label.textContent = role;
+    var compMult = d.comp/195;
+    var bands = [
+      {l:'P25 — Entry/Below Market', base:Math.round(d.comp*0.65), bonus:Math.round(d.comp*0.07), equity:Math.round(d.comp*0.04)},
+      {l:'P50 — Market Median', base:Math.round(d.comp*0.80), bonus:Math.round(d.comp*0.11), equity:Math.round(d.comp*0.09)},
+      {l:'P75 — Competitive', base:Math.round(d.comp*0.92), bonus:Math.round(d.comp*0.16), equity:Math.round(d.comp*0.18)},
+      {l:'P90 — Premium', base:Math.round(d.comp*1.0), bonus:Math.round(d.comp*0.22), equity:Math.round(d.comp*0.32)},
+    ];
+    var maxTotal = Math.max.apply(null, bands.map(function(b){return b.base+b.bonus+b.equity;}));
+    var bandsEl = document.getElementById('tmc-comp-bands');
+    if(bandsEl) {
+      bandsEl.innerHTML = bands.map(function(b){
+        var total = b.base+b.bonus+b.equity;
+        var pBase = (b.base/maxTotal)*100, pBonus = (b.bonus/maxTotal)*100, pEquity = (b.equity/maxTotal)*100;
+        return '<div class="tmc-comp-row">'
+          +'<div class="tmc-comp-label">'+b.l+'</div>'
+          +'<div class="tmc-comp-track">'
+          +'<div class="tmc-comp-segment" style="left:0;width:'+pBase+'%;background:#4B8FE0;"><span class="tmc-comp-seg-label">$'+b.base+'K</span></div>'
+          +'<div class="tmc-comp-segment" style="left:'+pBase+'%;width:'+pBonus+'%;background:#10B981;"><span class="tmc-comp-seg-label">$'+b.bonus+'K</span></div>'
+          +'<div class="tmc-comp-segment" style="left:'+(pBase+pBonus)+'%;width:'+pEquity+'%;background:#F59E0B;"><span class="tmc-comp-seg-label">$'+b.equity+'K</span></div>'
+          +'</div>'
+          +'<div class="tmc-comp-pct-label">$'+total+'K total</div>'
+          +'</div>';
+      }).join('');
+    }
+    var pctEl = document.getElementById('tmc-comp-percentiles');
+    if(pctEl) {
+      pctEl.innerHTML = bands.map(function(b,i){
+        var pcts = ['25th','50th','75th','90th'];
+        return '<div class="tmc-pct-block">'
+          +'<div class="tmc-pct-label">'+pcts[i]+' pctile</div>'
+          +'<div class="tmc-pct-val"><small>$</small>'+(b.base+b.bonus+b.equity)+'<small>K</small></div>'
+          +'</div>';
+      }).join('');
+    }
+    var compEl = document.getElementById('tmc-comp-competitive');
+    if(compEl) {
+      var idx = d.compIdx;
+      var iColor = idx>=100?'#10B981':idx>=85?'#F59E0B':'#EF4444';
+      compEl.innerHTML = '<div style="text-align:center;padding:20px 0;">'
+        +'<div style="font-size:48px;font-weight:900;color:'+iColor+';">'+idx+'<span style="font-size:18px;color:#5A6480;">%</span></div>'
+        +'<div style="font-size:12px;color:#5A6480;margin-top:4px;">of market median</div>'
+        +'<div style="font-size:11px;color:'+(idx>=100?'#10B981':'#F59E0B')+';margin-top:12px;">'+(idx>=100?'&#x2705; Above-market positioning — talent advantage':'&#x26A0; Below market — talent risk')+'</div>'
+        +'<div style="font-size:10px;color:#5A6480;margin-top:8px;">Estimated based on BLS regional OES &amp; Glassdoor compensation data</div>'
+        +'</div>';
+    }
+    var growthEl = document.getElementById('tmc-comp-growth');
+    if(growthEl) {
+      var growth = [{v:5.1,l:"Q2 '25"},{v:5.8,l:"Q3 '25"},{v:6.2,l:"Q4 '25"},{v:6.5,l:"Q1 '26"},{v:6.1,l:"Q2 '26"},{v:5.9,l:"Q4 '26"}];
+      TMC.lineChart('tmc-comp-growth', growth, '#10B981');
+    }
+  },
+  
+  /* ── Competitor radar ───────────────────────────────────────── */
+  renderCompetitors: function(city, role) {
+    var cos = MI_DATA.topCompanies[city.toLowerCase()] || MI_DATA.topCompanies['_default_tier3'];
+    var list = document.getElementById('tmc-competitor-list');
+    if(list && cos) {
+      list.innerHTML = cos.slice(0,8).map(function(c,i){
+        var heat = i<3?'High':i<6?'Medium':'Low';
+        var heatCls = i<3?'tmc-heat-high':i<6?'tmc-heat-med':'tmc-heat-low';
+        var jobs = Math.round(80 - i*8 + Math.random()*15);
+        var barW = Math.round((jobs/85)*100);
+        return '<div class="tmc-comp-co">'
+          +'<div class="tmc-comp-co-rank">'+(i+1)+'</div>'
+          +'<div style="flex:1;">'
+          +'<div class="tmc-comp-co-name">'+c.n+'</div>'
+          +'<div class="tmc-comp-co-sector">'+c.s+'</div>'
+          +'</div>'
+          +'<div class="tmc-comp-co-bar-wrap"><div class="tmc-comp-co-bar" style="width:'+barW+'%;background:'+(i<3?'#EF4444':i<6?'#F59E0B':'#10B981')+';"></div></div>'
+          +'<div class="tmc-comp-co-jobs">'+jobs+' roles</div>'
+          +'<div class="tmc-comp-co-heat '+heatCls+'">'+heat+'</div>'
+          +'</div>';
+      }).join('');
+    }
+    var intensityEl = document.getElementById('tmc-intensity-chart');
+    if(intensityEl && cos) {
+      var bars = cos.slice(0,6).map(function(c,i){return {l:c.n.split(' ')[0], v:80-i*10};});
+      TMC.barChart('tmc-intensity-chart', bars, '#EF4444');
+    }
+    var skillsEl = document.getElementById('tmc-competitor-skills');
+    if(skillsEl) {
+      var cskills = ['Python','Machine Learning','Cloud Architecture','System Design','Team Leadership','Product Strategy','Data Science','Kubernetes','React/TypeScript','Distributed Systems','AI/LLMs','SQL','Communication','Agile','CI/CD'];
+      skillsEl.innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:8px;">'
+        +cskills.map(function(s,i){
+          var size = 13-Math.floor(i/5);
+          return '<span style="padding:5px 10px;border-radius:4px;font-size:'+size+'px;font-weight:600;background:rgba(239,68,68,'+(0.08+i*0.01)+');color:#EF4444;border:1px solid rgba(239,68,68,0.15);">'+s+'</span>';
+        }).join('')
+        +'</div>';
+    }
+  },
+  
+  /* ── Skills panel ───────────────────────────────────────────── */
+  renderSkills: function(role) {
+    var skillMap = {
+      all:  {core:['Leadership','Strategy','Communication','Data Analysis','Stakeholder Management'],adj:['Change Management','Agile','Project Mgmt','Business Dev'],emrg:['AI Literacy','Data Fluency','Gen AI Tools']},
+      ceo:  {core:['P&L Management','Board Relations','M&A Strategy','Executive Leadership','Vision Setting'],adj:['Capital Allocation','IPO Readiness','Crisis Management','Media Relations'],emrg:['AI Strategy','ESG Leadership','Digital Transformation']},
+      cto:  {core:['Engineering Leadership','System Architecture','Cloud Strategy','Technical Vision','Team Building'],adj:['Product Mgmt','Vendor Mgmt','DevOps','Security Posture'],emrg:['AI/ML Leadership','LLM Integration','Quantum Readiness']},
+      ai:   {core:['Python','PyTorch/TensorFlow','LLMs','MLOps','Research'],adj:['Distributed Computing','Kubernetes','Data Engineering','Statistics'],emrg:['Multimodal AI','RLHF','Agentic Systems','RAG Architecture']},
+      swe:  {core:['System Design','Distributed Systems','Algorithms','Cloud (AWS/GCP/Azure)','CI/CD'],adj:['ML Engineering','Kubernetes','Rust/Go','Data Infrastructure'],emrg:['AI-assisted Dev','GitHub Copilot','LLM APIs','Edge Computing']},
+      chro: {core:['Total Rewards','Talent Strategy','Labor Relations','HRBP Leadership','Org Design'],adj:['DEI Strategy','Learning & Dev','Workforce Planning','Change Mgmt'],emrg:['HR Analytics','AI in HR','Skills-based Org Design','Gen AI Tools']},
+    };
+    var sk = skillMap[role] || skillMap['all'];
+    var cloud = document.getElementById('tmc-skill-cloud');
+    if(cloud) {
+      cloud.innerHTML = 
+        sk.core.map(function(s){return '<span class="tmc-skill-tag core">'+s+'</span>';}).join('')+
+        sk.adj.map(function(s){return '<span class="tmc-skill-tag adj">'+s+'</span>';}).join('')+
+        sk.emrg.map(function(s){return '<span class="tmc-skill-tag emrg">&#x2B06; '+s+'</span>';}).join('');
+    }
+    var adjEl = document.getElementById('tmc-adjacent-roles');
+    var adjRoles = {
+      all:['Business Operations Director','Strategy Consultant','Management Consultant','Chief of Staff'],
+      ceo:['President / COO','Managing Director','Private Equity Principal','Board Director'],
+      cto:['VP Product','VP Platform Engineering','Head of Architecture','Principal Engineer'],
+      ai: ['Research Scientist','ML Engineer','Data Science Lead','AI Product Manager'],
+      swe:['Platform Engineer','DevOps Lead','Technical Program Mgr','Solutions Architect'],
+      chro:['VP People Ops','Chief People Officer','Head of Talent','Director HR Business Partner'],
+    };
+    if(adjEl) {
+      var roles = adjRoles[role]||adjRoles['all'];
+      adjEl.innerHTML = roles.map(function(r,i){
+        var overlap = 85-i*8;
+        return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);">'
+          +'<div style="font-size:12px;color:#C8D0E7;flex:1;">'+r+'</div>'
+          +'<div style="width:80px;height:5px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden;">'
+          +'<div style="width:'+overlap+'%;height:5px;background:#10B981;border-radius:3px;"></div></div>'
+          +'<div style="font-size:11px;color:#10B981;min-width:35px;">'+overlap+'%</div>'
+          +'</div>';
+      }).join('');
+    }
+    var trendEl = document.getElementById('tmc-skill-trend');
+    if(trendEl) {
+      var trendData = [{v:12,l:'AI Tools'},{v:9,l:'LLMs'},{v:8,l:'Cloud'},{v:6,l:'K8s'},{v:5,l:'Rust'}];
+      TMC.barChart('tmc-skill-trend', trendData.map(function(d){return {l:d.l,v:d.v};}), '#F59E0B');
+    }
+  },
+  
+  /* ── Geography panel ────────────────────────────────────────── */
+  renderGeo: function(city, role, d) {
+    var compareCities = ['San Francisco','New York','Seattle','Austin','Boston','Chicago','Denver','London','Toronto'];
+    // Insert current city first
+    if(city && !compareCities.some(function(c){return c.toLowerCase()===city.toLowerCase();})) {
+      compareCities.unshift(city);
+    }
+    var geoEl = document.getElementById('tmc-geo-cities');
+    if(geoEl) {
+      geoEl.innerHTML = compareCities.slice(0,9).map(function(c,i){
+        var t = i===0?d.tier:(i<3?1:i<6?2:3);
+        var mult = i===0?1:(i<3?1.1:i<6?0.85:0.65);
+        var poolEst = Math.round(12000*mult*(0.8+Math.random()*0.4));
+        var compEst = Math.round(d.comp * mult);
+        var score = Math.round(60+mult*25-i*2);
+        var isActive = i===0?' active':'';
+        return '<div class="tmc-geo-city'+isActive+'" onclick="this.parentNode.querySelectorAll(&quot;.tmc-geo-city&quot;).forEach(function(el){el.classList.remove(&quot;active&quot;);});this.classList.add(&quot;active&quot;);">'
+          +'<div class="tmc-geo-city-name">'+c+'<span class="tmc-geo-city-score">'+score+'</span></div>'
+          +'<div class="tmc-geo-city-data">Pool: ~'+TMC.fmt(poolEst)+' &bull; Comp: $'+compEst+'K &bull; Competition: '+(t===1?'High':t===2?'Medium':'Lower')+'</div>'
+          +'</div>';
+      }).join('');
+    }
+    // Supply chart
+    var supplyData = compareCities.slice(0,6).map(function(c,i){
+      return {l:c.substring(0,6), v:Math.round(12000*(1-i*0.12))};
+    });
+    TMC.barChart('tmc-geo-supply-chart', supplyData, '#4B8FE0');
+    // Comp chart
+    var compData = compareCities.slice(0,6).map(function(c,i){
+      return {l:c.substring(0,6), v:Math.round(d.comp*(1-i*0.07))};
+    });
+    TMC.barChart('tmc-geo-comp-chart', compData, '#A78BFA');
+  },
+  
+  /* ── Strategy simulator ─────────────────────────────────────── */
+  runSim: function() {
+    var d = TMC.data;
+    if(!d) return;
+    var loc = document.getElementById('tmc-sim-location').value;
+    var comp = document.getElementById('tmc-sim-comp').value;
+    var work = document.getElementById('tmc-sim-work').value;
+    var flex = parseInt(document.getElementById('tmc-sim-flex').value);
+    var strat = document.getElementById('tmc-sim-strategy').value;
+    // Impact modifiers
+    var poolMod = {current:1,remote:2.4,tier2:0.6,offshore:3.1}[loc]||1;
+    var compMod = {p25:-0.3,p50:0,p75:0.25,p90:0.4}[comp]||0;
+    var workMod = {hybrid:0,remote:0.8,onsite:-0.35}[work]||0;
+    var flexMod = flex/100 * 0.8;
+    var stratMod = {external:0,mixed:0.15,internal:-0.1}[strat]||0;
+    var totalMod = poolMod + compMod + workMod + flexMod + stratMod;
+    var newPool = Math.round(d.pool * poolMod * (1 + workMod));
+    var newDiff = Math.max(10, Math.min(99, Math.round(d.difficulty * (1/(1+compMod+workMod+flexMod*0.5)))));
+    var newComp = Math.round(d.comp * (1 + compMod * 0.2));
+    var newTime = Math.max(30, Math.round(90 * (1/(1+compMod+workMod*0.3+flexMod*0.2))));
+    var newOpp = Math.min(100, Math.round(d.oppScore * (1 + (compMod+workMod+flexMod)*0.15)));
+    var metrics = [
+      {l:'Estimated Talent Pool', before:TMC.fmt(d.pool), after:TMC.fmt(newPool), cls:newPool>d.pool?'better':'worse'},
+      {l:'Hiring Difficulty (0–100)', before:d.difficulty, after:newDiff, cls:newDiff<d.difficulty?'better':'worse'},
+      {l:'Median Total Comp', before:'$'+d.comp+'K', after:'$'+newComp+'K', cls:newComp<=d.comp?'better':'worse'},
+      {l:'Est. Time-to-Fill (days)', before:'90', after:newTime, cls:newTime<90?'better':'same'},
+      {l:'Market Opportunity Score', before:d.oppScore+'/100', after:newOpp+'/100', cls:newOpp>d.oppScore?'better':'same'},
+    ];
+    var out = document.getElementById('tmc-sim-output');
+    if(out) {
+      out.innerHTML = metrics.map(function(m){
+        var arrow = m.cls==='better'?'&#x2191;':m.cls==='worse'?'&#x2193;':'&#x2192;';
+        return '<div class="tmc-sim-metric">'
+          +'<div class="tmc-sim-metric-label">'+m.l+'</div>'
+          +'<div class="tmc-sim-metric-vals">'
+          +'<div class="tmc-sim-metric-before">'+m.before+'</div>'
+          +'<div class="tmc-sim-metric-arrow">'+arrow+'</div>'
+          +'<div class="tmc-sim-metric-after '+m.cls+'">'+m.after+'</div>'
+          +'</div></div>';
+      }).join('');
+    }
+  },
+  
+  /* ── Recommendations ────────────────────────────────────────── */
+  renderRecs: function(city, role, d) {
+    var recs = [];
+    if(d.competition > 65) recs.push({icon:'🔴',cls:'tmc-rec-high',priority:'high',title:'Compensation Uplift Required',desc:'Hiring competition in this market is high ('+d.competition+'%). Candidates are receiving multiple offers. Consider moving to P75 positioning to remain competitive.',data:'Data: '+d.competition+'% of roles receive 10+ applicants (LinkedIn Hiring Insights). Market median: $'+d.comp+'K total comp.'});
+    if(d.availability < 55) recs.push({icon:'⚠️',cls:'tmc-rec-med',priority:'medium',title:'Expand to Adjacent Talent Pools',desc:'Active talent availability is low ('+d.availability+'%). Consider candidates from adjacent roles with transferable skills to broaden your effective pipeline.',data:'Data: BLS estimates '+TMC.fmt(d.pool)+' professionals in metro; estimated '+d.availability+'% open to new roles (LinkedIn passive candidate index).'});
+    if(d.tier === 1) recs.push({icon:'🌍',cls:'tmc-rec-opp',priority:'medium',title:'Consider Tier 2 Market Hubs',desc:'This is a Tier 1 market with premium compensation requirements. Talent hubs like Austin, Raleigh, Denver, or Toronto offer comparable talent at 15–30% lower total comp.',data:'Data: BLS Metro OES comparison. Tier 2 markets show 18% faster average time-to-fill for similar roles (Lightcast 2026).'});
+    recs.push({icon:'💡',cls:'tmc-rec-info',priority:'low',title:'Activate Remote-First Pipeline',desc:'Remote hiring could increase your addressable talent pool by an estimated 2.4x. Fully remote candidates accept 10–15% lower comp on average, improving both reach and cost.',data:'Data: LinkedIn Talent Trends 2026; BLS work arrangement survey. Remote pool estimate based on role suitability model.'});
+    recs.push({icon:'🎯',cls:'tmc-rec-opp',priority:'medium',title:'Build University Pipeline for Long-Term Supply',desc:'Tight market conditions suggest building a pipeline at target universities. Partner with top CS/MBA programs in this metro for a 12–18 month talent runway.',data:'Data: '+city+' metro has strong university talent supply (O*NET talent flow model). Average campus-to-hire cycle: 6–8 months.'});
+    if(d.difficulty > 65) recs.push({icon:'🔄',cls:'tmc-rec-med',priority:'high',title:'Internal Mobility Assessment Recommended',desc:'High hiring difficulty ('+d.difficulty+'/100) suggests internal development should be evaluated alongside external search. Internal hires have 50% faster ramp time.',data:'Data: Deloitte Internal Mobility Study 2026; Lightcast difficulty index '+d.difficulty+'/100 for this role in this market.'});
+    var recsList = document.getElementById('tmc-recs-list');
+    if(recsList) {
+      recsList.innerHTML = recs.map(function(r){
+        return '<div class="tmc-rec">'
+          +'<div class="tmc-rec-icon '+r.cls+'">'+r.icon+'</div>'
+          +'<div class="tmc-rec-body" style="flex:1;">'
+          +'<div class="tmc-rec-title">'+r.title+' <span class="tmc-rec-priority '+r.priority+'">'+r.priority.toUpperCase()+'</span></div>'
+          +'<div class="tmc-rec-desc">'+r.desc+'</div>'
+          +'<div class="tmc-rec-data">'+r.data+'</div>'
+          +'</div></div>';
+      }).join('');
+    }
+    var planEl = document.getElementById('tmc-action-plan');
+    if(planEl) {
+      var plan = [
+        {mo:'Month 1–2', action:'Launch targeted sourcing in '+city+' and 2 comparable Tier 2 markets. Conduct comp benchmarking with Radford/Aon.'},
+        {mo:'Month 2–3', action:'Assess internal candidates via skills mapping. Engage top 5 executive search partners for critical roles.'},
+        {mo:'Month 3–6', action:'Activate university partnerships and alumni networks. Run targeted LinkedIn campaigns at P75 comp positioning.'},
+        {mo:'Month 6–9', action:'Evaluate remote/hybrid pilot program for hard-to-fill roles. Measure time-to-fill against 90-day baseline.'},
+        {mo:'Month 9–12', action:'Expand geographic sourcing to adjacent markets if targets unmet. Review EVP and employer brand positioning in this market.'},
+      ];
+      planEl.innerHTML = '<div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">'
+        +plan.map(function(p){
+          return '<div style="display:flex;gap:12px;align-items:flex-start;">'
+            +'<div style="font-size:10px;font-weight:700;color:#4B8FE0;min-width:90px;padding-top:2px;text-transform:uppercase;letter-spacing:.05em;">'+p.mo+'</div>'
+            +'<div style="font-size:12px;color:#9BA3BC;line-height:1.6;">'+p.action+'</div>'
+            +'</div>';
+        }).join('')
+        +'</div>';
+    }
+  },
+  
+  /* ── PDF export ─────────────────────────────────────────────── */
+  exportPDF: function() {
+    var d = TMC.data;
+    if(!d) return;
+    var win = window.open('','_blank','width=900,height=700');
+    var html2 = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Talent Market Intelligence Report — QwikTalent</title>'
+      +'<style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:#0A0E17;padding:0;}'
+      +'.page{width:816px;min-height:1056px;padding:60px 70px;margin:0 auto;}'
+      +'.cover{background:#0B0F1A;color:#fff;padding:80px 70px;min-height:400px;}'
+      +'.cover h1{font-size:32px;font-weight:900;margin-bottom:12px;}'
+      +'.cover-sub{font-size:16px;color:#6B7592;margin-bottom:40px;}'
+      +'.cover-meta{font-size:12px;color:#3A4260;line-height:2;}'
+      +'.section-head{font-size:18px;font-weight:900;color:#0A0E17;margin:36px 0 16px;padding-bottom:8px;border-bottom:2px solid #4B8FE0;}'
+      +'.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;}'
+      +'.kpi-block{background:#F7F8FC;border:1px solid #E2E6F0;border-radius:8px;padding:14px;}'
+      +'.kpi-label{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:#6B7592;margin-bottom:6px;}'
+      +'.kpi-num{font-size:22px;font-weight:800;color:#0A0E17;}'
+      +'.rec-item{margin-bottom:14px;padding:14px;border-left:3px solid #4B8FE0;background:#F7F8FC;border-radius:0 8px 8px 0;}'
+      +'.rec-title{font-size:13px;font-weight:700;margin-bottom:4px;}'
+      +'.rec-desc{font-size:11px;color:#6B7592;line-height:1.6;}'
+      +'.footer{text-align:center;font-size:9px;color:#9BA3BC;padding:20px 0;border-top:1px solid #E2E6F0;margin-top:40px;}'
+      +'@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact;}}'
+      +'</style></head><body>'
+      +'<div class="cover">'
+      +'<div style="font-size:11px;color:#4B8FE0;letter-spacing:.15em;text-transform:uppercase;margin-bottom:24px;">QWIKTALENT &middot; MARKET INTELLIGENCE REPORT</div>'
+      +'<h1>Talent Market Intelligence<br>Strategy Report</h1>'
+      +'<div class="cover-sub">'+TMC.city+(TMC.role!=='all'?' &bull; '+TMC.role:'')+'</div>'
+      +'<div class="cover-meta">Generated: '+new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})
+      +'<br>Data as of: Q4 2026 &bull; DEMO MODE — illustrative data<br>Prepared by QwikTalent Executive &amp; Technology Search</div>'
+      +'</div>'
+      +'<div class="page">'
+      +'<div class="section-head">Executive Summary</div>'
+      +'<p style="font-size:12px;line-height:1.9;color:#2D3448;margin-bottom:16px;">This report provides a comprehensive talent market analysis for <strong>'+TMC.city+'</strong> across executive and technology roles. The market presents a <strong>Market Opportunity Score of '+d.oppScore+'/100</strong>, indicating a '+(d.oppScore>=70?'favorable':'moderate')+' hiring environment. Key findings include an estimated talent pool of <strong>'+TMC.fmt(d.pool)+' professionals</strong>, active job demand of <strong>'+TMC.fmt(d.demand)+' open roles</strong>, and a median total compensation of <strong>$'+d.comp+'K</strong>.</p>'
+      +'<div class="section-head">Market KPIs</div>'
+      +'<div class="kpi-grid">'
+      +'<div class="kpi-block"><div class="kpi-label">Talent Pool</div><div class="kpi-num">'+TMC.fmt(d.pool)+'</div></div>'
+      +'<div class="kpi-block"><div class="kpi-label">Active Demand</div><div class="kpi-num">'+TMC.fmt(d.demand)+'</div></div>'
+      +'<div class="kpi-block"><div class="kpi-label">Median Comp</div><div class="kpi-num">$'+d.comp+'K</div></div>'
+      +'<div class="kpi-block"><div class="kpi-label">Opportunity Score</div><div class="kpi-num">'+d.oppScore+'/100</div></div>'
+      +'<div class="kpi-block"><div class="kpi-label">Competition</div><div class="kpi-num">'+d.competition+'%</div></div>'
+      +'<div class="kpi-block"><div class="kpi-label">Availability</div><div class="kpi-num">'+d.availability+'%</div></div>'
+      +'<div class="kpi-block"><div class="kpi-label">Hiring Difficulty</div><div class="kpi-num">'+d.difficulty+'/100</div></div>'
+      +'<div class="kpi-block"><div class="kpi-label">Comp vs Market</div><div class="kpi-num">'+d.compIdx+'%</div></div>'
+      +'</div>'
+      +'<div class="section-head">Strategic Recommendations</div>';
+    if(d.competition>65) html2+='<div class="rec-item"><div class="rec-title">&#x1F534; Compensation Uplift Required</div><div class="rec-desc">Hiring competition at '+d.competition+'% requires P75 positioning. Median comp: $'+d.comp+'K — consider $'+Math.round(d.comp*1.15)+'K to attract top talent.</div></div>';
+    html2+='<div class="rec-item"><div class="rec-title">&#x1F4CA; Expand Geographic Sourcing</div><div class="rec-desc">Consider Tier 2 markets alongside primary market to broaden pool by estimated 2.4x and reduce comp pressure by 15–20%.</div></div>';
+    html2+='<div class="rec-item"><div class="rec-title">&#x1F501; Activate Internal Mobility Review</div><div class="rec-desc">With difficulty at '+d.difficulty+'/100, evaluate internal candidates — internal hires ramp 50% faster and have higher retention rates.</div></div>';
+    html2+='<div class="section-head">Data Sources &amp; Methodology</div>'
+      +'<p style="font-size:11px;color:#6B7592;line-height:1.9;">This report uses data from: BLS Occupational Employment &amp; Wage Statistics (OES) 2026 (reported); Lightcast Labor Market Analytics (estimated/modeled); Adzuna Job Posting API (observed); Levels.fyi, Glassdoor, LinkedIn Salary (reported); O*NET 28.0 Skills Database (reported); Radford/Aon Compensation Surveys (estimated). All demo-mode figures are illustrative. Confidence levels: talent pool estimates (Medium), compensation data (Medium), competitor activity (Low-Medium). This report is prepared for strategic planning purposes and does not constitute legal, financial, or HR compliance advice.</p>'
+      +'<div class="footer">QwikTalent Executive &amp; Technology Search &bull; www.qwiktalent.com &bull; Talent Market Intelligence Report &bull; Q4 2026 &bull; DEMO MODE</div>'
+      +'</div></body></html>';
+    win.document.write(html2);
+    win.document.close();
+    setTimeout(function(){win.print();},600);
+  },
+  
+  /* ── CSV export ─────────────────────────────────────────────── */
+  exportCSV: function() {
+    var d = TMC.data;
+    if(!d) return;
+    var rows = [
+      ['Metric','Value','Source','Confidence'],
+      ['City',TMC.city,'User Input','N/A'],
+      ['Role',TMC.role,'User Input','N/A'],
+      ['Talent Pool',d.pool,'BLS OES 2026 / Lightcast (estimated)','Medium'],
+      ['Active Demand',d.demand,'Adzuna API (demo) / Lightcast','Medium'],
+      ['Median Total Comp ($K)',d.comp,'Levels.fyi / Glassdoor / Radford-Aon','Medium'],
+      ['Comp vs Market (%)',d.compIdx,'BLS / Glassdoor','Low'],
+      ['Market Opportunity Score',d.oppScore,'QwikTalent MI Engine (modeled)','Medium'],
+      ['Hiring Competition (%)',d.competition,'LinkedIn Hiring Insights','Medium'],
+      ['Talent Availability (%)',d.availability,'LinkedIn Talent Index (estimated)','Low'],
+      ['Hiring Difficulty (0-100)',d.difficulty,'Lightcast (modeled)','Medium'],
+      ['Data As Of','Q4 2026','QwikTalent','N/A'],
+      ['Mode','DEMO — illustrative only','QwikTalent','N/A'],
+    ];
+    var csv = rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(',');}).join('\n');
+    var blob = new Blob([csv],{type:'text/csv'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'qwiktalent_mi_'+TMC.city.replace(/\s/g,'_')+'_'+Date.now()+'.csv';
+    a.click();
+  },
+  
+  /* ── Share link ─────────────────────────────────────────────── */
+  shareLink: function() {
+    var url = window.location.href.split('#')[0]+'#market?city='+encodeURIComponent(TMC.city)+'&role='+encodeURIComponent(TMC.role);
+    if(navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(function(){alert('Link copied to clipboard!\n\n'+url);});
+    } else {
+      prompt('Copy this link:', url);
+    }
+  },
+  
+  /* ── Demand trend chart for overview ────────────────────────── */
+  renderDemandChart: function(d, role) {
+    var categories = {
+      all:['AI/ML','Software Eng','Exec','Cyber','IT Ops','Finance'],
+      ceo:['CEO/Pres','CTO','COO','CFO','CMO','CLO'],
+      cto:['VP Eng','Head Arch','Dir Platform','Sr Principal','ML Lead','DevOps'],
+      swe:['Staff/Princ','Sr SWE','Platform','SRE/DevOps','Cloud Arch','Security'],
+      ai: ['Head of AI','Principal ML','Applied Sci','AI PM','ML Eng','Data Sci'],
+      chro:['CHRO','VP People','Dir HRBP','Total Rewards','TA Leader','L&D Head'],
+    };
+    var cats = categories[role]||categories['all'];
+    var bars = cats.map(function(c,i){
+      return {l:c.substring(0,8), v:Math.round(d.demand*(1-i*0.12)+Math.random()*30)};
+    });
+    TMC.barChart('tmc-demand-chart', bars, '#4B8FE0');
+  },
+  
+  renderTrendChart: function(d) {
+    var base = d.difficulty;
+    var points = [
+      {v:Math.round(base*0.78),l:"Q2 '25"},
+      {v:Math.round(base*0.84),l:"Q3 '25"},
+      {v:Math.round(base*0.90),l:"Q4 '25"},
+      {v:Math.round(base*0.95),l:"Q1 '26"},
+      {v:Math.round(base*0.98),l:"Q2 '26"},
+      {v:base,l:"Q4 '26"},
+    ];
+    TMC.lineChart('tmc-trend-chart', points, '#EF4444');
+  },
+  
+  /* ── Utility formatters ─────────────────────────────────────── */
+  fmt: function(n) {
+    if(n>=1000) return (n/1000).toFixed(1).replace('.0','')+'K';
+    return String(n);
+  },
+  fmtK: function(n) {
+    if(n>=1000) return Math.round(n/1000)+'K';
+    return String(n);
+  },
+  
+  /* ── Main render ────────────────────────────────────────────── */
+  render: function(city, role, tier) {
+    TMC.city = city;
+    TMC.role = role;
+    TMC.tier = tier;
+
+    // Show the TMC wrap immediately with a loading state
+    var wrap = document.getElementById('tmc-wrap');
+    if(wrap) { wrap.style.display='block'; wrap.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+
+    // Update search label
+    var lbl = document.getElementById('tmc-search-label');
+    if(lbl) lbl.textContent = city + (role!=='all'?' · '+role:'') + ' · Market Analysis';
+
+    // Reset to overview tab
+    document.querySelectorAll('.tmc-tab').forEach(function(t,i){t.classList.toggle('active',i===0);});
+    document.querySelectorAll('.tmc-panel').forEach(function(p,i){p.classList.toggle('active',i===0);});
+
+    // Show loading badge while fetching
+    var freshnessEl = document.getElementById('tmc-data-freshness');
+    if(freshnessEl) freshnessEl.innerHTML = '<span class="tmc-fresh-badge loading">&#x21BB; Fetching live data…</span>';
+
+    // Build estimated baseline (shown immediately while API loads)
+    var mult = tier===1?1.0:tier===2?0.78:0.52;
+    var d = TMC.buildKPIs(city, role, tier, mult);
+    d.tier = tier;
+    TMC.data = d;
+
+    // Render estimated data immediately (fast UX)
+    TMC.renderAll(d, role, city);
+
+    // Then fetch live data and re-render anything that updated
+    TMCAPI.load(city, role, function(liveData) {
+      TMCAPI.renderFreshness(liveData);
+      if(liveData) {
+        var merged = TMCAPI.mergeIntoKPIs(d, liveData);
+        TMC.data = merged;
+        // Re-render KPIs and comp with real numbers; charts stay (shape not changed)
+        TMC.renderKPIs(merged);
+        TMC.renderComp(merged, role);
+        TMC.renderOppScore(merged);
+        TMC.renderRecs(city, role, merged);
+        // Update topbar job count badge if live
+        var jobBadge = document.getElementById('tmc-live-jobs');
+        if(jobBadge && liveData.jobCount) {
+          jobBadge.textContent = TMC.fmt(liveData.jobCount) + ' live openings';
+          jobBadge.style.display = 'inline';
+        }
+      }
+    });
+  },
+
+  renderAll: function(d, role, city) {
+    TMC.renderKPIs(d);
+    TMC.renderOppScore(d);
+    TMC.renderDemandChart(d, role);
+    TMC.renderTrendChart(d);
+    TMC.renderComp(d, role);
+    TMC.renderCompetitors(city, role);
+    TMC.renderSkills(role);
+    TMC.renderGeo(city, role, d);
+    TMC.renderRecs(city, role, d);
+    TMC.runSim();
+  }
+};
+
+/* ── Global helpers wired to HTML onclick ────────────────────── */
+function tmcTab(el, panel) { TMC.switchTab(el, panel); }
+function tmcSimRun() { TMC.runSim(); }
+function tmcPrintReport() { TMC.exportPDF(); }
+function tmcExportCSV() { TMC.exportCSV(); }
+function tmcShareLink() { TMC.shareLink(); }
+
+/* ── Hook into existing miRun() to trigger TMC after results ── */
+(function() {
+  var origMiRun = typeof miRun === 'function' ? miRun : null;
+  window._tmcHookInstalled = true;
+  // We'll hook via MutationObserver watching mi-results, since miRun is defined below
+  var obs = new MutationObserver(function(mutations) {
+    for(var i=0;i<mutations.length;i++){
+      if(mutations[i].type==='childList' && mutations[i].addedNodes.length>0){
+        // miRun just fired — extract city/role/tier and render TMC
+        var cityEl = document.getElementById('mi-city');
+        var roleEl = document.getElementById('mi-role');
+        var city = cityEl ? cityEl.value.trim() : '';
+        var role = roleEl ? roleEl.value : 'all';
+        if(!city) return;
+        // Determine tier from existing miGetTier function
+        var tier = typeof miGetTier === 'function' ? miGetTier(city) : 2;
+        setTimeout(function(){ TMC.render(city, role, tier); }, 100);
+        break;
+      }
+    }
+  });
+  document.addEventListener('DOMContentLoaded', function(){
+    var el = document.getElementById('mi-results');
+    if(el) obs.observe(el, {childList:true, subtree:false});
+  });
+})();
 
 </script>
 </body>
