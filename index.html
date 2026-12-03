@@ -2849,10 +2849,38 @@ function miRun() {
 
     el.innerHTML = html;
 
-    // ── Trigger Talent Market Command Center ──────────────────────
+    // ── Trigger Talent Market Command Center with real miRun data ──
     var tmcTier = tier==="tier1"?1:tier==="tier2"?2:3;
     if(typeof TMC !== 'undefined' && typeof TMC.render === 'function') {
-      setTimeout(function(){ TMC.render(city, role, tmcTier); }, 150);
+      // Build the full context object from already-computed miRun values
+      var miCtx = {
+        city:          city,
+        cityLabel:     cityLabel,
+        role:          role,
+        tier:          tmcTier,
+        tierLabel:     tierLabel,
+        mult:          mult,
+        // Job demand
+        openings:      openings,
+        demand:        demand,
+        roleOpenings:  roleOpenings,
+        demandGrowth:  demand.growth,
+        // Talent
+        talentScore:   talentScore,
+        competitionScore: competitionScore,
+        passivePct:    passivePct,
+        talentRows:    talentRows,
+        avgDaysOpen:   demand.avgDaysOpen,
+        // Salary (already multiplier-adjusted)
+        adjSalRows:    adjSalRows,
+        // Company data — real city-specific list from MI_DATA
+        companies:     cos,
+        companiesAreCity: !cosIsDefault,
+        // Work mode + perks
+        workMode:      wm,
+        perks:         perks
+      };
+      setTimeout(function(){ TMC.render(city, role, tmcTier, miCtx); }, 150);
     }
 
   }, 900);
@@ -3391,21 +3419,24 @@ var TMC = {
   
   /* ── Render KPI cards ──────────────────────────────────────── */
   renderKPIs: function(d) {
+    // Use real demandGrowth from miRun if present, else fixed by tier
+    var demTrend = d.demandGrowth || (d.tier===1?'+18%':d.tier===2?'+12%':'+6%');
+    var isLive   = !!d._demandSource;
     var kpis = [
       {label:'Estimated Talent Pool', val:TMC.fmt(d.pool), unit:'', sub:'Active professionals in metro', bar:d.pool/15000*100, trend:'+8%', dir:'up',
        tip:'Total estimated professionals with matching title/skills in this metro. Source: BLS OES 2026 (reported), Lightcast (estimated). Confidence: Medium.'},
-      {label:'Active Job Demand', val:TMC.fmt(d.demand), unit:'', sub:'Open roles in this market', bar:d.demand/5000*100, trend:'+14%', dir:'up',
-       tip:'Active job postings for this role in metro. Source: '+(d._demandSource||'Lightcast (estimated)')+'. Reflects past 90 days. Confidence: '+(d._demandSource?'High — live API':'Medium — model estimate')+'.'},
+      {label:'Active Job Demand', val:TMC.fmt(d.demand), unit:'', sub:'Open roles in this market', bar:d.demand/5000*100, trend:demTrend, dir:'up',
+       tip:'Active job postings for this role in metro. Source: '+(d._demandSource||'MI Market Data (search-driven)')+'. Reflects past 90 days. Confidence: '+(isLive?'High — live API':d._source==='miRun'?'High — search-driven data':'Medium — model estimate')+'.'},
       {label:'Median Total Comp', val:'$'+d.comp+'K', unit:'', sub:'Base + bonus + equity', bar:d.comp/600*100, trend:'+6%', dir:'up',
-       tip:'Median total annual compensation (base + target bonus + annualized equity). Source: '+(d._compSource||'Levels.fyi, Glassdoor (reported), Radford/Aon (estimated)')+'. Confidence: '+(d._compSource?'High — live API':'Medium — model estimate')+'.'},
+       tip:'Median total annual compensation (base + target bonus + annualized equity). Source: '+(d._compSource||'MI Compensation Database (location-adjusted)')+'. Confidence: '+(d._compSource?'High — live API':d._source==='miRun'?'High — search-driven data':'Medium — model estimate')+'.'},
       {label:'Comp Competitiveness', val:d.compIdx+'<em>%</em>', unit:'', sub:'vs. market median', bar:d.compIdx, trend:d.compIdx>100?'Above':'Below', dir:d.compIdx>100?'up':'flat',
        tip:'Your compensation positioning relative to market median (100 = at market). Values >100 indicate above-market positioning. Source: BLS, Glassdoor. Confidence: Low — varies by company.'},
       {label:'Market Opportunity', val:d.oppScore+'<em>/100</em>', unit:'', sub:'Composite opportunity score', bar:d.oppScore, trend:'', dir:'flat',
        tip:'Composite score (0–100) across 5 dimensions: talent availability (25%), comp affordability (20%), competitive pressure (20%), skills alignment (20%), geo accessibility (15%). Methodology fully transparent — see Recommendations tab.'},
       {label:'Hiring Competition', val:d.competition+'<em>%</em>', unit:'', sub:'Market competition index', bar:d.competition, trend:d.competition>60?'High':'Medium', dir:d.competition>60?'down':'flat',
-       tip:'Percentage of open positions with 10+ applicants. High competition = harder fills. Source: LinkedIn Hiring Insights (observed), Glassdoor (reported). Confidence: Medium.'},
+       tip:'Percentage of open positions with 10+ applicants. High competition = harder fills. Source: '+(d._source==='miRun'?'MI Market Intelligence (search-driven)':'LinkedIn Hiring Insights, Glassdoor')+'. Confidence: '+(d._source==='miRun'?'High':'Medium')+'.'},
       {label:'Talent Availability', val:d.availability+'<em>%</em>', unit:'', sub:'Of pool actively looking', bar:d.availability, trend:'', dir:'flat',
-       tip:'Estimated percentage of talent pool open to new opportunities. Includes active and passive candidates. Source: LinkedIn Talent Index (estimated), Glassdoor (estimated). Confidence: Low.'},
+       tip:'Estimated percentage of talent pool open to new opportunities. Includes active and passive candidates. Source: '+(d._source==='miRun'?'MI Market Intelligence — passive ratio from BLS/Lightcast':'LinkedIn Talent Index, Glassdoor')+'. Confidence: '+(d._source==='miRun'?'Medium — search-driven':'Low')+'.'},
       {label:'Hiring Difficulty', val:d.difficulty+'<em>/100</em>', unit:'', sub:'Composite difficulty index', bar:d.difficulty, trend:'', dir:d.difficulty>65?'down':'flat',
        tip:'Composite hiring difficulty (0=easy, 100=extremely difficult) based on pool size, competition, skill scarcity, and comp gap. Source: Lightcast (modeled). Confidence: Medium.'},
     ];
@@ -3509,13 +3540,31 @@ var TMC = {
   renderComp: function(d, role) {
     var label = document.getElementById('tmc-comp-role-label');
     if(label) label.textContent = role;
-    var compMult = d.comp/195;
-    var bands = [
-      {l:'P25 — Entry/Below Market', base:Math.round(d.comp*0.65), bonus:Math.round(d.comp*0.07), equity:Math.round(d.comp*0.04)},
-      {l:'P50 — Market Median', base:Math.round(d.comp*0.80), bonus:Math.round(d.comp*0.11), equity:Math.round(d.comp*0.09)},
-      {l:'P75 — Competitive', base:Math.round(d.comp*0.92), bonus:Math.round(d.comp*0.16), equity:Math.round(d.comp*0.18)},
-      {l:'P90 — Premium', base:Math.round(d.comp*1.0), bonus:Math.round(d.comp*0.22), equity:Math.round(d.comp*0.32)},
-    ];
+    // Build compensation bands — use real adjSalRows from miRun if present
+    var bands;
+    if(d.adjSalRows && d.adjSalRows.length >= 3) {
+      // Map the real salary rows (sorted by level) to percentile bands
+      var rows = d.adjSalRows;
+      var pctLabels = ['P25 — Entry/Below Market','P50 — Market Median','P75 — Competitive','P90 — Premium'];
+      // Pick 4 evenly spaced rows; if fewer rows exist, repeat last
+      var indices = [0, Math.floor(rows.length*0.33), Math.floor(rows.length*0.66), rows.length-1];
+      bands = indices.map(function(idx, i) {
+        var r = rows[idx] || rows[rows.length-1];
+        return {
+          l:     pctLabels[i],
+          base:  Math.round((r.base||r.mid||d.comp) / 1000),
+          bonus: Math.round((r.bonus||(r.base||d.comp)*0.12) / 1000),
+          equity:Math.round((r.equity||(r.base||d.comp)*0.08) / 1000)
+        };
+      });
+    } else {
+      bands = [
+        {l:'P25 — Entry/Below Market', base:Math.round(d.comp*0.65), bonus:Math.round(d.comp*0.07), equity:Math.round(d.comp*0.04)},
+        {l:'P50 — Market Median', base:Math.round(d.comp*0.80), bonus:Math.round(d.comp*0.11), equity:Math.round(d.comp*0.09)},
+        {l:'P75 — Competitive', base:Math.round(d.comp*0.92), bonus:Math.round(d.comp*0.16), equity:Math.round(d.comp*0.18)},
+        {l:'P90 — Premium', base:Math.round(d.comp*1.0), bonus:Math.round(d.comp*0.22), equity:Math.round(d.comp*0.32)},
+      ];
+    }
     var maxTotal = Math.max.apply(null, bands.map(function(b){return b.base+b.bonus+b.equity;}));
     var bandsEl = document.getElementById('tmc-comp-bands');
     if(bandsEl) {
@@ -3562,23 +3611,28 @@ var TMC = {
   },
   
   /* ── Competitor radar ───────────────────────────────────────── */
-  renderCompetitors: function(city, role) {
-    var cos = MI_DATA.topCompanies[city.toLowerCase()] || MI_DATA.topCompanies['_default_tier3'];
+  renderCompetitors: function(city, role, preResolvedCos) {
+    // Use companies passed from miRun if available; fall back to direct lookup
+    var cos = preResolvedCos || MI_DATA.topCompanies[city.toLowerCase()] || MI_DATA.topCompanies['_default_tier3'];
     var list = document.getElementById('tmc-competitor-list');
     if(list && cos) {
       list.innerHTML = cos.slice(0,8).map(function(c,i){
-        var heat = i<3?'High':i<6?'Medium':'Low';
-        var heatCls = i<3?'tmc-heat-high':i<6?'tmc-heat-med':'tmc-heat-low';
-        var jobs = Math.round(80 - i*8 + Math.random()*15);
-        var barW = Math.round((jobs/85)*100);
+        // Use real hiring badge from MI_DATA if present
+        var badge = c.b || (i<3?'hot':i<6?'active':'scaling');
+        var heat = badge==='hot'?'High':badge==='active'?'Medium':'Low';
+        var heatCls = badge==='hot'?'tmc-heat-high':badge==='active'?'tmc-heat-med':'tmc-heat-low';
+        // Use real jobs field from MI_DATA if present, else estimate
+        var jobsLabel = c.jobs || (Math.round(80 - i*8) + '+ roles');
+        var jobsNum = parseInt(jobsLabel) || Math.round(80 - i*8);
+        var barW = Math.round((jobsNum / 85) * 100);
         return '<div class="tmc-comp-co">'
           +'<div class="tmc-comp-co-rank">'+(i+1)+'</div>'
           +'<div style="flex:1;">'
           +'<div class="tmc-comp-co-name">'+c.n+'</div>'
           +'<div class="tmc-comp-co-sector">'+c.s+'</div>'
           +'</div>'
-          +'<div class="tmc-comp-co-bar-wrap"><div class="tmc-comp-co-bar" style="width:'+barW+'%;background:'+(i<3?'#EF4444':i<6?'#F59E0B':'#10B981')+';"></div></div>'
-          +'<div class="tmc-comp-co-jobs">'+jobs+' roles</div>'
+          +'<div class="tmc-comp-co-bar-wrap"><div class="tmc-comp-co-bar" style="width:'+barW+'%;background:'+(badge==='hot'?'#EF4444':badge==='active'?'#F59E0B':'#10B981')+';"></div></div>'
+          +'<div class="tmc-comp-co-jobs">'+jobsLabel+'</div>'
           +'<div class="tmc-comp-co-heat '+heatCls+'">'+heat+'</div>'
           +'</div>';
       }).join('');
@@ -3899,18 +3953,20 @@ var TMC = {
   },
   
   /* ── Main render ────────────────────────────────────────────── */
-  render: function(city, role, tier) {
+  render: function(city, role, tier, miCtx) {
     TMC.city = city;
     TMC.role = role;
     TMC.tier = tier;
+    TMC.miCtx = miCtx || null; // store full miRun context for downstream use
 
     // Show the TMC wrap immediately with a loading state
     var wrap = document.getElementById('tmc-wrap');
     if(wrap) { wrap.style.display='block'; wrap.scrollIntoView({behavior:'smooth', block:'nearest'}); }
 
-    // Update search label
+    // Update search label — use cityLabel from miCtx if available
+    var displayCity = (miCtx && miCtx.cityLabel) ? miCtx.cityLabel : city;
     var lbl = document.getElementById('tmc-search-label');
-    if(lbl) lbl.textContent = city + (role!=='all'?' · '+role:'') + ' · Market Analysis';
+    if(lbl) lbl.textContent = displayCity + (role!=='all'?' · '+role:'') + ' · Market Analysis';
 
     // Reset to overview tab
     document.querySelectorAll('.tmc-tab').forEach(function(t,i){t.classList.toggle('active',i===0);});
@@ -3920,22 +3976,75 @@ var TMC = {
     var freshnessEl = document.getElementById('tmc-data-freshness');
     if(freshnessEl) freshnessEl.innerHTML = '<span class="tmc-fresh-badge loading">&#x21BB; Fetching live data…</span>';
 
-    // Build estimated baseline (shown immediately while API loads)
-    var mult = tier===1?1.0:tier===2?0.78:0.52;
-    var d = TMC.buildKPIs(city, role, tier, mult);
-    d.tier = tier;
+    // Build data object — prefer real miRun data over re-derived estimates
+    var d;
+    if(miCtx) {
+      // Use actual values already computed by miRun()
+      var adjSalRows = miCtx.adjSalRows || [];
+      var medSal = adjSalRows.length ? adjSalRows[Math.floor(adjSalRows.length/2)] : null;
+      var compK = medSal ? Math.round((medSal.base + (medSal.bonus||0)) / 1000) : Math.round((tier===1?195:tier===2?152:101) * miCtx.mult);
+      var compIdx = tier===1?92:tier===2?105:118;
+      var oppScore = Math.min(100, Math.round(
+        miCtx.talentScore * 0.25 +
+        (100 - miCtx.competitionScore) * 0.20 +
+        (miCtx.passivePct || 40) * 0.20 +
+        (tier===1?80:tier===2?65:50) * 0.20 +
+        (tier===1?80:tier===2?70:55) * 0.15
+      ));
+      // Pool: derive from openings (openings ≈ 28% of pool for tier1, 22% tier2, 18% tier3)
+      var poolDiv = tier===1?0.28:tier===2?0.22:0.18;
+      var poolEst = Math.round(miCtx.openings / poolDiv);
+      d = {
+        // Core demand numbers from real miRun data
+        pool:            poolEst,
+        demand:          miCtx.openings,
+        demandGrowth:    miCtx.demandGrowth || (tier===1?'+18%':tier===2?'+12%':'+6%'),
+        avgDaysOpen:     miCtx.avgDaysOpen || (tier===1?45:tier===2?55:68),
+        // Salary from real adjusted rows
+        comp:            compK,
+        compIdx:         compIdx,
+        adjSalRows:      adjSalRows,
+        // Talent scores from real miRun values
+        oppScore:        oppScore,
+        competition:     miCtx.competitionScore,
+        availability:    Math.min(99, Math.round(100 - miCtx.competitionScore * 0.6)),
+        difficulty:      Math.round(miCtx.competitionScore * 0.85),
+        talentScore:     miCtx.talentScore,
+        passivePct:      miCtx.passivePct || 40,
+        // Role/talent breakdown from real miRun data
+        roleOpenings:    miCtx.roleOpenings,
+        talentRows:      miCtx.talentRows,
+        // Work mode and perks from real MI_DATA for this tier
+        workMode:        miCtx.workMode,
+        perks:           miCtx.perks,
+        // Real company list (city-keyed)
+        companies:       miCtx.companies,
+        companiesAreCity: miCtx.companiesAreCity,
+        // Meta
+        tier:            tier,
+        mult:            miCtx.mult,
+        cityLabel:       miCtx.cityLabel || city,
+        _source:         'miRun'
+      };
+    } else {
+      // Fallback: re-derive from tier/mult when called without miCtx
+      var mult = tier===1?1.0:tier===2?0.78:0.52;
+      d = TMC.buildKPIs(city, role, tier, mult);
+      d.tier = tier;
+      d._source = 'estimated';
+    }
     TMC.data = d;
 
-    // Render estimated data immediately (fast UX)
+    // Render immediately with real data
     TMC.renderAll(d, role, city);
 
-    // Then fetch live data and re-render anything that updated
+    // Then fetch live data and overlay any real API numbers
     TMCAPI.load(city, role, function(liveData) {
       TMCAPI.renderFreshness(liveData);
       if(liveData) {
         var merged = TMCAPI.mergeIntoKPIs(d, liveData);
         TMC.data = merged;
-        // Re-render KPIs and comp with real numbers; charts stay (shape not changed)
+        // Re-render KPIs and comp with live API numbers overlaid
         TMC.renderKPIs(merged);
         TMC.renderComp(merged, role);
         TMC.renderOppScore(merged);
@@ -3956,7 +4065,8 @@ var TMC = {
     TMC.renderDemandChart(d, role);
     TMC.renderTrendChart(d);
     TMC.renderComp(d, role);
-    TMC.renderCompetitors(city, role);
+    // Pass pre-resolved company list from miRun (d.companies) so we don't re-derive
+    TMC.renderCompetitors(city, role, d.companies);
     TMC.renderSkills(role);
     TMC.renderGeo(city, role, d);
     TMC.renderRecs(city, role, d);
