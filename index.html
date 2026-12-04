@@ -1278,6 +1278,7 @@ h1 em{font-style:normal;color:#4B8FE0;}
       <div class="tmc-chart-card" style="margin-bottom:16px;">
         <div class="tmc-chart-title">&#x1F5FA; Geographic Talent Market Comparison</div>
         <div class="tmc-chart-sub">Compare talent availability, job demand, and compensation across metros</div>
+        <div id="tmc-geo-region-label" style="margin-bottom:8px;"></div>
         <div class="tmc-geo-cities" id="tmc-geo-cities"></div>
       </div>
       <div class="tmc-charts-grid">
@@ -3704,106 +3705,263 @@ var TMC = {
   
   /* ── Geography panel ────────────────────────────────────────── */
   renderGeo: function(city, role, d) {
-    // Canonical US comparison cities with real MI_DATA multipliers and tier
-    var GEO_CITIES = [
-      {name:'San Francisco', key:'san francisco', tier:1},
-      {name:'New York',      key:'new york',      tier:1},
-      {name:'Seattle',       key:'seattle',       tier:1},
-      {name:'Boston',        key:'boston',        tier:1},
-      {name:'Los Angeles',   key:'los angeles',   tier:1},
-      {name:'Washington DC', key:'washington',    tier:1},
-      {name:'Austin',        key:'austin',        tier:2},
-      {name:'Chicago',       key:'chicago',       tier:2},
-      {name:'Denver',        key:'denver',        tier:2},
-      {name:'San Diego',     key:'san diego',     tier:2},
-      {name:'Miami',         key:'miami',         tier:2},
-      {name:'Atlanta',       key:'atlanta',       tier:3},
-      {name:'Dallas',        key:'dallas',        tier:3},
-      {name:'Phoenix',       key:'phoenix',       tier:3},
-      {name:'Nashville',     key:'nashville',     tier:3},
-    ];
+    // ── Global regional city database ────────────────────────────────────────
+    // Sources: CBRE Global Tech Talent Guidebook 2025, Deel Global Compensation
+    // Report 2025, Lightcast Metro Reports 2024, LinkedIn Talent Insights.
+    // mult = salary multiplier vs US baseline (1.0 = US median)
+    // pool = estimated tech professionals in metro (thousands)
+    // tier = 1 (global hub) / 2 (major) / 3 (emerging)
+    var GEO_REGIONS = {
+      us: [
+        {name:'San Francisco',  key:'san francisco',  mult:1.45, pool:375,  tier:1},
+        {name:'New York',       key:'new york',       mult:1.30, pool:394,  tier:1},
+        {name:'Seattle',        key:'seattle',        mult:1.35, pool:280,  tier:1},
+        {name:'Boston',         key:'boston',         mult:1.25, pool:220,  tier:1},
+        {name:'Los Angeles',    key:'los angeles',    mult:1.20, pool:310,  tier:1},
+        {name:'Washington DC',  key:'washington',     mult:1.18, pool:260,  tier:1},
+        {name:'Austin',         key:'austin',         mult:1.05, pool:145,  tier:2},
+        {name:'Chicago',        key:'chicago',        mult:1.02, pool:190,  tier:2},
+        {name:'Denver',         key:'denver',         mult:1.00, pool:130,  tier:2},
+        {name:'San Diego',      key:'san diego',      mult:1.08, pool:115,  tier:2},
+        {name:'Miami',          key:'miami',          mult:0.98, pool:105,  tier:2},
+        {name:'Raleigh',        key:'raleigh',        mult:0.95, pool:95,   tier:2},
+        {name:'Atlanta',        key:'atlanta',        mult:0.93, pool:140,  tier:3},
+        {name:'Dallas',         key:'dallas',         mult:0.92, pool:155,  tier:3},
+        {name:'Phoenix',        key:'phoenix',        mult:0.90, pool:90,   tier:3},
+        {name:'Nashville',      key:'nashville',      mult:0.88, pool:65,   tier:3},
+        {name:'Minneapolis',    key:'minneapolis',    mult:0.92, pool:80,   tier:3},
+        {name:'Salt Lake City', key:'salt lake city', mult:0.90, pool:72,   tier:3},
+      ],
+      canada: [
+        {name:'Toronto',        key:'toronto',        mult:0.84, pool:285,  tier:1},
+        {name:'Vancouver',      key:'vancouver',      mult:0.82, pool:155,  tier:1},
+        {name:'Montreal',       key:'montreal',       mult:0.72, pool:140,  tier:1},
+        {name:'Ottawa',         key:'ottawa',         mult:0.76, pool:65,   tier:2},
+        {name:'Calgary',        key:'calgary',        mult:0.75, pool:58,   tier:2},
+        {name:'Waterloo',       key:'waterloo',       mult:0.74, pool:42,   tier:2},
+        {name:'Edmonton',       key:'edmonton',       mult:0.70, pool:38,   tier:3},
+        {name:'Halifax',        key:'halifax',        mult:0.65, pool:22,   tier:3},
+        {name:'Winnipeg',       key:'winnipeg',       mult:0.65, pool:20,   tier:3},
+      ],
+      uk_ireland: [
+        {name:'London',         key:'london',         mult:0.90, pool:420,  tier:1},
+        {name:'Dublin',         key:'dublin',         mult:0.80, pool:95,   tier:1},
+        {name:'Manchester',     key:'manchester',     mult:0.68, pool:85,   tier:2},
+        {name:'Edinburgh',      key:'edinburgh',      mult:0.65, pool:55,   tier:2},
+        {name:'Bristol',        key:'bristol',        mult:0.64, pool:48,   tier:2},
+        {name:'Birmingham',     key:'birmingham',     mult:0.62, pool:52,   tier:2},
+        {name:'Belfast',        key:'belfast',        mult:0.58, pool:28,   tier:3},
+        {name:'Cork',           key:'cork',           mult:0.72, pool:32,   tier:3},
+        {name:'Leeds',          key:'leeds',          mult:0.60, pool:38,   tier:3},
+        {name:'Galway',         key:'galway',         mult:0.65, pool:18,   tier:3},
+      ],
+      eu_west: [
+        {name:'Berlin',         key:'berlin',         mult:0.68, pool:220,  tier:1},
+        {name:'Amsterdam',      key:'amsterdam',      mult:0.72, pool:145,  tier:1},
+        {name:'Paris',          key:'paris',          mult:0.60, pool:310,  tier:1},
+        {name:'Munich',         key:'munich',         mult:0.70, pool:160,  tier:1},
+        {name:'Stockholm',      key:'stockholm',      mult:0.68, pool:95,   tier:1},
+        {name:'Barcelona',      key:'barcelona',      mult:0.52, pool:120,  tier:2},
+        {name:'Madrid',         key:'madrid',         mult:0.50, pool:140,  tier:2},
+        {name:'Zurich',         key:'zurich',         mult:0.88, pool:72,   tier:2},
+        {name:'Copenhagen',     key:'copenhagen',     mult:0.70, pool:68,   tier:2},
+        {name:'Helsinki',       key:'helsinki',       mult:0.65, pool:60,   tier:2},
+        {name:'Vienna',         key:'vienna',         mult:0.60, pool:75,   tier:2},
+        {name:'Lisbon',         key:'lisbon',         mult:0.48, pool:65,   tier:3},
+        {name:'Brussels',       key:'brussels',       mult:0.65, pool:70,   tier:3},
+        {name:'Hamburg',        key:'hamburg',        mult:0.65, pool:88,   tier:3},
+        {name:'Cologne',        key:'cologne',        mult:0.63, pool:72,   tier:3},
+        {name:'Oslo',           key:'oslo',           mult:0.72, pool:62,   tier:3},
+      ],
+      eu_east: [
+        {name:'Warsaw',         key:'warsaw',         mult:0.42, pool:185,  tier:1},
+        {name:'Prague',         key:'prague',         mult:0.38, pool:95,   tier:1},
+        {name:'Bucharest',      key:'bucharest',      mult:0.30, pool:75,   tier:2},
+        {name:'Budapest',       key:'budapest',       mult:0.35, pool:80,   tier:2},
+        {name:'Krakow',         key:'krakow',         mult:0.36, pool:65,   tier:2},
+        {name:'Sofia',          key:'sofia',          mult:0.28, pool:55,   tier:2},
+        {name:'Tallinn',        key:'tallinn',        mult:0.38, pool:28,   tier:3},
+        {name:'Riga',           key:'riga',           mult:0.34, pool:22,   tier:3},
+        {name:'Vilnius',        key:'vilnius',        mult:0.35, pool:25,   tier:3},
+        {name:'Kyiv',           key:'kyiv',           mult:0.28, pool:120,  tier:3},
+      ],
+      apac: [
+        {name:'Singapore',      key:'singapore',      mult:0.75, pool:195,  tier:1},
+        {name:'Sydney',         key:'sydney',         mult:0.72, pool:220,  tier:1},
+        {name:'Tokyo',          key:'tokyo',          mult:0.60, pool:580,  tier:1},
+        {name:'Melbourne',      key:'melbourne',      mult:0.68, pool:165,  tier:1},
+        {name:'Hong Kong',      key:'hong kong',      mult:0.78, pool:140,  tier:1},
+        {name:'Seoul',          key:'seoul',          mult:0.58, pool:420,  tier:1},
+        {name:'Bangalore',      key:'bangalore',      mult:0.18, pool:850,  tier:2},
+        {name:'Hyderabad',      key:'hyderabad',      mult:0.16, pool:380,  tier:2},
+        {name:'Mumbai',         key:'mumbai',         mult:0.16, pool:280,  tier:2},
+        {name:'Pune',           key:'pune',           mult:0.15, pool:220,  tier:2},
+        {name:'Auckland',       key:'auckland',       mult:0.65, pool:62,   tier:2},
+        {name:'Taipei',         key:'taipei',         mult:0.48, pool:195,  tier:2},
+        {name:'Shanghai',       key:'shanghai',       mult:0.42, pool:680,  tier:2},
+        {name:'Beijing',        key:'beijing',        mult:0.40, pool:720,  tier:2},
+        {name:'Jakarta',        key:'jakarta',        mult:0.22, pool:155,  tier:3},
+        {name:'Kuala Lumpur',   key:'kuala lumpur',   mult:0.28, pool:95,   tier:3},
+        {name:'Bangkok',        key:'bangkok',        mult:0.25, pool:88,   tier:3},
+        {name:'Ho Chi Minh',    key:'ho chi minh',    mult:0.18, pool:75,   tier:3},
+        {name:'Manila',         key:'manila',         mult:0.18, pool:110,  tier:3},
+      ],
+      latam: [
+        {name:'São Paulo',      key:'sao paulo',      mult:0.42, pool:280,  tier:1},
+        {name:'Mexico City',    key:'mexico city',    mult:0.32, pool:195,  tier:1},
+        {name:'Buenos Aires',   key:'buenos aires',   mult:0.35, pool:145,  tier:1},
+        {name:'Bogotá',         key:'bogota',         mult:0.28, pool:88,   tier:2},
+        {name:'Medellín',       key:'medellin',       mult:0.26, pool:55,   tier:2},
+        {name:'Santiago',       key:'santiago',       mult:0.32, pool:72,   tier:2},
+        {name:'Lima',           key:'lima',           mult:0.25, pool:65,   tier:2},
+        {name:'Guadalajara',    key:'guadalajara',    mult:0.28, pool:62,   tier:3},
+        {name:'Monterrey',      key:'monterrey',      mult:0.30, pool:58,   tier:3},
+        {name:'Rio de Janeiro', key:'rio de janeiro', mult:0.38, pool:95,   tier:3},
+        {name:'Recife',         key:'recife',         mult:0.30, pool:38,   tier:3},
+        {name:'Córdoba',        key:'cordoba',        mult:0.30, pool:32,   tier:3},
+      ],
+      mena: [
+        {name:'Dubai',          key:'dubai',          mult:0.70, pool:95,   tier:1},
+        {name:'Tel Aviv',       key:'tel aviv',       mult:0.80, pool:105,  tier:1},
+        {name:'Abu Dhabi',      key:'abu dhabi',      mult:0.68, pool:52,   tier:2},
+        {name:'Cairo',          key:'cairo',          mult:0.18, pool:88,   tier:2},
+        {name:'Riyadh',         key:'riyadh',         mult:0.60, pool:65,   tier:2},
+        {name:'Casablanca',     key:'casablanca',     mult:0.22, pool:28,   tier:3},
+        {name:'Lagos',          key:'lagos',          mult:0.16, pool:45,   tier:3},
+        {name:'Nairobi',        key:'nairobi',        mult:0.18, pool:38,   tier:3},
+        {name:'Johannesburg',   key:'johannesburg',   mult:0.30, pool:55,   tier:3},
+        {name:'Cape Town',      key:'cape town',      mult:0.28, pool:42,   tier:3},
+      ]
+    };
 
-    // Role-specific pool multipliers (same as buildKPIs)
+    // ── Region detection ─────────────────────────────────────────────────────
+    // Build a lookup from city key → region name from all entries
+    var cityToRegion = {};
+    Object.keys(GEO_REGIONS).forEach(function(region){
+      GEO_REGIONS[region].forEach(function(c){ cityToRegion[c.key] = region; });
+    });
+    // Keyword-based fallbacks for city labels not in canonical list
+    var detectRegion = function(ck, cityLabel) {
+      if(cityToRegion[ck]) return cityToRegion[ck];
+      var lbl = (cityLabel||ck||'').toLowerCase();
+      // Country/region suffixes typed by user (e.g. "Cork, IR", "Lyon, FR")
+      if(/\b(ir|ireland)\b/.test(lbl))                       return 'uk_ireland';
+      if(/\b(uk|gb|england|scotland|wales)\b/.test(lbl))     return 'uk_ireland';
+      if(/\b(ca|canada|ontario|bc|alberta|quebec)\b/.test(lbl)) return 'canada';
+      if(/\b(au|australia|nsw|vic|qld)\b/.test(lbl))         return 'apac';
+      if(/\b(nz|new zealand)\b/.test(lbl))                   return 'apac';
+      if(/\b(sg|singapore)\b/.test(lbl))                     return 'apac';
+      if(/\b(in|india|karnataka|maharashtra|telangana)\b/.test(lbl)) return 'apac';
+      if(/\b(jp|japan)\b/.test(lbl))                         return 'apac';
+      if(/\b(cn|china)\b/.test(lbl))                         return 'apac';
+      if(/\b(br|brasil|brazil)\b/.test(lbl))                 return 'latam';
+      if(/\b(mx|mexico)\b/.test(lbl))                        return 'latam';
+      if(/\b(ar|argentina|co|colombia|pe|peru|cl|chile)\b/.test(lbl)) return 'latam';
+      if(/\b(ae|uae|emirates|sa|saudi|il|israel)\b/.test(lbl)) return 'mena';
+      if(/\b(za|south africa|ke|kenya|ng|nigeria|ma|morocco)\b/.test(lbl)) return 'mena';
+      if(/\b(pl|poland|cz|czech|ro|romania|hu|hungary|bg|bulgaria|ua|ukraine|ee|estonia|lv|latvia|lt|lithuania)\b/.test(lbl)) return 'eu_east';
+      if(/\b(de|germany|nl|netherlands|fr|france|se|sweden|no|norway|dk|denmark|fi|finland|be|belgium|ch|switzerland|at|austria|es|spain|pt|portugal)\b/.test(lbl)) return 'eu_west';
+      return 'us'; // default
+    };
+
+    // ── Helpers ───────────────────────────────────────────────────────────────
     var rolePoolMult = {all:1,ceo:0.08,cto:0.18,cfo:0.12,cro:0.15,chro:0.1,legal:0.09,ai:0.22,swe:0.55,it:0.38};
     var rm = rolePoolMult[role] || 1;
-    // Tier base pools (professionals in metro)
-    var tierBase = {1:12400, 2:5800, 3:1900};
-    // Tier base comp (median total comp $K, same as buildKPIs)
     var compBase = {all:195,ceo:580,cto:380,cfo:310,cro:290,chro:260,legal:280,ai:340,swe:220,it:175};
     var roleComp = compBase[role] || 195;
 
-    // Helper: get real mult from MI_DATA.cities for a city key, with fallback
-    var getMult = function(key, tier) {
-      return MI_DATA.cities[key] || (tier===1?1.15:tier===2?1.0:0.9);
+    // Pool for a GEO_REGIONS city: pool (thousands) × role multiplier × 1000
+    var cityPool = function(c) {
+      return Math.max(50, Math.round(c.pool * rm * 1000));
+    };
+    // Openings estimated from pool (10–20% active job seekers × 2% conversion)
+    var cityOpenings = function(c) {
+      return Math.max(10, Math.round(cityPool(c) * 0.018));
+    };
+    // Comp: US base × role × city mult
+    var cityComp = function(c) {
+      return Math.round(roleComp * c.mult);
     };
 
-    // Helper: derive openings from MI_DATA.demand for a tier/role
-    var getDemand = function(tier) {
-      var td = MI_DATA.demand['tier'+tier];
-      return td ? (td.openings[role] || td.openings.all) : 0;
+    // ── Build display set ─────────────────────────────────────────────────────
+    var cityKey  = city ? city.toLowerCase() : '';
+    var region   = detectRegion(cityKey, d.cityLabel);
+    var regionList = GEO_REGIONS[region] || GEO_REGIONS['us'];
+    var regionLabels = {
+      us:'United States', canada:'Canada',
+      uk_ireland:'UK & Ireland', eu_west:'Western Europe',
+      eu_east:'Eastern Europe', apac:'Asia-Pacific',
+      latam:'Latin America', mena:'Middle East & Africa'
     };
 
-    // Build enriched city data array driven entirely from MI_DATA
-    var cityKey = city ? city.toLowerCase() : '';
-    var searchedCity = GEO_CITIES.find(function(c){ return c.key === cityKey; });
-
-    // Always put searched city first; include up to 8 comparison cities
     var displayCities = [];
-    // Add searched city (may not be in the canonical list)
-    var searchMult = getMult(cityKey, d.tier);
+    // Searched city pinned first with real miRun values
     displayCities.push({
-      name:     (d.cityLabel || city),
-      key:      cityKey,
-      tier:     d.tier,
-      mult:     searchMult,
-      pool:     d.pool,       // real pool from miRun
-      openings: d.demand,     // real openings from miRun
-      comp:     d.comp,       // real comp from miRun
+      name:      (d.cityLabel || city),
+      key:       cityKey,
+      tier:      d.tier,
+      mult:      d.mult || 1.0,
+      pool:      d.pool,
+      openings:  d.demand,
+      comp:      d.comp,
       isCurrent: true
     });
 
-    // Add comparison cities (skip if same as searched city)
-    GEO_CITIES.forEach(function(gc) {
+    // Fill from regional list, skipping the searched city; sorted by pool desc
+    var sorted = regionList.slice().sort(function(a,b){ return b.pool - a.pool; });
+    sorted.forEach(function(gc) {
       if(displayCities.length >= 9) return;
       if(gc.key === cityKey) return;
-      var mult = getMult(gc.key, gc.tier);
-      var pool = Math.round(tierBase[gc.tier] * rm * mult);
-      var openings = Math.round(getDemand(gc.tier) * mult);
-      var comp = Math.round(roleComp * mult);
       displayCities.push({
-        name: gc.name, key: gc.key, tier: gc.tier,
-        mult: mult, pool: pool, openings: openings, comp: comp,
+        name:      gc.name,
+        key:       gc.key,
+        tier:      gc.tier,
+        mult:      gc.mult,
+        pool:      cityPool(gc),
+        openings:  cityOpenings(gc),
+        comp:      cityComp(gc),
         isCurrent: false
       });
     });
 
-    // Render city list
+    // ── Region label header ───────────────────────────────────────────────────
+    var regionHeaderEl = document.getElementById('tmc-geo-region-label');
+    if(regionHeaderEl) {
+      regionHeaderEl.innerHTML = '<span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#4B8FE0;">📍 '+regionLabels[region]+' Comparison</span>';
+    }
+
+    // ── Render city list ──────────────────────────────────────────────────────
+    var maxPool = Math.max.apply(null, displayCities.map(function(c){ return c.pool; }));
     var geoEl = document.getElementById('tmc-geo-cities');
     if(geoEl) {
       geoEl.innerHTML = displayCities.map(function(c, i){
-        var compLabel = c.tier===1?'High':c.tier===2?'Medium':'Lower';
+        var compLabel = c.comp > roleComp * 1.1 ? 'High' : c.comp > roleComp * 0.85 ? 'Medium' : 'Lower';
+        var poolBar = Math.round((c.pool / maxPool) * 100);
         var oppScore = Math.min(99, Math.round(
-          (c.pool / (tierBase[1] * rm)) * 50 +
-          (c.comp / (roleComp * 1.45)) * 30 +
+          (c.pool / maxPool) * 50 +
+          (Math.min(c.comp, roleComp * 1.5) / (roleComp * 1.5)) * 30 +
           (c.tier===1?20:c.tier===2?14:8)
         ));
+        var compK = c.comp >= 1000 ? (c.comp/1000).toFixed(0)+'K' : c.comp;
         return '<div class="tmc-geo-city'+(i===0?' active':'')+'" onclick="this.parentNode.querySelectorAll(&quot;.tmc-geo-city&quot;).forEach(function(el){el.classList.remove(&quot;active&quot;);});this.classList.add(&quot;active&quot;);">'
           +'<div class="tmc-geo-city-name">'+c.name+(c.isCurrent?' <span style="font-size:9px;background:#4B8FE0;color:#fff;padding:1px 5px;border-radius:3px;vertical-align:middle;">searched</span>':'')+'<span class="tmc-geo-city-score">'+oppScore+'</span></div>'
-          +'<div class="tmc-geo-city-data">Pool: ~'+TMC.fmt(c.pool)+' &bull; Openings: '+TMC.fmt(c.openings)+' &bull; Comp: $'+c.comp+'K &bull; Competition: '+compLabel+'</div>'
+          +'<div style="height:3px;background:#1E2538;border-radius:2px;margin:4px 0 2px;"><div style="height:3px;background:#4B8FE0;border-radius:2px;width:'+poolBar+'%;"></div></div>'
+          +'<div class="tmc-geo-city-data">Pool: ~'+TMC.fmt(c.pool)+' &bull; Open: '+TMC.fmt(c.openings)+' &bull; Med. Comp: $'+compK+' &bull; Market: '+compLabel+'</div>'
           +'</div>';
       }).join('');
     }
 
-    // Supply chart — real pool sizes from MI_DATA
-    var chartCities = displayCities.slice(0, 6);
+    // ── Charts ────────────────────────────────────────────────────────────────
+    var chartCities = displayCities.slice(0, 7);
     var supplyData = chartCities.map(function(c){
-      return {l: c.name.split(' ')[0].substring(0,7), v: c.pool};
+      var lbl = c.name.split(',')[0].split(' ')[0].substring(0,8);
+      return {l: lbl, v: c.pool};
     });
     TMC.barChart('tmc-geo-supply-chart', supplyData, '#4B8FE0');
 
-    // Comp chart — real location-adjusted median comp from MI_DATA
     var compData = chartCities.map(function(c){
-      return {l: c.name.split(' ')[0].substring(0,7), v: c.comp};
+      var lbl = c.name.split(',')[0].split(' ')[0].substring(0,8);
+      return {l: lbl, v: c.comp};
     });
     TMC.barChart('tmc-geo-comp-chart', compData, '#A78BFA');
   },
