@@ -4397,23 +4397,37 @@ var TMC = {
   },
   
   /* ── SVG bar chart ─────────────────────────────────────────── */
-  barChart: function(containerId, bars, color, currencySym) {
+  barChart: function(containerId, bars, color, currencySym, highlightIdx) {
     var el = document.getElementById(containerId);
     if(!el) return;
     var sym = currencySym || '';
+    var hiIdx = (highlightIdx === undefined) ? 0 : highlightIdx; // first bar = searched city
     var maxV = Math.max.apply(null, bars.map(function(b){return b.v;}));
-    var w=460, h=140, pad=40, barW=30, gap=12;
+    var w=460, h=150, pad=40, barW=30, gap=12;
     var totalW = bars.length*(barW+gap) - gap + pad*2;
     var svgW = Math.max(totalW, w);
     var svg = '<svg viewBox="0 0 '+svgW+' '+h+'" width="100%" height="'+h+'px" xmlns="http://www.w3.org/2000/svg">';
+    // Gradient for highlighted bar
+    svg += '<defs><linearGradient id="hiGrad'+containerId+'" x1="0" y1="0" x2="0" y2="1">'
+         + '<stop offset="0%" stop-color="#7DD3FC"/>'
+         + '<stop offset="100%" stop-color="#3B82F6"/>'
+         + '</linearGradient></defs>';
     bars.forEach(function(b, i){
       var x = pad + i*(barW+gap);
-      var barH = Math.round((b.v/maxV)*(h-50));
-      var y = h - 20 - barH;
-      svg += '<rect x="'+x+'" y="'+(h-20)+'" width="'+barW+'" height="'+(h-20)+'" rx="3" class="bar-bg" fill="rgba(255,255,255,0.03)"/>';
-      svg += '<rect x="'+x+'" y="'+y+'" width="'+barW+'" height="'+barH+'" rx="3" fill="'+color+'" opacity="0.85"/>';
-      svg += '<text x="'+(x+barW/2)+'" y="'+(y-5)+'" class="val-label" fill="#9BA3BC" font-size="10" text-anchor="middle">'+sym+TMC.fmtK(b.v)+'</text>';
-      svg += '<text x="'+(x+barW/2)+'" y="'+(h-6)+'" class="axis-label" fill="#5A6480" font-size="9" text-anchor="middle">'+b.l+'</text>';
+      var barH = Math.round((b.v/maxV)*(h-55));
+      var y = h - 24 - barH;
+      var isHi = (i === hiIdx);
+      var barFill = isHi ? 'url(#hiGrad'+containerId+')' : color;
+      var barOp   = isHi ? '1' : '0.65';
+      svg += '<rect x="'+x+'" y="'+(h-24)+'" width="'+barW+'" height="'+(h-24)+'" rx="3" fill="rgba(255,255,255,0.03)"/>';
+      svg += '<rect x="'+x+'" y="'+y+'" width="'+barW+'" height="'+barH+'" rx="3" fill="'+barFill+'" opacity="'+barOp+'"/>';
+      // Value label
+      svg += '<text x="'+(x+barW/2)+'" y="'+(y-5)+'" fill="'+(isHi?'#7DD3FC':'#9BA3BC')+'" font-size="'+(isHi?'10':'9')+'" font-weight="'+(isHi?'700':'400')+'" text-anchor="middle">'+sym+TMC.fmtK(b.v)+'</text>';
+      // City label — highlight with a small dot marker
+      if(isHi) {
+        svg += '<circle cx="'+(x+barW/2)+'" cy="'+(h-10)+'" r="2.5" fill="#3B82F6"/>';
+      }
+      svg += '<text x="'+(x+barW/2)+'" y="'+(h-2)+'" fill="'+(isHi?'#7DD3FC':'#5A6480')+'" font-size="9" font-weight="'+(isHi?'600':'400')+'" text-anchor="middle">'+b.l+'</text>';
     });
     svg += '</svg>';
     el.innerHTML = svg;
@@ -5078,14 +5092,33 @@ var TMC = {
     var searchedMult = geoRegionMult !== null ? geoRegionMult : (d.mult || 1.0);
     var searchedComp = Math.round(regBase * searchedMult);
 
-    // The searched city's pool from miRun is a raw headcount; normalise it
-    // to the same thousands-based pool scale used by GEO_REGIONS cities.
-    // GEO_REGIONS pool values are in thousands (e.g. 32 = 32,000),
-    // so cityPool() returns pool_K × rm × 1000.  d.pool is already a full
-    // headcount number from miRun, so convert back to thousands first.
-    var searchedPoolK = Math.round((d.pool || 0) / 1000) || 1; // in thousands
-    var searchedPool  = Math.max(50, Math.round(searchedPoolK * rm * 1000));
-    var searchedOpen  = Math.max(10, Math.round(searchedPool * 0.018));
+    // ── Searched city pool ────────────────────────────────────────────────────
+    // Preference order:
+    //   1. GEO_REGIONS entry for this city  (calibrated, authoritative)
+    //   2. miRun d.pool raw headcount       (US-centric, only as fallback)
+    // GEO_REGIONS pool values are in thousands (e.g. 32 = 32,000); multiply
+    // by the role-mix factor (rm) and 1000 to get the same scale cityPool() uses.
+    var geoMatch = (function() {
+      var all = [];
+      Object.keys(GEO_REGIONS).forEach(function(r) {
+        GEO_REGIONS[r].forEach(function(c) { all.push(c); });
+      });
+      // Try exact bare key first, then first-word match for aliases like "new york"
+      return all.filter(function(c) { return c.key === bareCityKey; })[0]
+          || all.filter(function(c) { return c.key.split(' ')[0] === bareCityKey.split(' ')[0] && c.key.length <= bareCityKey.length + 4; })[0]
+          || null;
+    })();
+
+    var searchedPool, searchedOpen;
+    if(geoMatch) {
+      // Use the authoritative GEO_REGIONS pool — same formula as cityPool()
+      searchedPool = Math.max(50, Math.round(geoMatch.pool * rm * 1000));
+    } else {
+      // Fall back to miRun headcount (convert raw → thousands first)
+      var searchedPoolK = Math.round((d.pool || 0) / 1000) || 1;
+      searchedPool = Math.max(50, Math.round(searchedPoolK * rm * 1000));
+    }
+    searchedOpen = Math.max(10, Math.round(searchedPool * 0.018));
 
     var displayCities = [];
     displayCities.push({
@@ -5167,7 +5200,8 @@ var TMC = {
     var supplySubEl = document.querySelector('#tmc-geo-supply-chart')
       ? document.querySelector('#tmc-geo-supply-chart').closest('.tmc-chart-card')
         ? document.querySelector('#tmc-geo-supply-chart').closest('.tmc-chart-card').querySelector('.tmc-chart-sub') : null : null;
-    if(supplySubEl) supplySubEl.textContent = 'Estimated available candidates — '+regionLabels[region]+' comparison';
+    var searchedCityLabel = (d.cityLabel || city || 'Selected City').split(',')[0].trim();
+    if(supplySubEl) supplySubEl.textContent = searchedCityLabel+' vs. regional peers — estimated available candidates ('+regionLabels[region]+')';
 
     var compSubEl = document.querySelector('#tmc-geo-comp-chart')
       ? document.querySelector('#tmc-geo-comp-chart').closest('.tmc-chart-card')
@@ -5175,17 +5209,26 @@ var TMC = {
     if(compSubEl) compSubEl.textContent = 'Median total comp ('+curNote+') — '+regionLabels[region]+' comparison';
 
     var chartCities = displayCities.slice(0, 7);
+    // Smart label: use first word if short enough, otherwise abbreviate cleanly
+    var cityLabel = function(c) {
+      var base = c.name.split(',')[0].trim();
+      var words = base.split(' ');
+      // Single-word cities: use as-is up to 10 chars
+      if(words.length === 1) return base.substring(0, 10);
+      // Two-word cities that fit in 10: use both
+      if(base.length <= 10) return base;
+      // Otherwise first word, capped at 10
+      return words[0].substring(0, 10);
+    };
     var supplyData = chartCities.map(function(c){
-      var lbl = c.name.split(',')[0].split(' ')[0].substring(0,8);
-      return {l: lbl, v: c.pool};
+      return {l: cityLabel(c), v: c.pool};
     });
-    TMC.barChart('tmc-geo-supply-chart', supplyData, '#4B8FE0');
+    TMC.barChart('tmc-geo-supply-chart', supplyData, '#4B8FE0', '', 0);
 
     var compData = chartCities.map(function(c){
-      var lbl = c.name.split(',')[0].split(' ')[0].substring(0,8);
-      return {l: lbl, v: c.comp};
+      return {l: cityLabel(c), v: c.comp};
     });
-    TMC.barChart('tmc-geo-comp-chart', compData, '#A78BFA', curSym);
+    TMC.barChart('tmc-geo-comp-chart', compData, '#A78BFA', curSym, 0);
   },
   
   /* ── Strategy simulator ─────────────────────────────────────── */
