@@ -1293,7 +1293,7 @@ h1 em{font-style:normal;color:#4B8FE0;}
           <div id="tmc-geo-comp-chart"></div>
         </div>
       </div>
-      <div class="tmc-source-strip">Geographic data: BLS Metro OES 2026, Lightcast Metro Demand (demo), cost-of-living index adjusted.</div>
+      <div class="tmc-source-strip" id="tmc-geo-source-strip">Geographic data: BLS Metro OES 2026, Lightcast Metro Demand (demo), cost-of-living index adjusted.</div>
     </div>
 
     <!-- STRATEGY SIMULATOR PANEL -->
@@ -1367,6 +1367,21 @@ h1 em{font-style:normal;color:#4B8FE0;}
       </div>
       <div class="tmc-source-strip">Recommendations derived from BLS, Lightcast demand models, compensation benchmarks, and competitive hiring analysis. All recommendations reference supporting data points.</div>
     </div>
+
+  <!-- ── Support footer strip ─────────────────────────────────────────── -->
+  <div style="margin-top:28px;padding:18px 24px;background:rgba(255,255,255,0.04);border:1px solid rgba(200,208,231,0.12);border-radius:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div style="width:36px;height:36px;border-radius:8px;background:rgba(75,143,224,0.15);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">&#x2753;</div>
+      <div>
+        <div style="color:#C8D0E7;font-size:13px;font-weight:600;line-height:1.3;">Looking for more specific data, or is data missing from your search?</div>
+        <div style="color:#8A93B2;font-size:12px;margin-top:2px;">Our team can help with custom market research, additional cities, or bespoke competitive analysis.</div>
+      </div>
+    </div>
+    <a href="mailto:info@qwiktalent.com" style="display:inline-flex;align-items:center;gap:7px;padding:9px 18px;background:linear-gradient(135deg,#4B8FE0,#3B6EC0);color:#fff;font-size:12px;font-weight:600;border-radius:7px;text-decoration:none;white-space:nowrap;letter-spacing:0.3px;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Contact Support
+    </a>
+  </div>
 
   </div><!-- /tmc-wrap -->
 
@@ -2445,6 +2460,913 @@ var MI_DATA = {
       {n:"Sana Commerce",    s:"E-Commerce SaaS",     b:"active",jobs:"Lahore — B2B e-com platform"},
       {n:"Cloudways (DigitalOcean)",s:"Cloud Hosting",b:"active",jobs:"Karachi-founded — global managed cloud"}
     ],
+    // ── UK & Ireland additional cities ───────────────────────────────────────
+    "manchester": [
+      {n:"Auto Trader",       s:"Automotive / AI",     b:"hot",   jobs:"Manchester HQ — UK's leading car marketplace"},
+      {n:"The Hut Group",     s:"E-Commerce / AI",     b:"active",jobs:"Altrincham HQ — beauty & wellness tech"},
+      {n:"Bet365",            s:"Gaming / AI",         b:"active",jobs:"Stoke/Manchester — betting tech platform"},
+      {n:"Booking.com",       s:"Travel Tech",         b:"active",jobs:"Manchester engineering hub"},
+      {n:"Amazon",            s:"Cloud / Commerce",    b:"active",jobs:"Manchester AWS & fulfillment presence"},
+      {n:"KPMG Tech",         s:"Consulting / AI",     b:"active",jobs:"Manchester — digital transformation"},
+      {n:"Reckon / Sage",     s:"Fintech / SaaS",      b:"active",jobs:"Manchester office — SMB accounting"},
+      {n:"PwC Tech",          s:"Consulting / AI",     b:"active",jobs:"Manchester NW cluster"},
+      {n:"MediaCom / WPP",    s:"MarTech / AI",        b:"active",jobs:"Manchester — digital media tech"},
+      {n:"Peak AI",           s:"Decision AI",         b:"hot",   jobs:"Manchester HQ — enterprise AI decisions"}
+    ],
+    "edinburgh": [
+      {n:"Skyscanner",        s:"Travel Tech / AI",    b:"hot",   jobs:"Edinburgh HQ — flight search AI"},
+      {n:"Administrate",      s:"LMS / SaaS",          b:"active",jobs:"Edinburgh HQ — training management"},
+      {n:"FreeAgent",         s:"Fintech / SaaS",      b:"active",jobs:"Edinburgh HQ — SMB accounting cloud"},
+      {n:"Wolfson Microelectronics",s:"Semiconductors",b:"active",jobs:"Edinburgh — audio chip design"},
+      {n:"Rockstar North",    s:"Gaming / AI",         b:"active",jobs:"Edinburgh — GTA studio engineering"},
+      {n:"Amazon",            s:"Cloud / Commerce",    b:"active",jobs:"Edinburgh engineering hub"},
+      {n:"Softwire",          s:"IT Services / AI",    b:"active",jobs:"Edinburgh office — bespoke SW delivery"},
+      {n:"Sainsbury's Tech",  s:"Retail Tech",         b:"active",jobs:"Edinburgh engineering presence"},
+      {n:"IGGI",              s:"Gaming AI Research",  b:"hot",   jobs:"Uni of Edinburgh spin-out ecosystem"},
+      {n:"Fanduel",           s:"Sports Betting Tech", b:"active",jobs:"Edinburgh — Flutter Entertainment division"}
+    ],
+    "bristol": [
+      {n:"Airbus Defence",    s:"Aerospace / AI",      b:"active",jobs:"Filton — systems & SW engineering"},
+      {n:"Rolls-Royce",       s:"Aerospace / AI",      b:"active",jobs:"Bristol — digital engineering roles"},
+      {n:"Hargreaves Lansdown",s:"Fintech",            b:"active",jobs:"Bristol HQ — digital investment platform"},
+      {n:"Graphcore",         s:"AI Hardware / IPU",   b:"hot",   jobs:"Bristol HQ — AI processor engineering"},
+      {n:"Ultrahaptics (Ultraleap)",s:"XR / Haptics",  b:"active",jobs:"Bristol HQ — haptics engineering"},
+      {n:"Ghyston",           s:"Bespoke SW",          b:"active",jobs:"Bristol — digital product engineering"},
+      {n:"Metaswitch (MSFT)", s:"Cloud / Telecom",     b:"active",jobs:"Bristol — cloud native networking"},
+      {n:"Amazon",            s:"Cloud / Commerce",    b:"active",jobs:"Bristol AWS presence"},
+      {n:"KPMG",              s:"Consulting / AI",     b:"active",jobs:"Bristol office"},
+      {n:"IHG (Tech)",        s:"Hospitality Tech",    b:"active",jobs:"Denham/Bristol — digital experience"}
+    ],
+    "reading": [
+      {n:"Microsoft UK",      s:"Cloud / AI",          b:"hot",   jobs:"Reading HQ — Thames Valley flagship"},
+      {n:"Oracle UK",         s:"Cloud / Database",    b:"active",jobs:"Reading HQ — UK enterprise cloud"},
+      {n:"Vodafone Group",    s:"Telecom / AI",        b:"hot",   jobs:"Newbury/Reading — 5G & AI platform"},
+      {n:"Huawei UK R&D",     s:"Telecom / AI",        b:"active",jobs:"Reading lab — network & AI research"},
+      {n:"Micro Focus",       s:"Enterprise SW",       b:"active",jobs:"Newbury — legacy modernisation tech"},
+      {n:"Thales UK",         s:"Defense Tech",        b:"active",jobs:"Reading — defense digital systems"},
+      {n:"Veritas Technologies",s:"Data / Cloud",      b:"active",jobs:"Reading — data management platform"},
+      {n:"PepsiCo Technology",s:"FMCG / AI",          b:"active",jobs:"Reading HQ UK — digital & data roles"},
+      {n:"SSE Enterprise",    s:"Energy / AI",         b:"active",jobs:"Reading — smart grid & data roles"},
+      {n:"IVP / Softcat",     s:"IT Solutions",        b:"active",jobs:"Marlow/Reading — IT reseller & cloud"}
+    ],
+    "cambridge": [
+      {n:"Arm Holdings",      s:"Semiconductors / AI", b:"hot",   jobs:"Cambridge HQ — CPU/GPU architecture"},
+      {n:"Microsoft Research",s:"AI Research",         b:"hot",   jobs:"Cambridge lab — AI & systems research"},
+      {n:"Amazon Cambridge",  s:"Alexa / AI",          b:"active",jobs:"Cambridge — NLP & voice AI engineering"},
+      {n:"Aveva",             s:"Industrial SW / AI",  b:"active",jobs:"Cambridge HQ — engineering software"},
+      {n:"CMR Surgical",      s:"MedTech / Robotics",  b:"hot",   jobs:"Cambridge — surgical robot engineering"},
+      {n:"Darktrace",         s:"Cybersecurity / AI",  b:"hot",   jobs:"Cambridge HQ — AI cyber defence"},
+      {n:"Jagex",             s:"Gaming",              b:"active",jobs:"Cambridge — RuneScape studio"},
+      {n:"Raspberry Pi",      s:"IoT / Education Tech",b:"active",jobs:"Cambridge — embedded computing"},
+      {n:"Wayve",             s:"Autonomous Driving",  b:"hot",   jobs:"Cambridge/London — embodied AI for AV"},
+      {n:"Defined AI",        s:"AI Training Data",    b:"active",jobs:"Cambridge ecosystem spin-out"}
+    ],
+    "oxford": [
+      {n:"Sophos",            s:"Cybersecurity / AI",  b:"hot",   jobs:"Oxford HQ — endpoint & network security"},
+      {n:"RM plc",            s:"EdTech",              b:"active",jobs:"Abingdon — education technology"},
+      {n:"Oxbotica",          s:"Autonomous Vehicles", b:"hot",   jobs:"Oxford — self-driving software"},
+      {n:"Genomics England",  s:"Genomics / AI",       b:"active",jobs:"Oxford ecosystem — precision medicine"},
+      {n:"Healios",           s:"Digital Health",      b:"active",jobs:"Oxford — digital therapy platform"},
+      {n:"Siemens Healthineers",s:"MedTech / AI",      b:"active",jobs:"Oxford — imaging & diagnostics"},
+      {n:"BP Tech",           s:"Energy / AI",         b:"active",jobs:"Oxford — energy transition technology"},
+      {n:"Amazon",            s:"Cloud / Commerce",    b:"active",jobs:"Oxford / Didcot presence"},
+      {n:"KPMG",              s:"Consulting",          b:"active",jobs:"Oxford consulting office"},
+      {n:"Oxid.ai",           s:"Quantum / AI",        b:"hot",   jobs:"Oxford University spin-out ecosystem"}
+    ],
+    "birmingham": [
+      {n:"HSBC UK (Tech)",    s:"Banking / AI",        b:"active",jobs:"Birmingham HQ — digital banking transformation"},
+      {n:"Capita",            s:"BPO / Digital",       b:"active",jobs:"Birmingham — digital services"},
+      {n:"Jaguar Land Rover", s:"Automotive / AI",     b:"active",jobs:"Coventry/Birmingham — connected car eng"},
+      {n:"BT Group",          s:"Telecom / AI",        b:"active",jobs:"Birmingham engineering office"},
+      {n:"Deloitte",          s:"Consulting / AI",     b:"active",jobs:"Birmingham Colmore Row"},
+      {n:"PwC",               s:"Consulting / AI",     b:"active",jobs:"Birmingham office"},
+      {n:"Brindleyplace tech",s:"Financial / AI",      b:"active",jobs:"Birmingham tech district"},
+      {n:"Gymshark",          s:"E-Commerce / AI",     b:"hot",   jobs:"Solihull HQ — DTC fitness brand tech"},
+      {n:"Enterprise Inns Tech",s:"Hospitality Tech",  b:"active",jobs:"Birmingham — digital operations"},
+      {n:"Zurich Insurance UK",s:"InsurTech / AI",     b:"active",jobs:"Birmingham office — digital claims"}
+    ],
+    "glasgow": [
+      {n:"JPMorgan Chase Tech",s:"Finance / AI",       b:"active",jobs:"Glasgow tech hub — global fintech engineering"},
+      {n:"Morgan Stanley Tech",s:"Finance / AI",       b:"active",jobs:"Glasgow technology centre"},
+      {n:"Amazon",            s:"Cloud / Commerce",    b:"active",jobs:"Glasgow tech hub"},
+      {n:"Skyscanner",        s:"Travel Tech",         b:"active",jobs:"Glasgow — flight search AI"},
+      {n:"Barclays Scotland", s:"Banking / AI",        b:"active",jobs:"Glasgow tech campus"},
+      {n:"NCR (Payments)",    s:"Fintech / Payments",  b:"active",jobs:"Dundee/Glasgow — payments engineering"},
+      {n:"Sopra Steria",      s:"IT Consulting",       b:"active",jobs:"Glasgow — digital government services"},
+      {n:"Aggreko (Tech)",    s:"Energy / IoT",        b:"active",jobs:"Glasgow — remote power digital systems"},
+      {n:"Arnold Clark Digital",s:"Automotive Tech",   b:"active",jobs:"Glasgow — UK's largest car dealer tech"},
+      {n:"Scott Logic",       s:"IT Consulting / AI",  b:"active",jobs:"Glasgow — custom enterprise software"}
+    ],
+    "belfast": [
+      {n:"Citi Belfast",      s:"Banking / Fintech",   b:"hot",   jobs:"Belfast tech hub — 3,000+ tech employees"},
+      {n:"CME Group (Tech)",  s:"Finance / AI",        b:"active",jobs:"Belfast — derivatives trading tech"},
+      {n:"NYSE (ICE) Tech",   s:"Finance / Cloud",     b:"active",jobs:"Belfast — financial infrastructure"},
+      {n:"Kainos",            s:"Digital SW / AI",     b:"hot",   jobs:"Belfast HQ — digital transformation"},
+      {n:"Deloitte Belfast",  s:"Consulting / AI",     b:"active",jobs:"Belfast — tech & consulting centre"},
+      {n:"PwC Belfast",       s:"Consulting / AI",     b:"active",jobs:"Belfast — digital assurance"},
+      {n:"Liberty IT",        s:"Insurance Tech",      b:"active",jobs:"Belfast — Liberty Mutual tech centre"},
+      {n:"Allstate NI",       s:"InsurTech / AI",      b:"active",jobs:"Belfast — insurance technology"},
+      {n:"Bazaarvoice",       s:"Commerce / AI",       b:"active",jobs:"Belfast engineering hub"},
+      {n:"Inflazome",         s:"BioTech",             b:"active",jobs:"Belfast — NLRP3 drug discovery"}
+    ],
+    "galway": [
+      {n:"Apple",             s:"Hardware / AI",       b:"hot",   jobs:"Galway — operations & SW support"},
+      {n:"Medtronic",         s:"MedTech / AI",        b:"active",jobs:"Galway — cardiac device engineering"},
+      {n:"Boston Scientific", s:"MedTech",             b:"active",jobs:"Galway — interventional cardiology"},
+      {n:"Fexco",             s:"Fintech / FX",        b:"active",jobs:"Killorglin/Galway — fintech engineering"},
+      {n:"Hewlett Packard",   s:"Enterprise Tech",     b:"active",jobs:"Galway — EMEA tech operations"},
+      {n:"SAP Ireland",       s:"ERP / AI",            b:"active",jobs:"Galway — EMEA support & engineering"},
+      {n:"Avaya",             s:"Communications AI",   b:"active",jobs:"Galway — cloud contact centre"},
+      {n:"ConnectWise",       s:"MSP / IT Management", b:"active",jobs:"Galway — EMEA engineering"},
+      {n:"Intellicheck",      s:"Identity Tech",       b:"active",jobs:"Galway — digital ID verification"},
+      {n:"IDA Ireland Tech",  s:"FDI / Multi-national",b:"active",jobs:"~800 open tech roles across Galway metro"}
+    ],
+    "limerick": [
+      {n:"Dell Technologies", s:"Enterprise Tech",     b:"active",jobs:"Limerick — EMEA manufacturing & tech"},
+      {n:"JP Morgan",         s:"Finance / AI",        b:"active",jobs:"Limerick — financial services technology"},
+      {n:"Northern Trust",    s:"Asset Mgmt / Tech",   b:"active",jobs:"Limerick — global fund services tech"},
+      {n:"Uber",              s:"Mobility / AI",       b:"active",jobs:"Limerick — EMEA support operations"},
+      {n:"Analog Devices",    s:"Semiconductors / AI", b:"hot",   jobs:"Limerick — chip design & embedded"},
+      {n:"Regeneron",         s:"Pharma / AI",         b:"active",jobs:"Limerick — digital health & biotech"},
+      {n:"Stryker",           s:"MedTech",             b:"active",jobs:"Limerick — orthopaedic device tech"},
+      {n:"Underwriters Lab",  s:"Safety / AI",         b:"active",jobs:"Limerick — digital safety testing"},
+      {n:"Jaguar Mining (IoT)",s:"Mining Tech / IoT",  b:"active",jobs:"Limerick — digital operations"},
+      {n:"IDA Ireland Tech",  s:"FDI / Multi-national",b:"active",jobs:"~500 open tech roles across Limerick"}
+    ],
+    "cardiff": [
+      {n:"Admiral Group (Tech)",s:"InsurTech / AI",    b:"hot",   jobs:"Cardiff HQ — insurance AI & data"},
+      {n:"Legal & General (Tech)",s:"Finance / AI",    b:"active",jobs:"Cardiff — digital insurance & investments"},
+      {n:"Deloitte Cardiff",  s:"Consulting / AI",     b:"active",jobs:"Cardiff — regional consulting hub"},
+      {n:"HMRC Digital",      s:"Gov't IT",            b:"active",jobs:"Cardiff — public sector digital services"},
+      {n:"Amplyfi",           s:"AI / NLP",            b:"hot",   jobs:"Cardiff HQ — AI-driven market intelligence"},
+      {n:"Box UK",            s:"IT Consulting / AI",  b:"active",jobs:"Cardiff — digital product engineering"},
+      {n:"Wales Interactive", s:"Gaming",              b:"active",jobs:"Cardiff — indie game studio"},
+      {n:"Tramshed Tech",     s:"Tech Hub",            b:"active",jobs:"Cardiff — startup & scale-up ecosystem"},
+      {n:"Redrow (Digital)",  s:"Construction Tech",   b:"active",jobs:"Cardiff — digital homebuilder tech"},
+      {n:"Principality (Tech)",s:"Fintech",            b:"active",jobs:"Cardiff — building society digital"}
+    ],
+    "leeds": [
+      {n:"Sky Betting & Gaming",s:"Gaming / AI",       b:"hot",   jobs:"Leeds HQ — Flutter Entertainment division"},
+      {n:"LexisNexis Risk",   s:"Data / AI",           b:"active",jobs:"Leeds — risk data & analytics"},
+      {n:"Asda (Tech)",       s:"Retail Tech",         b:"active",jobs:"Leeds HQ — grocery e-commerce"},
+      {n:"KPMG",              s:"Consulting / AI",     b:"active",jobs:"Leeds regional office"},
+      {n:"First Direct (HSBC)",s:"Banking / AI",       b:"active",jobs:"Leeds HQ — digital-only banking"},
+      {n:"Skipton Building Soc",s:"Fintech",           b:"active",jobs:"Skipton/Leeds — mortgage tech"},
+      {n:"Rockwell Collins",  s:"Aerospace Tech",      b:"active",jobs:"Leeds area — avionics"},
+      {n:"Nexus Vehicle Rental",s:"Mobility Tech",     b:"active",jobs:"Leeds — fleet management tech"},
+      {n:"Squire Patton (Legal AI)",s:"Legal Tech",    b:"active",jobs:"Leeds — AI-augmented legal"},
+      {n:"Netpol / Infinity Works",s:"IT Consulting",  b:"active",jobs:"Leeds — Accenture-owned delivery"}
+    ],
+    "newcastle": [
+      {n:"Sage Group",        s:"SMB Software / AI",   b:"active",jobs:"Newcastle HQ — global SMB accounting"},
+      {n:"Atom Bank",         s:"Neobank / Fintech",   b:"hot",   jobs:"Durham — UK's first digital bank"},
+      {n:"Tombola",           s:"Gaming / AI",         b:"active",jobs:"Sunderland — online bingo tech"},
+      {n:"clicksoftware",     s:"Field Service AI",    b:"active",jobs:"Newcastle — workforce management"},
+      {n:"Deloitte",          s:"Consulting",          b:"active",jobs:"Newcastle regional office"},
+      {n:"Tombola Tech",      s:"Gaming / AI",         b:"active",jobs:"Sunderland — gaming platform"},
+      {n:"CODA Music Tech",   s:"MusicTech / AI",      b:"active",jobs:"Newcastle — audio AI platform"},
+      {n:"Opencast SW",       s:"IT Consulting",       b:"active",jobs:"Newcastle — digital delivery"},
+      {n:"Equal Experts",     s:"IT Consulting",       b:"active",jobs:"Newcastle — agile delivery"},
+      {n:"Netcompany",        s:"Gov't IT / AI",       b:"active",jobs:"Newcastle — public sector digital"}
+    ],
+    "sheffield": [
+      {n:"Tesco Tech",        s:"Retail Tech",         b:"active",jobs:"Sheffield area — distribution tech"},
+      {n:"Plusnet (BT)",      s:"Telecom / AI",        b:"active",jobs:"Sheffield HQ — broadband platform"},
+      {n:"Jaywing",           s:"Data / AI",           b:"active",jobs:"Sheffield HQ — data-driven marketing"},
+      {n:"Netherfield",       s:"IT Services",         b:"active",jobs:"Sheffield — digital services"},
+      {n:"Capita",            s:"BPO / Digital",       b:"active",jobs:"Sheffield — digital services"},
+      {n:"Reckon",            s:"Fintech / AI",        b:"active",jobs:"Sheffield — SMB software"},
+      {n:"Boeing Sheffield",  s:"Aerospace Mfg",       b:"active",jobs:"Sheffield — advanced manufacturing"},
+      {n:"McLaren Applied",   s:"Engineering / AI",    b:"active",jobs:"Sheffield — high-performance tech"},
+      {n:"Gripple",           s:"Industrial IoT",      b:"active",jobs:"Sheffield — smart manufacturing"},
+      {n:"Bloc Digital",      s:"IT Consulting",       b:"active",jobs:"Sheffield — digital product dev"}
+    ],
+    "liverpool": [
+      {n:"Liverpool FC Tech", s:"Sports Analytics",    b:"active",jobs:"Anfield — digital & data roles"},
+      {n:"XPS Network",       s:"Sports Tech",         b:"active",jobs:"Liverpool — athlete tracking tech"},
+      {n:"Everton FC Tech",   s:"Sports Analytics",    b:"active",jobs:"Goodison — digital roles"},
+      {n:"Uniform",           s:"Design / AI Tech",    b:"active",jobs:"Liverpool HQ — design systems"},
+      {n:"Deloitte",          s:"Consulting",          b:"active",jobs:"Liverpool regional office"},
+      {n:"Jaguar Land Rover", s:"Automotive / AI",     b:"active",jobs:"Halewood — EV manufacturing & SW"},
+      {n:"HMRC Digital",      s:"Gov't IT",            b:"active",jobs:"Liverpool — public sector digital"},
+      {n:"Princes Group (Tech)",s:"FMCG / AI",        b:"active",jobs:"Liverpool — supply chain tech"},
+      {n:"LiverpoolFC Tech",  s:"Sports / Data",       b:"active",jobs:"Liverpool — digital operations"},
+      {n:"Tech Liverpool",    s:"Startup Ecosystem",   b:"active",jobs:"Paddington Village tech district"}
+    ],
+    "brighton": [
+      {n:"American Express UK",s:"Finance / AI",       b:"active",jobs:"Brighton HQ UK — digital financial services"},
+      {n:"Brandwatch",        s:"Social Analytics / AI",b:"hot",  jobs:"Brighton HQ — consumer intelligence"},
+      {n:"Skyscanner",        s:"Travel Tech",         b:"active",jobs:"Brighton engineering presence"},
+      {n:"Deloitte Digital",  s:"Consulting / AI",     b:"active",jobs:"Brighton — digital practice"},
+      {n:"LV= (Legal & General)",s:"InsurTech",        b:"active",jobs:"Brighton — digital insurance"},
+      {n:"Trainline",         s:"Travel Tech",         b:"active",jobs:"Brighton — rail booking platform"},
+      {n:"Propel Tech",       s:"IT Consulting",       b:"active",jobs:"Brighton — startup ecosystem"},
+      {n:"Adur & Worthing Council",s:"Gov't Digital",  b:"active",jobs:"Brighton coastal cluster"},
+      {n:"Hitachi Vantara",   s:"Enterprise Tech",     b:"active",jobs:"Brighton — data management"},
+      {n:"Engage Hub",        s:"Customer Data / AI",  b:"active",jobs:"Brighton — CDP platform"}
+    ],
+    "nottingham": [
+      {n:"Experian (Global)",  s:"Data / AI / Credit", b:"hot",   jobs:"Nottingham global HQ — data & AI leadership"},
+      {n:"Boots (Alliance Pharmacy Tech)",s:"RetailTech / Health",b:"active",jobs:"Nottingham HQ — digital pharmacy"},
+      {n:"Capita",             s:"BPO / Digital",      b:"active",jobs:"Nottingham — digital services"},
+      {n:"Games Workshop (Tech)",s:"Gaming / E-Commerce",b:"active",jobs:"Nottingham HQ — Warhammer digital"},
+      {n:"Capital One UK",     s:"Finance / AI",       b:"active",jobs:"Nottingham — digital financial services"},
+      {n:"Microlise",          s:"Transport / IoT",    b:"active",jobs:"Nottingham HQ — fleet AI & telematics"},
+      {n:"OneStop Retail Tech",s:"Retail Tech",        b:"active",jobs:"Nottingham — convenience retail digital"},
+      {n:"HMRC Digital",       s:"Gov't IT",           b:"active",jobs:"Nottingham — tax platform engineering"},
+      {n:"Jaeger",             s:"Retail Tech",        b:"active",jobs:"Nottingham — omnichannel commerce"},
+      {n:"Nottingham Trent (Spin-outs)",s:"Research / AI",b:"active",jobs:"Nottingham startup ecosystem"}
+    ],
+    "southampton": [
+      {n:"BAE Systems",       s:"Defense / Maritime",  b:"active",jobs:"Portsmouth/Southampton — naval systems"},
+      {n:"Carnival UK (Tech)",s:"Cruise / AI",         b:"active",jobs:"Southampton — P&O & Cunard digital"},
+      {n:"GlaxoSmithKline",   s:"Pharma / AI",         b:"active",jobs:"Worthing/Southampton — digital health"},
+      {n:"Ordnance Survey",   s:"Geospatial / AI",     b:"hot",   jobs:"Southampton HQ — location data AI"},
+      {n:"Netasq / Stonesoft",s:"Cybersecurity",       b:"active",jobs:"Southampton — network security"},
+      {n:"Zuhlke Engineering",s:"IT Consulting / AI",  b:"active",jobs:"Southampton — digital engineering"},
+      {n:"Spectrum (Tech)",   s:"Retail / Digital",    b:"active",jobs:"Southampton — digital commerce"},
+      {n:"DSTL",              s:"Gov't R&D",           b:"active",jobs:"Salisbury — defence science"},
+      {n:"Qinetiq",           s:"Defense Tech",        b:"active",jobs:"Farnborough — defense technology"},
+      {n:"Ageas Insurance",   s:"InsurTech / AI",      b:"active",jobs:"Southampton HQ — digital insurance"}
+    ],
+    // ── Western Europe additional cities ──────────────────────────────────────
+    "frankfurt": [
+      {n:"Deutsche Bank (Tech)",s:"Banking / AI",      b:"hot",   jobs:"Frankfurt HQ — digital banking & AI"},
+      {n:"Commerzbank Tech",  s:"Banking / AI",        b:"active",jobs:"Frankfurt HQ — cloud transformation"},
+      {n:"SAP",               s:"Enterprise SW / AI",  b:"hot",   jobs:"Frankfurt office — ERP & AI"},
+      {n:"Deloitte Germany",  s:"Consulting / AI",     b:"active",jobs:"Frankfurt — digital transformation"},
+      {n:"KPMG Germany",      s:"Consulting / AI",     b:"active",jobs:"Frankfurt — financial services"},
+      {n:"ING DiBa Tech",     s:"Banking / AI",        b:"active",jobs:"Frankfurt — digital-first banking"},
+      {n:"Trade Republic",    s:"Fintech / Neobroker", b:"hot",   jobs:"Berlin/Frankfurt — fastest-growing EU neobroker"},
+      {n:"DZ BANK Tech",      s:"Banking / AI",        b:"active",jobs:"Frankfurt — cooperative banking tech"},
+      {n:"Alipay Europe",     s:"Fintech / Payments",  b:"active",jobs:"Frankfurt — EU payments hub"},
+      {n:"Fiserv EMEA",       s:"Fintech / Payments",  b:"active",jobs:"Frankfurt — financial technology"}
+    ],
+    "hamburg": [
+      {n:"Otto Group (Tech)", s:"E-Commerce / AI",     b:"hot",   jobs:"Hamburg HQ — Germany's 2nd largest e-com"},
+      {n:"XING / New Work",   s:"HR Tech / Social",    b:"active",jobs:"Hamburg HQ — DACH professional network"},
+      {n:"About You",         s:"Fashion E-Commerce",  b:"active",jobs:"Hamburg HQ — Zalando rival growth"},
+      {n:"Jimdo",             s:"Website Builder / AI",b:"active",jobs:"Hamburg HQ — SMB web platform"},
+      {n:"Windeln.de",        s:"E-Commerce",          b:"active",jobs:"Hamburg — family e-commerce"},
+      {n:"airborne networks", s:"Aviation / AI",       b:"active",jobs:"Hamburg — in-flight connectivity"},
+      {n:"Alstom Hamburg",    s:"Rail / AI",           b:"active",jobs:"Hamburg — digital rail systems"},
+      {n:"Montane Tech",      s:"Industrial IoT",      b:"active",jobs:"Hamburg — industrial digital"},
+      {n:"DeepL",             s:"AI Translation",      b:"hot",   jobs:"Cologne/Hamburg — LLM-powered translation"},
+      {n:"Statista",          s:"Data / Analytics",    b:"active",jobs:"Hamburg HQ — market data platform"}
+    ],
+    "cologne": [
+      {n:"Deutsche Telekom Tech",s:"Telecom / AI",     b:"hot",   jobs:"Bonn/Cologne — 5G & digital services"},
+      {n:"Rewe Group (Tech)", s:"Retail Tech",         b:"active",jobs:"Cologne HQ — grocery e-commerce"},
+      {n:"Qiagen (Digital)",  s:"BioTech / AI",        b:"active",jobs:"Hilden/Cologne — genomics tech"},
+      {n:"Zurich Insurance DE",s:"InsurTech / AI",     b:"active",jobs:"Cologne — digital insurance"},
+      {n:"DeepL",             s:"AI Translation",      b:"hot",   jobs:"Cologne HQ — LLM translation platform"},
+      {n:"Arvato Systems",    s:"IT Services / AI",    b:"active",jobs:"Gütersloh/Cologne — digital media tech"},
+      {n:"Targens (UniCredit)",s:"Banking / RegTech",  b:"active",jobs:"Cologne — financial compliance AI"},
+      {n:"1&1 Versatel",      s:"Telecom / Cloud",     b:"active",jobs:"Cologne — business connectivity"},
+      {n:"Netcologne",        s:"Telecom / IoT",       b:"active",jobs:"Cologne — regional telecom tech"},
+      {n:"Strabag Digital",   s:"Construction Tech",   b:"active",jobs:"Cologne — digital construction"}
+    ],
+    "dusseldorf": [
+      {n:"Henkel (Digital)",  s:"FMCG / AI",           b:"active",jobs:"Düsseldorf HQ — digital transformation"},
+      {n:"Vodafone Germany",  s:"Telecom / AI",        b:"hot",   jobs:"Düsseldorf HQ — 5G & digital services"},
+      {n:"Metro AG (Tech)",   s:"B2B Retail Tech",     b:"active",jobs:"Düsseldorf HQ — wholesale digital"},
+      {n:"Trivago",           s:"Travel Tech / AI",    b:"active",jobs:"Düsseldorf HQ — hotel search AI"},
+      {n:"Klöckner & Co (Tech)",s:"Steel / Industrial AI",b:"active",jobs:"Düsseldorf — digital metals platform"},
+      {n:"KPMG Germany",      s:"Consulting",          b:"active",jobs:"Düsseldorf office"},
+      {n:"Deloitte Germany",  s:"Consulting",          b:"active",jobs:"Düsseldorf office"},
+      {n:"E.ON Digital",      s:"Energy / AI",         b:"active",jobs:"Essen — energy transition tech"},
+      {n:"Thyssenkrupp Digital",s:"Industrial AI",     b:"active",jobs:"Essen — digital manufacturing"},
+      {n:"GFT Technologies",  s:"Fintech Consulting",  b:"active",jobs:"Düsseldorf — banking tech"}
+    ],
+    "stuttgart": [
+      {n:"Daimler / Mercedes Tech",s:"Automotive AI",  b:"hot",   jobs:"Stuttgart HQ — connected car & SW"},
+      {n:"Bosch",             s:"Automotive AI / IoT", b:"hot",   jobs:"Gerlingen/Stuttgart — massive AI & IoT"},
+      {n:"Porsche Digital",   s:"Automotive AI",       b:"hot",   jobs:"Stuttgart — digital ventures & tech"},
+      {n:"Mahle (Digital)",   s:"Automotive AI",       b:"active",jobs:"Stuttgart — EV component software"},
+      {n:"SAP",               s:"Enterprise SW / AI",  b:"hot",   jobs:"Walldorf/Stuttgart — SAP SE HQ"},
+      {n:"ZF Friedrichshafen",s:"Automotive / AI",     b:"active",jobs:"Friedrichshafen — autonomous systems"},
+      {n:"Robert Bosch GmbH", s:"Industrial AI",       b:"active",jobs:"Stuttgart — IoT & mobility solutions"},
+      {n:"Hewlett Packard Ent",s:"Cloud / AI",         b:"active",jobs:"Stuttgart — EMEA enterprise cloud"},
+      {n:"ARAG Insurance (Tech)",s:"InsurTech",        b:"active",jobs:"Stuttgart — digital insurance"},
+      {n:"Hager Group (Tech)",s:"Building Tech / AI",  b:"active",jobs:"Stuttgart — smart building systems"}
+    ],
+    "milan": [
+      {n:"Enel Green Power (Digital)",s:"Energy / AI", b:"hot",   jobs:"Milan/Rome — renewable energy tech"},
+      {n:"UniCredit (Tech)",  s:"Banking / AI",        b:"active",jobs:"Milan HQ — digital banking modernisation"},
+      {n:"Luxottica (EssilorLuxottica)",s:"Retail / AR",b:"active",jobs:"Milan — wearable tech & AR"},
+      {n:"Fastweb (Swisscom)",s:"Telecom / AI",        b:"active",jobs:"Milan — FTTH & B2B digital"},
+      {n:"Satispay",          s:"Fintech / Payments",  b:"hot",   jobs:"Milan HQ — Italian digital payments"},
+      {n:"Bending Spoons",    s:"Mobile Apps / AI",    b:"hot",   jobs:"Milan HQ — Evernote, Meetup acquirer"},
+      {n:"Illimity Bank",     s:"Neobank / AI",        b:"active",jobs:"Milan — challenger bank growth"},
+      {n:"Prima Assicurazioni",s:"InsurTech",          b:"hot",   jobs:"Milan HQ — Italian insurtech leader"},
+      {n:"Talent Garden",     s:"Tech Campus / EdTech",b:"active",jobs:"Milan — startup ecosystem"},
+      {n:"Moneyfarm",         s:"WealthTech / AI",     b:"active",jobs:"Milan HQ — robo-advisory platform"}
+    ],
+    "amsterdam": [
+      {n:"Booking.com",       s:"Travel Tech / AI",    b:"hot",   jobs:"Amsterdam HQ — 1,000s of open tech roles"},
+      {n:"Adyen",             s:"Fintech / Payments",  b:"hot",   jobs:"Amsterdam HQ — global payments scale-up"},
+      {n:"ASML",              s:"Semiconductor Equip.",b:"hot",   jobs:"Eindhoven/Veldhoven — world's only EUV maker"},
+      {n:"ING Bank (Tech)",   s:"Banking / AI",        b:"active",jobs:"Amsterdam HQ — digital banking & AI"},
+      {n:"Uber EMEA",         s:"Mobility / AI",       b:"active",jobs:"Amsterdam EMEA HQ — policy & eng roles"},
+      {n:"TomTom",            s:"Mapping / AI / AV",   b:"active",jobs:"Amsterdam HQ — AV mapping & navigation"},
+      {n:"Mollie",            s:"Fintech / Payments",  b:"hot",   jobs:"Amsterdam HQ — European payments growth"},
+      {n:"bol.com",           s:"E-Commerce / AI",     b:"active",jobs:"Utrecht HQ — Benelux market leader"},
+      {n:"Elastic",           s:"Search / AI / Cloud", b:"active",jobs:"Amsterdam office — search AI platform"},
+      {n:"Netflix EMEA",      s:"Streaming / AI",      b:"active",jobs:"Amsterdam EMEA office — tech & ops roles"}
+    ],
+    "eindhoven": [
+      {n:"ASML",              s:"Semiconductor Equip.",b:"hot",   jobs:"Veldhoven — EUV lithography engineering"},
+      {n:"Philips (Tech)",    s:"HealthTech / AI",     b:"active",jobs:"Eindhoven HQ — imaging & monitoring"},
+      {n:"NXP Semiconductors",s:"Semiconductors / AI", b:"hot",   jobs:"Eindhoven HQ — automotive chip design"},
+      {n:"DAF Trucks (Tech)", s:"Automotive / AI",     b:"active",jobs:"Eindhoven — autonomous trucking"},
+      {n:"Siemens NL",        s:"Industrial AI / IoT", b:"active",jobs:"Eindhoven — industrial automation"},
+      {n:"High Tech Campus",  s:"Tech Ecosystem",      b:"active",jobs:"Eindhoven — 285 companies, 15,000 workers"},
+      {n:"Vanderlande",       s:"Logistics / Robotics",b:"active",jobs:"Veghel — automated logistics systems"},
+      {n:"Lightyear",         s:"Solar EV",            b:"hot",   jobs:"Eindhoven — solar-powered EV tech"},
+      {n:"VDL Group (Tech)",  s:"Automotive Mfg",      b:"active",jobs:"Eindhoven — EV manufacturing tech"},
+      {n:"ING (Eindhoven)",   s:"Banking / AI",        b:"active",jobs:"Eindhoven — digital banking operations"}
+    ],
+    "copenhagen": [
+      {n:"Novo Nordisk (Digital)",s:"Pharma / AI",     b:"hot",   jobs:"Bagsværd/Copenhagen — AI drug discovery"},
+      {n:"Maersk (Tech)",     s:"Logistics / AI",      b:"hot",   jobs:"Copenhagen HQ — digital shipping"},
+      {n:"Ørsted (Tech)",     s:"Renewable Energy / AI",b:"hot",  jobs:"Copenhagen — offshore wind & data"},
+      {n:"Saxo Bank",         s:"Fintech / Trading AI",b:"active",jobs:"Copenhagen — digital investment platform"},
+      {n:"Tradeshift",        s:"Supply Chain SaaS",   b:"active",jobs:"Copenhagen HQ — B2B payments"},
+      {n:"Zendesk",           s:"CX / AI",             b:"active",jobs:"Copenhagen — EMEA CX platform"},
+      {n:"Netcompany",        s:"Gov't IT",            b:"active",jobs:"Copenhagen HQ — public sector digital"},
+      {n:"Templafy",          s:"Document AI",         b:"scale", jobs:"Copenhagen HQ — enterprise content"},
+      {n:"Siteimprove",       s:"Web Analytics / AI",  b:"active",jobs:"Copenhagen HQ — digital experience"},
+      {n:"Trustpilot",        s:"Reviews / AI",        b:"active",jobs:"Copenhagen HQ — consumer trust platform"}
+    ],
+    "oslo": [
+      {n:"Equinor (Digital)", s:"Energy / AI",         b:"hot",   jobs:"Stavanger/Oslo — energy AI & data"},
+      {n:"Telenor",           s:"Telecom / AI",        b:"active",jobs:"Oslo HQ — Nordic 5G & digital services"},
+      {n:"Kahoot!",           s:"EdTech / AI",         b:"active",jobs:"Oslo HQ — gamified learning platform"},
+      {n:"Cognite",           s:"Industrial AI",       b:"hot",   jobs:"Oslo HQ — digital twin platform"},
+      {n:"Vidyard",           s:"Video AI",            b:"active",jobs:"Oslo — video marketing platform"},
+      {n:"Funcom",            s:"Gaming / AI",         b:"active",jobs:"Oslo — games studio"},
+      {n:"Opera Software",    s:"Browser / AI",        b:"active",jobs:"Oslo HQ — AI-enhanced browser"},
+      {n:"Komplett Group",    s:"E-Commerce / Tech",   b:"active",jobs:"Sandefjord — Nordic e-com"},
+      {n:"NHST Media Tech",   s:"Media / Data",        b:"active",jobs:"Oslo — news & data platform"},
+      {n:"Bouvet",            s:"IT Consulting",       b:"active",jobs:"Oslo — Norwegian IT consulting"}
+    ],
+    "gothenburg": [
+      {n:"Volvo Cars (Tech)", s:"Automotive / AI",     b:"hot",   jobs:"Gothenburg HQ — connected car & AV"},
+      {n:"Volvo Group",       s:"Commercial Vehicles / AI",b:"hot",jobs:"Gothenburg — autonomous trucks"},
+      {n:"SKF (Tech)",        s:"Industrial AI / IoT", b:"active",jobs:"Gothenburg HQ — bearings & AI sensing"},
+      {n:"Stena (Digital)",   s:"Shipping / AI",       b:"active",jobs:"Gothenburg — maritime digital"},
+      {n:"Zound Industries",  s:"Consumer Electronics",b:"active",jobs:"Stockholm/Gothenburg — audio tech"},
+      {n:"Mojang (MSFT)",     s:"Gaming / Cloud",      b:"active",jobs:"Gothenburg — game engine team"},
+      {n:"Recorded Future",   s:"Cyber Intelligence",  b:"hot",   jobs:"Stockholm/Gothenburg — threat intel AI"},
+      {n:"Greenfield Global", s:"Spirits Tech",        b:"active",jobs:"Gothenburg — supply chain tech"},
+      {n:"Qlik",              s:"Data Analytics / AI", b:"active",jobs:"Lund — business intelligence platform"},
+      {n:"Axis Communications",s:"Video Surveillance / AI",b:"active",jobs:"Lund — network camera AI"}
+    ],
+    "brussels": [
+      {n:"NATO / EU Institutions",s:"Gov't IT",        b:"active",jobs:"Brussels — public sector digital"},
+      {n:"ING Belgium (Tech)",s:"Banking / AI",        b:"active",jobs:"Brussels — digital banking"},
+      {n:"Proximus (Tech)",   s:"Telecom / AI",        b:"active",jobs:"Brussels — Belgian 5G leader"},
+      {n:"Colruyt Group (Tech)",s:"Retail Tech / AI",  b:"active",jobs:"Brussels — Belgian supermarket tech"},
+      {n:"UCB Pharma (Tech)", s:"Pharma / AI",         b:"active",jobs:"Brussels — drug discovery AI"},
+      {n:"Brussels Airlines Tech",s:"Aviation / AI",   b:"active",jobs:"Brussels — Lufthansa Group digital"},
+      {n:"BeCommerce",        s:"E-Commerce Tech",     b:"active",jobs:"Brussels — Belgian digital commerce"},
+      {n:"Nethys (Digital)",  s:"Utility / AI",        b:"active",jobs:"Liège/Brussels — energy transition"},
+      {n:"Deloitte Belgium",  s:"Consulting / AI",     b:"active",jobs:"Brussels — digital transformation"},
+      {n:"KPMG Belgium",      s:"Consulting",          b:"active",jobs:"Brussels — financial services"}
+    ],
+    "lisbon": [
+      {n:"Farfetch",          s:"Fashion E-Commerce",  b:"active",jobs:"Porto & Lisbon HQ — luxury tech platform"},
+      {n:"Feedzai",           s:"Fraud AI / Fintech",  b:"hot",   jobs:"Lisbon HQ — ML-based financial crime AI"},
+      {n:"Unbabel",           s:"AI Translation",      b:"active",jobs:"Lisbon HQ — LLM-powered translation"},
+      {n:"Outsystems",        s:"Low-code / AI",       b:"active",jobs:"Lisbon HQ — global enterprise platform"},
+      {n:"Revolut Lisbon",    s:"Fintech / Neobank",   b:"active",jobs:"Lisbon tech hub — EMEA neobank scaling"},
+      {n:"Mercedes-Benz Tech (PT)",s:"Automotive / AI",b:"active",jobs:"Lisbon tech center — connected car & AI"},
+      {n:"Amazon Portugal",   s:"Cloud / Commerce",    b:"active",jobs:"Lisbon AWS & ops roles"},
+      {n:"Critical TechWorks",s:"Automotive AI",       b:"hot",   jobs:"Porto/Lisbon — BMW's SW center in PT"},
+      {n:"Talkdesk",          s:"Contact Center AI",   b:"active",jobs:"Lisbon HQ — cloud contact center platform"},
+      {n:"Novabase",          s:"IT Consulting / AI",  b:"active",jobs:"Lisbon HQ — digital transformation"}
+    ],
+    "porto": [
+      {n:"Farfetch",          s:"Fashion E-Commerce",  b:"active",jobs:"Porto global HQ — luxury e-com platform"},
+      {n:"Critical TechWorks",s:"Automotive / AI",     b:"hot",   jobs:"Porto HQ — BMW's global SW centre in PT"},
+      {n:"Feedzai",           s:"Fraud AI",            b:"hot",   jobs:"Porto/Lisbon — ML financial crime platform"},
+      {n:"Natixis Tech PT",   s:"Banking / AI",        b:"active",jobs:"Porto — French bank tech centre"},
+      {n:"Bosch Car Multimedia",s:"Automotive / AI",   b:"active",jobs:"Braga/Porto — infotainment engineering"},
+      {n:"CERN alumni cos",   s:"Deep Tech",           b:"active",jobs:"Porto ecosystem — physics spin-outs"},
+      {n:"Jumia",             s:"E-Commerce Africa",   b:"active",jobs:"Porto tech hub — African market ops"},
+      {n:"Cloudflare",        s:"Network Security",    b:"active",jobs:"Lisbon/Porto engineering presence"},
+      {n:"Siemens Portugal",  s:"Industrial AI",       b:"active",jobs:"Porto — digital automation"},
+      {n:"Deloitte Portugal", s:"Consulting / AI",     b:"active",jobs:"Porto — regional digital hub"}
+    ],
+    "lyon": [
+      {n:"Sopra Steria",      s:"IT Consulting / AI",  b:"active",jobs:"Lyon HQ — digital transformation"},
+      {n:"Sanofi (Digital)",  s:"Pharma / AI",         b:"active",jobs:"Lyon — drug discovery & data"},
+      {n:"Infopro Digital",   s:"B2B Media / AI",      b:"active",jobs:"Lyon — professional data platform"},
+      {n:"Schneider Electric",s:"Energy / AI",         b:"hot",   jobs:"Grenoble — industrial IoT"},
+      {n:"Renault (SW Center)",s:"Automotive / AI",    b:"active",jobs:"Lyon region — connected car"},
+      {n:"Lectra (Tech)",     s:"Industrial AI",       b:"active",jobs:"Lyon — fashion & automotive tech"},
+      {n:"Hardis Group",      s:"IT Consulting",       b:"active",jobs:"Grenoble/Lyon — digital delivery"},
+      {n:"Sigfox (IoT)",      s:"IoT / 5G",            b:"active",jobs:"Toulouse/Lyon — LPWAN tech"},
+      {n:"Deloitte France",   s:"Consulting",          b:"active",jobs:"Lyon regional office"},
+      {n:"Siemens France",    s:"Industrial AI",       b:"active",jobs:"Lyon — automation & energy"}
+    ],
+    "geneva": [
+      {n:"CERN",              s:"Physics / AI Research",b:"hot",  jobs:"Geneva — particle physics & computing"},
+      {n:"WHO / UNAIDS (Tech)",s:"Gov't / Health IT",  b:"active",jobs:"Geneva — digital health infrastructure"},
+      {n:"Pictet Group (Tech)",s:"Private Banking / AI",b:"active",jobs:"Geneva — digital wealth management"},
+      {n:"Julius Baer (Tech)",s:"Private Banking / AI",b:"active",jobs:"Geneva — WM digital transformation"},
+      {n:"Temenos",           s:"Banking SW / AI",     b:"hot",   jobs:"Geneva HQ — core banking platform"},
+      {n:"Kudelski Group",    s:"Cybersecurity / IoT", b:"active",jobs:"Geneva — digital security systems"},
+      {n:"Proton AG",         s:"Privacy Tech",        b:"hot",   jobs:"Geneva HQ — encrypted services"},
+      {n:"STMicroelectronics",s:"Semiconductors / AI", b:"active",jobs:"Geneva area — chip design"},
+      {n:"Hitachi ABB Power", s:"Energy / AI",         b:"active",jobs:"Zurich/Geneva — power grid tech"},
+      {n:"Deloitte Switzerland",s:"Consulting / AI",   b:"active",jobs:"Geneva — financial services practice"}
+    ],
+    "athens": [
+      {n:"Skroutz",           s:"E-Commerce / AI",     b:"hot",   jobs:"Athens HQ — Greece's Google Shopping"},
+      {n:"Taxibeat (Beat)",   s:"Rideshare / AI",      b:"active",jobs:"Athens — LATAM & EU rideshare"},
+      {n:"Workable",          s:"HR Tech / AI",        b:"active",jobs:"Athens HQ — global ATS platform"},
+      {n:"Viva Wallet",       s:"Fintech / Cloud POS", b:"hot",   jobs:"Athens HQ — JP Morgan-backed neobank"},
+      {n:"e-food (Delivery Hero)",s:"Food Delivery Tech",b:"active",jobs:"Athens — Greek food delivery platform"},
+      {n:"OPAP (Tech)",       s:"Gaming / AI",         b:"active",jobs:"Athens — sports betting digital"},
+      {n:"Deloitte Greece",   s:"Consulting",          b:"active",jobs:"Athens — tech & digital practice"},
+      {n:"Microsoft Hellas",  s:"Cloud / AI",          b:"active",jobs:"Athens — Greece cloud hub"},
+      {n:"Intrasoft (EUISS)", s:"IT Services / Gov't", b:"active",jobs:"Athens — EU digital systems"},
+      {n:"Space Hellas",      s:"Cybersecurity / AI",  b:"active",jobs:"Athens — network security"}
+    ],
+    "luxembourg city": [
+      {n:"Amazon Luxembourg", s:"Cloud / Commerce",    b:"hot",   jobs:"Luxembourg EU HQ — AWS cloud ops"},
+      {n:"PayPal Luxembourg", s:"Fintech / Payments",  b:"active",jobs:"Luxembourg EMEA HQ — payment operations"},
+      {n:"Skype / Microsoft", s:"Cloud / AI",          b:"active",jobs:"Luxembourg — EMEA cloud infrastructure"},
+      {n:"Clearstream (DWS)", s:"Finance / Blockchain",b:"active",jobs:"Luxembourg — post-trade fintech"},
+      {n:"KPMG Luxembourg",   s:"Consulting / RegTech",b:"active",jobs:"Luxembourg — financial advisory"},
+      {n:"Deloitte Luxembourg",s:"Consulting",         b:"active",jobs:"Luxembourg — asset management tech"},
+      {n:"Société Générale Lux",s:"Banking / AI",      b:"active",jobs:"Luxembourg — digital banking"},
+      {n:"State Street Lux",  s:"Asset Mgmt / AI",     b:"active",jobs:"Luxembourg — fund tech"},
+      {n:"Luxaviation (Tech)",s:"Aviation / AI",       b:"active",jobs:"Luxembourg — digital aviation ops"},
+      {n:"European Investment Bank (Tech)",s:"Banking / AI",b:"active",jobs:"Luxembourg — digital finance"}
+    ],
+    // ── Eastern Europe ────────────────────────────────────────────────────────
+    "prague": [
+      {n:"Avast / Gen Digital",s:"Cybersecurity / AI", b:"hot",   jobs:"Prague HQ — global endpoint security"},
+      {n:"Socialbakers (Emplifi)",s:"Marketing AI",    b:"active",jobs:"Prague HQ — social analytics platform"},
+      {n:"Keboola",           s:"Data / Cloud Platform",b:"active",jobs:"Prague HQ — data operations"},
+      {n:"Productboard",      s:"Product Mgmt SaaS",   b:"hot",   jobs:"Prague HQ — global product platform"},
+      {n:"JetBrains",         s:"Developer Tools",     b:"active",jobs:"Prague (global EMEA office)"},
+      {n:"GoodData",          s:"Analytics / AI",      b:"active",jobs:"Prague — business intelligence"},
+      {n:"Skoda Digital",     s:"Automotive / AI",     b:"active",jobs:"Mlada Boleslav/Prague — connected car"},
+      {n:"T-Systems CZ",      s:"IT Services / Cloud", b:"active",jobs:"Prague — Deutsche Telekom delivery"},
+      {n:"Deloitte Czech Rep",s:"Consulting",          b:"active",jobs:"Prague — regional digital hub"},
+      {n:"Rohlik.cz",         s:"Grocery Tech",        b:"hot",   jobs:"Prague HQ — European Q-com expansion"}
+    ],
+    "budapest": [
+      {n:"LogMeIn / GoTo",    s:"SaaS / Remote Work",  b:"active",jobs:"Budapest HQ — remote access platform"},
+      {n:"Prezi",             s:"Presentation / AI",   b:"active",jobs:"Budapest HQ — visual storytelling AI"},
+      {n:"EPAM Systems",      s:"IT Consulting / AI",  b:"active",jobs:"Budapest — global delivery center"},
+      {n:"IT Solutions HU",   s:"IT Services",         b:"active",jobs:"Budapest — digital transformation"},
+      {n:"Magyar Telekom Tech",s:"Telecom / AI",       b:"active",jobs:"Budapest — 5G & digital"},
+      {n:"OTP Bank (Tech)",   s:"Banking / AI",        b:"active",jobs:"Budapest HQ — digital banking"},
+      {n:"Superbet (Tech)",   s:"Sports Betting / AI", b:"active",jobs:"Bucharest/Budapest — betting platform"},
+      {n:"KPMG Hungary",      s:"Consulting",          b:"active",jobs:"Budapest — regional office"},
+      {n:"Deloitte Hungary",  s:"Consulting",          b:"active",jobs:"Budapest — digital practice"},
+      {n:"Cherrisk (Uniqa)",  s:"InsurTech",           b:"scale", jobs:"Budapest — digital insurance"}
+    ],
+    "bucharest": [
+      {n:"Adobe Romania",     s:"Creative / AI",       b:"hot",   jobs:"Bucharest — 1,000+ engineers in R&D"},
+      {n:"Oracle Romania",    s:"Cloud / Database",    b:"active",jobs:"Bucharest — enterprise cloud tech"},
+      {n:"ING Tech Romania",  s:"Banking / AI",        b:"active",jobs:"Bucharest — digital banking platform"},
+      {n:"Cognizant Romania", s:"IT Services / AI",    b:"active",jobs:"Bucharest delivery center"},
+      {n:"Bitdefender",       s:"Cybersecurity / AI",  b:"hot",   jobs:"Bucharest HQ — security AI platform"},
+      {n:"UiPath",            s:"RPA / AI",            b:"hot",   jobs:"Bucharest HQ — $7B RPA company"},
+      {n:"Softvision (Cognizant)",s:"IT Consulting",   b:"active",jobs:"Cluj/Bucharest — digital delivery"},
+      {n:"Deloitte Romania",  s:"Consulting",          b:"active",jobs:"Bucharest — regional office"},
+      {n:"Superbet",          s:"Sports Betting / AI", b:"active",jobs:"Bucharest HQ — Balkan betting tech"},
+      {n:"Metaminds",         s:"IT Services",         b:"active",jobs:"Bucharest — digital engineering"}
+    ],
+    "krakow": [
+      {n:"Comarch",           s:"IT Services / ERP",   b:"active",jobs:"Kraków HQ — Poland's largest private IT co"},
+      {n:"Philip Morris Tech",s:"FMCG / IoT",          b:"active",jobs:"Kraków — digital operations center"},
+      {n:"State Street Poland",s:"Finance / AI",       b:"active",jobs:"Kraków — asset mgmt tech center"},
+      {n:"Google Poland",     s:"Cloud / AI",          b:"active",jobs:"Kraków engineering hub"},
+      {n:"Motorola Solutions",s:"Communications Tech", b:"active",jobs:"Kraków R&D center"},
+      {n:"Sabre (Travel Tech)",s:"Travel AI",          b:"active",jobs:"Kraków — global GDS center"},
+      {n:"ABB Poland",        s:"Industrial AI",       b:"active",jobs:"Kraków — automation engineering"},
+      {n:"EPAM Poland",       s:"IT Consulting",       b:"active",jobs:"Kraków delivery center"},
+      {n:"Brainly",           s:"EdTech / AI",         b:"scale", jobs:"Kraków HQ — global edtech platform"},
+      {n:"Hitachi Vantara",   s:"Enterprise Tech",     b:"active",jobs:"Kraków — data management"}
+    ],
+    "wroclaw": [
+      {n:"Volvo IT Wroclaw",  s:"Automotive / AI",     b:"active",jobs:"Wroclaw — connected vehicle SW"},
+      {n:"NOKIA Wroclaw",     s:"Telecom / AI",        b:"active",jobs:"Wroclaw — 5G & networking R&D"},
+      {n:"Credit Suisse (now UBS)",s:"Finance / AI",   b:"active",jobs:"Wroclaw tech center"},
+      {n:"BNY Mellon Tech",   s:"Finance / Cloud",     b:"active",jobs:"Wroclaw — global delivery center"},
+      {n:"Luxoft (DXC)",      s:"IT Consulting",       b:"active",jobs:"Wroclaw — automotive & finance SW"},
+      {n:"Dolby Wroclaw",     s:"Audio / AI",          b:"active",jobs:"Wroclaw — audio processing R&D"},
+      {n:"Amazon Wroclaw",    s:"Cloud / Commerce",    b:"active",jobs:"Wroclaw fulfillment & tech"},
+      {n:"Opera Software",    s:"Browser / AI",        b:"active",jobs:"Wroclaw engineering hub"},
+      {n:"Tieto (TietoEvry)", s:"IT Services / AI",    b:"active",jobs:"Wroclaw — Nordic IT delivery"},
+      {n:"Siemens Poland",    s:"Industrial AI",       b:"active",jobs:"Wroclaw — automation & energy"}
+    ],
+    "gdansk": [
+      {n:"Intel Gdansk",      s:"Semiconductors / AI", b:"hot",   jobs:"Gdansk — one of Intel's largest European R&D sites"},
+      {n:"Alior Bank (Tech)", s:"Banking / AI",        b:"active",jobs:"Gdansk — digital banking platform"},
+      {n:"Amazon Poland",     s:"Cloud / Commerce",    b:"active",jobs:"Gdansk tech center"},
+      {n:"Sii Poland",        s:"IT Consulting",       b:"active",jobs:"Gdansk — digital delivery"},
+      {n:"TaskUs",            s:"BPO / AI",            b:"active",jobs:"Gdansk — tech-enabled outsourcing"},
+      {n:"Gdansk Shipyard Tech",s:"Maritime / IoT",    b:"active",jobs:"Gdansk — maritime digital systems"},
+      {n:"Netguru",           s:"IT Consulting / AI",  b:"active",jobs:"Poznan/Gdansk — digital product co"},
+      {n:"GlobalLogic (Hitachi)",s:"IT Services",      b:"active",jobs:"Gdansk delivery center"},
+      {n:"Comarch",           s:"IT Services",         b:"active",jobs:"Gdansk — ERP & telecom tech"},
+      {n:"Gdynia Infosys",    s:"IT Services",         b:"active",jobs:"Tricity area — global delivery"}
+    ],
+    "belgrade": [
+      {n:"NCR (Payments)",    s:"Fintech / Payments",  b:"active",jobs:"Belgrade engineering center"},
+      {n:"Nordeus (TopEleven)",s:"Gaming / AI",        b:"active",jobs:"Belgrade HQ — sports gaming platform"},
+      {n:"Informatica",       s:"Data / AI",           b:"active",jobs:"Belgrade engineering office"},
+      {n:"Microsoft Serbia",  s:"Cloud / AI",          b:"active",jobs:"Belgrade — regional office"},
+      {n:"Levi9 Technology",  s:"IT Consulting",       b:"active",jobs:"Belgrade — nearshore delivery"},
+      {n:"Comtrade Group",    s:"IT Services",         b:"active",jobs:"Belgrade HQ — regional IT"},
+      {n:"devoteam Serbia",   s:"IT Consulting / AI",  b:"active",jobs:"Belgrade — digital transformation"},
+      {n:"HTEC Group",        s:"IT Consulting",       b:"hot",   jobs:"Belgrade — fastest-growing Balkan IT firm"},
+      {n:"Direct Media United",s:"Media Tech / AI",   b:"active",jobs:"Belgrade — adtech & media"},
+      {n:"Zuhlke Engineering",s:"IT Consulting",       b:"active",jobs:"Belgrade — digital engineering"}
+    ],
+    "tbilisi": [
+      {n:"TBC Bank (Digital)",s:"Banking / Fintech",   b:"hot",   jobs:"Tbilisi HQ — Caucasus digital banking leader"},
+      {n:"Bank of Georgia Tech",s:"Banking / AI",      b:"active",jobs:"Tbilisi — digital financial services"},
+      {n:"Bog Tech",          s:"Fintech / AI",        b:"active",jobs:"Tbilisi — payment & banking platform"},
+      {n:"Redberry",          s:"IT Consulting",       b:"active",jobs:"Tbilisi — digital product development"},
+      {n:"Freecharge (Tech)", s:"Fintech",             b:"active",jobs:"Tbilisi — digital payments"},
+      {n:"Galt & Taggart",    s:"Finance / AI",        b:"active",jobs:"Tbilisi — investment banking tech"},
+      {n:"Payze",             s:"Fintech / Payments",  b:"scale", jobs:"Tbilisi HQ — Georgian fintech"},
+      {n:"Grid Dynamics",     s:"IT Consulting / AI",  b:"active",jobs:"Tbilisi — nearshore delivery"},
+      {n:"Itransition",       s:"IT Services",         b:"active",jobs:"Tbilisi — custom software"},
+      {n:"EPAM Georgia",      s:"IT Consulting",       b:"active",jobs:"Tbilisi — engineering delivery"}
+    ],
+    // ── APAC additional cities ────────────────────────────────────────────────
+    "melbourne": [
+      {n:"REA Group",         s:"PropTech / AI",       b:"hot",   jobs:"Melbourne HQ — realestate.com.au platform"},
+      {n:"Seek",              s:"HR Tech / AI",        b:"hot",   jobs:"Melbourne HQ — APAC jobs marketplace"},
+      {n:"Carsales.com",      s:"Automotive Tech / AI",b:"active",jobs:"Melbourne HQ — car marketplace platform"},
+      {n:"NAB Technology",    s:"Banking / AI",        b:"active",jobs:"Melbourne — digital banking transformation"},
+      {n:"ANZ Bank (Tech)",   s:"Banking / AI",        b:"active",jobs:"Melbourne — cloud & AI platform"},
+      {n:"Telstra Purple",    s:"Telecom / AI",        b:"active",jobs:"Melbourne — enterprise tech services"},
+      {n:"MYOB",              s:"Fintech / SaaS",      b:"active",jobs:"Melbourne HQ — SMB accounting cloud"},
+      {n:"Nearmap",           s:"Geospatial / AI",     b:"active",jobs:"Sydney/Melbourne — aerial imagery AI"},
+      {n:"Envato",            s:"Creative / AI",       b:"active",jobs:"Melbourne HQ — digital assets platform"},
+      {n:"Versent",           s:"Cloud Consulting",    b:"active",jobs:"Melbourne — AWS partner solutions"}
+    ],
+    "brisbane": [
+      {n:"Suncorp Group (Tech)",s:"InsurTech / Banking",b:"active",jobs:"Brisbane HQ — digital insurance & banking"},
+      {n:"RACQ (Tech)",       s:"Insurance / AI",      b:"active",jobs:"Brisbane — member services digital"},
+      {n:"Boeing Australia",  s:"Aerospace / AI",      b:"active",jobs:"Brisbane — defense digital systems"},
+      {n:"Datacom",           s:"IT Services",         b:"active",jobs:"Brisbane — enterprise digital delivery"},
+      {n:"Squiz",             s:"CMS / Digital Experience",b:"active",jobs:"Brisbane HQ — digital experience platform"},
+      {n:"Amazon",            s:"Cloud / Commerce",    b:"active",jobs:"Brisbane AWS region expansion"},
+      {n:"Deloitte",          s:"Consulting",          b:"active",jobs:"Brisbane — tech & digital practice"},
+      {n:"Mynd.ai (SoftBank)",s:"Property AI",         b:"active",jobs:"Brisbane — real estate automation"},
+      {n:"NextDC",            s:"Data Centers / Cloud",b:"active",jobs:"Brisbane — digital infrastructure"},
+      {n:"Nearmap",           s:"Geospatial / AI",     b:"active",jobs:"Brisbane — aerial imagery AI"}
+    ],
+    "auckland": [
+      {n:"Xero",              s:"Fintech / SaaS",      b:"hot",   jobs:"Auckland HQ — global SMB accounting cloud"},
+      {n:"Trade Me",          s:"E-Commerce / AI",     b:"active",jobs:"Wellington — NZ's largest online marketplace"},
+      {n:"Datacom",           s:"IT Services",         b:"active",jobs:"Auckland HQ — NZ & AU IT delivery"},
+      {n:"Spark Digital",     s:"Telecom / AI",        b:"active",jobs:"Auckland — NZ 5G & digital services"},
+      {n:"Pushpay",           s:"Fintech / Payments",  b:"active",jobs:"Auckland HQ — donor management"},
+      {n:"Vend (Lightspeed)", s:"Retail POS / AI",     b:"active",jobs:"Auckland-founded — cloud POS"},
+      {n:"Raygun",            s:"Error Monitoring / AI",b:"active",jobs:"Wellington — developer tools platform"},
+      {n:"Poncho",            s:"App Development",     b:"active",jobs:"Auckland startup ecosystem"},
+      {n:"Augen Software",    s:"IT Consulting",       b:"active",jobs:"Auckland — enterprise digital delivery"},
+      {n:"Jade Software",     s:"Enterprise SW",       b:"active",jobs:"Christchurch — NZ enterprise tech"}
+    ],
+    "osaka": [
+      {n:"Sharp (Digital)",   s:"Electronics / AI",    b:"active",jobs:"Osaka/Sakai — edge AI & display tech"},
+      {n:"Panasonic (Tech)",  s:"Electronics / AI",    b:"active",jobs:"Osaka — IoT & connected factory"},
+      {n:"Sumitomo Electric", s:"Automotive AI / Wire",b:"active",jobs:"Osaka — connected vehicle tech"},
+      {n:"Kubota (Digital)",  s:"AgTech / IoT",        b:"active",jobs:"Osaka — precision agriculture AI"},
+      {n:"Rohm",              s:"Semiconductors",      b:"active",jobs:"Kyoto — chip design engineering"},
+      {n:"Murata Manufacturing",s:"Semiconductors / AI",b:"active",jobs:"Kyoto — IoT components"},
+      {n:"Recruit Holdings",  s:"HR Tech / AI",        b:"active",jobs:"Tokyo/Osaka — Indeed & Glassdoor owner"},
+      {n:"DeNA",              s:"Gaming / AI",         b:"active",jobs:"Osaka studio — mobile gaming"},
+      {n:"Dwango (Niconico)", s:"Media / AI",          b:"active",jobs:"Osaka — streaming platform tech"},
+      {n:"MonotaRO",          s:"B2B E-Commerce",      b:"active",jobs:"Amagasaki — industrial e-commerce"}
+    ],
+    "hangzhou": [
+      {n:"Alibaba / Aliyun",  s:"Cloud / AI",          b:"hot",   jobs:"Hangzhou HQ — China's AWS + AI pivot"},
+      {n:"Ant Group",         s:"Fintech / AI",        b:"hot",   jobs:"Hangzhou — global fintech platform"},
+      {n:"NetEase",           s:"Gaming / AI / Music", b:"hot",   jobs:"Hangzhou — games & cloud music"},
+      {n:"DeepSeek",          s:"AI Research / LLM",   b:"hot",   jobs:"Hangzhou — frontier AI model research"},
+      {n:"Hikvision",         s:"Video AI / Surveillance",b:"active",jobs:"Hangzhou HQ — global video analytics"},
+      {n:"Dahua Technology",  s:"Video AI",            b:"active",jobs:"Hangzhou HQ — smart city cameras"},
+      {n:"Supercell (China)", s:"Gaming",              b:"active",jobs:"Hangzhou studio — mobile gaming"},
+      {n:"Li Auto (R&D)",     s:"EV / AI",             b:"hot",   jobs:"Hangzhou — extended-range EV software"},
+      {n:"Fliggy (Alibaba Travel)",s:"Travel Tech",    b:"active",jobs:"Hangzhou — travel booking platform"},
+      {n:"SHEIN (Tech)",      s:"Fast Fashion / AI",   b:"hot",   jobs:"Guangzhou/Hangzhou — fashion AI"}
+    ],
+    "guangzhou": [
+      {n:"Alibaba (Guangzhou)",s:"Cloud / Commerce",   b:"hot",   jobs:"Guangzhou — logistics & supply chain AI"},
+      {n:"OPPO",              s:"Smartphones / AI",    b:"hot",   jobs:"Dongguan/Guangzhou — mobile AI & IoT"},
+      {n:"Vivo",              s:"Smartphones / AI",    b:"active",jobs:"Dongguan — mobile devices & AI"},
+      {n:"Evergrande Auto (Tech)",s:"EV / AI",         b:"active",jobs:"Guangzhou — EV software engineering"},
+      {n:"SHEIN",             s:"Fashion E-Commerce / AI",b:"hot",jobs:"Guangzhou HQ — global fashion-AI platform"},
+      {n:"Country Garden (Tech)",s:"PropTech / Robotics",b:"active",jobs:"Foshan — construction robots"},
+      {n:"Gree Electric (AI)",s:"HVAC / AI / Robotics",b:"active",jobs:"Zhuhai — intelligent manufacturing"},
+      {n:"Midea Group (Tech)",s:"Home Appliance / AI", b:"active",jobs:"Foshan HQ — smart home & robotics"},
+      {n:"Kuaishou Guangzhou",s:"Short Video / AI",    b:"active",jobs:"Guangzhou — content recommendation AI"},
+      {n:"Ping An Good Doctor",s:"HealthTech / AI",    b:"active",jobs:"Shenzhen/Guangzhou — digital health"}
+    ],
+    "kuala lumpur": [
+      {n:"Grab Malaysia",     s:"SuperApp / AI",       b:"hot",   jobs:"KL — Grab's tech delivery & ops hub"},
+      {n:"AirAsia / AirAsia Digital",s:"Aviation / AI",b:"hot",  jobs:"KL HQ — BigPay, Teleport & AI platform"},
+      {n:"CIMB Group (Tech)", s:"Banking / Fintech",   b:"active",jobs:"KL HQ — digital banking & AI roles"},
+      {n:"Maybank Tech",      s:"Banking / AI",        b:"active",jobs:"KL HQ — Maybank2u digital platform"},
+      {n:"Petronas Digital",  s:"Energy / AI",         b:"active",jobs:"KL HQ — energy data & AI platform"},
+      {n:"Axiata (CelcomDigi)",s:"Telecom / AI",       b:"active",jobs:"KL — telco digital transformation"},
+      {n:"Carsome",           s:"AutoTech / AI",       b:"hot",   jobs:"KL HQ — SE Asia largest used-car platform"},
+      {n:"Infosys Malaysia",  s:"IT Services / AI",    b:"active",jobs:"KL delivery center — global GCC roles"},
+      {n:"Ninja Van",         s:"Logistics / AI",      b:"active",jobs:"KL — SE Asia last-mile delivery tech"},
+      {n:"Funding Societies", s:"Fintech / SME Lending",b:"active",jobs:"KL & Singapore — digital lending"}
+    ],
+    "bangkok": [
+      {n:"Agoda",             s:"Travel Tech / AI",    b:"hot",   jobs:"Bangkok HQ — Booking.com subsidiary"},
+      {n:"Lazada",            s:"E-Commerce / AI",     b:"active",jobs:"Bangkok — Alibaba-owned SE Asia platform"},
+      {n:"Kasikornbank (Tech)",s:"Banking / Fintech",  b:"active",jobs:"Bangkok — digital banking & AI"},
+      {n:"SCB Tech X",        s:"Banking / AI",        b:"hot",   jobs:"Bangkok — digital-first banking spinout"},
+      {n:"Ascend Group (True)",s:"Fintech / E-com",    b:"active",jobs:"Bangkok — TrueMove digital ecosystem"},
+      {n:"True Money",        s:"Fintech / Wallet",    b:"active",jobs:"Bangkok — mobile wallet platform"},
+      {n:"Flash Express",     s:"Logistics / AI",      b:"active",jobs:"Bangkok — same-day delivery tech"},
+      {n:"Bitkub",            s:"Crypto / Fintech",    b:"active",jobs:"Bangkok — Thai crypto exchange"},
+      {n:"Shopee Thailand",   s:"E-Commerce",          b:"active",jobs:"Bangkok office — SE Asia platform"},
+      {n:"Grab Thailand",     s:"SuperApp / AI",       b:"active",jobs:"Bangkok — regional platform ops"}
+    ],
+    "manila": [
+      {n:"Mynt (GCash)",      s:"Fintech / SuperApp",  b:"hot",   jobs:"Manila HQ — $2B fintech unicorn"},
+      {n:"PayMaya (Paymaya)",  s:"Fintech / Payments", b:"active",jobs:"Manila — digital wallet platform"},
+      {n:"Shopee PH",         s:"E-Commerce / AI",     b:"active",jobs:"Manila office — PH market"},
+      {n:"Lazada PH",         s:"E-Commerce / AI",     b:"active",jobs:"Manila — Alibaba-owned e-com"},
+      {n:"Globe Telecom Tech",s:"Telecom / AI",        b:"active",jobs:"Manila — 5G & digital services"},
+      {n:"UnionBank Digital", s:"Banking / AI",        b:"active",jobs:"Manila — digital-first banking"},
+      {n:"Accenture Philippines",s:"IT Consulting / AI",b:"active",jobs:"Manila — global delivery center"},
+      {n:"Telus International",s:"BPO / AI",           b:"active",jobs:"Manila — tech-enabled outsourcing"},
+      {n:"Cloudstaff",        s:"Remote Staffing / AI",b:"active",jobs:"Manila — global remote work platform"},
+      {n:"Intention.ly",      s:"MarTech / AI",        b:"active",jobs:"Manila startup ecosystem"}
+    ],
+    // ── Latin America additional cities ───────────────────────────────────────
+    "bogota": [
+      {n:"Rappi",             s:"SuperApp / Delivery", b:"hot",   jobs:"Bogotá HQ — LATAM super-app scale-up"},
+      {n:"Bancolombia (Tech)",s:"Banking / Fintech",   b:"active",jobs:"Medellín/Bogotá — digital banking roles"},
+      {n:"Davivienda Digital",s:"Banking / AI",        b:"active",jobs:"Bogotá — digital banking transformation"},
+      {n:"Siigo",             s:"SMB ERP / SaaS",      b:"active",jobs:"Bogotá HQ — Colombian SaaS unicorn"},
+      {n:"Habi",              s:"PropTech / AI",       b:"scale", jobs:"Bogotá HQ — real estate marketplace"},
+      {n:"Addi",              s:"Fintech / BNPL",      b:"scale", jobs:"Bogotá — B2B lending & BNPL growth"},
+      {n:"Truora",            s:"Identity / AI",       b:"active",jobs:"Bogotá — digital identity verification"},
+      {n:"PayU (Prosus)",     s:"Fintech / Payments",  b:"active",jobs:"Bogotá — LATAM payment infrastructure"},
+      {n:"Movii",             s:"Neobank / Fintech",   b:"active",jobs:"Bogotá — Colombian digital wallet"},
+      {n:"Alegra",            s:"SMB Accounting SaaS", b:"active",jobs:"Bogotá — LATAM cloud accounting"}
+    ],
+    "medellin": [
+      {n:"Bancolombia (Tech)",s:"Banking / Fintech",   b:"hot",   jobs:"Medellín HQ — largest Colombian bank tech"},
+      {n:"Grupo Exito (Tech)",s:"Retail Tech",         b:"active",jobs:"Medellín HQ — supermarket digital"},
+      {n:"Rappi",             s:"SuperApp",            b:"active",jobs:"Medellín tech hub operations"},
+      {n:"Sura Group (Tech)", s:"InsurTech / Finance", b:"active",jobs:"Medellín — financial services digital"},
+      {n:"Argos (Tech)",      s:"Construction / IoT",  b:"active",jobs:"Medellín — cement & construction digital"},
+      {n:"TigoUne (Tech)",    s:"Telecom / AI",        b:"active",jobs:"Medellín — Colombian telco digital"},
+      {n:"GreenPower",        s:"Energy / AI",         b:"active",jobs:"Medellín — renewable energy tech"},
+      {n:"Apps.co Ecosystem", s:"Startup / GovTech",   b:"active",jobs:"Medellín — Colombian gov startup program"},
+      {n:"Ruta N",            s:"Innovation Hub",      b:"active",jobs:"Medellín — 350+ tech companies hub"},
+      {n:"PSL Corp",          s:"IT Services",         b:"active",jobs:"Medellín — nearshore SW development"}
+    ],
+    "monterrey": [
+      {n:"CEMEX (Digital)",   s:"Construction / IoT",  b:"active",jobs:"Monterrey HQ — digital cement supply chain"},
+      {n:"Grupo Alfa (Tech)",  s:"Industrial / AI",    b:"active",jobs:"Monterrey — conglomerate digital"},
+      {n:"FEMSA Digital",     s:"Beverages / Logistics AI",b:"active",jobs:"Monterrey — supply chain tech"},
+      {n:"Deacero (Tech)",    s:"Steel / Industrial AI",b:"active",jobs:"Monterrey — digital manufacturing"},
+      {n:"Nearshore IT cos",  s:"IT Services",         b:"active",jobs:"Monterrey — large nearshore cluster"},
+      {n:"Amazon MX",         s:"Cloud / Commerce",    b:"active",jobs:"Monterrey fulfillment & IT"},
+      {n:"BBVA Mexico (Tech)",s:"Banking / AI",        b:"active",jobs:"Monterrey — digital banking operations"},
+      {n:"Softtek",           s:"IT Consulting",       b:"active",jobs:"Monterrey HQ — nearshore IT leader"},
+      {n:"Luxoft (DXC)",      s:"IT Consulting",       b:"active",jobs:"Monterrey delivery center"},
+      {n:"Infosys Mexico",    s:"IT Services",         b:"active",jobs:"Monterrey — global delivery"}
+    ],
+    "santiago": [
+      {n:"Falabella (Tech)",  s:"Retail / Fintech / AI",b:"hot",  jobs:"Santiago HQ — LATAM omnichannel leader"},
+      {n:"Fintual",           s:"WealthTech / AI",     b:"active",jobs:"Santiago HQ — LATAM robo-advisor"},
+      {n:"Khipu",             s:"Fintech / Payments",  b:"active",jobs:"Santiago — open banking payments"},
+      {n:"BCI (Tech)",        s:"Banking / AI",        b:"active",jobs:"Santiago HQ — Chilean digital banking"},
+      {n:"BancoEstado (Tech)",s:"Banking / AI",        b:"active",jobs:"Santiago — state bank digital services"},
+      {n:"Entel Digital",     s:"Telecom / AI",        b:"active",jobs:"Santiago — Chilean 5G & digital"},
+      {n:"NotCo (Tech)",      s:"FoodTech / AI",       b:"hot",   jobs:"Santiago HQ — AI food formulation"},
+      {n:"Cornershop (Uber)", s:"Grocery Delivery Tech",b:"active",jobs:"Santiago-founded — grocery delivery AI"},
+      {n:"Betsson (Chile)",   s:"Gaming / AI",         b:"active",jobs:"Santiago — sports betting platform"},
+      {n:"Comparaonline",     s:"InsurTech / Fintech", b:"active",jobs:"Santiago HQ — insurance comparison"}
+    ],
+    "lima": [
+      {n:"Yape (BCP)",        s:"Fintech / Mobile Money",b:"hot", jobs:"Lima HQ — Perú's #1 digital wallet"},
+      {n:"BCP (Tech)",        s:"Banking / AI",        b:"active",jobs:"Lima HQ — largest Peruvian bank digital"},
+      {n:"BBVA Peru (Tech)",  s:"Banking / AI",        b:"active",jobs:"Lima — digital banking platform"},
+      {n:"Interbank (Tech)",  s:"Banking / AI",        b:"active",jobs:"Lima — challenger digital banking"},
+      {n:"Claro Peru (Tech)", s:"Telecom / AI",        b:"active",jobs:"Lima — 5G & digital services"},
+      {n:"Cencosud (Tech)",   s:"Retail / AI",         b:"active",jobs:"Lima — LATAM retail digital ops"},
+      {n:"Talento Corp",      s:"HR Tech",             b:"active",jobs:"Lima — HR platform for LATAM"},
+      {n:"Kushki",            s:"Fintech / Payments",  b:"active",jobs:"Quito/Lima — LATAM payment gateway"},
+      {n:"Comparaclub",       s:"InsurTech",           b:"active",jobs:"Lima — insurance comparison platform"},
+      {n:"Alicorp (Digital)", s:"FMCG / AI",           b:"active",jobs:"Lima — digital supply chain tech"}
+    ],
+    // ── MENA additional cities ────────────────────────────────────────────────
+    "doha": [
+      {n:"Qatar Airways (Tech)",s:"Aviation / AI",     b:"hot",   jobs:"Doha HQ — digital transformation"},
+      {n:"QNB (Tech)",        s:"Banking / AI",        b:"active",jobs:"Doha HQ — largest MENA bank digital"},
+      {n:"ooredoo (Tech)",    s:"Telecom / AI",        b:"active",jobs:"Doha — 5G & digital services"},
+      {n:"Vodafone Qatar",    s:"Telecom / AI",        b:"active",jobs:"Doha — digital services & 5G"},
+      {n:"QIIB (Tech)",       s:"Islamic Banking / AI",b:"active",jobs:"Doha — digital Islamic finance"},
+      {n:"QNTC",              s:"Gov't IT / AI",       b:"active",jobs:"Doha — Qatar national tech initiatives"},
+      {n:"Hamad Medical Corp (Tech)",s:"Healthcare / AI",b:"active",jobs:"Doha — digital health platform"},
+      {n:"Al Jazeera (Tech)", s:"Media / AI",          b:"active",jobs:"Doha — digital news platform"},
+      {n:"Aspire Zone (Tech)",s:"Sports Tech",         b:"active",jobs:"Doha — sports data & analytics"},
+      {n:"Lusail Smart City", s:"Smart City / AI",     b:"hot",   jobs:"Doha — urban AI & IoT"}
+    ],
+    "abu dhabi": [
+      {n:"G42",               s:"AI / Sovereign Cloud",b:"hot",   jobs:"Abu Dhabi — UAE national AI champion"},
+      {n:"ADNOC Digital",     s:"Energy / AI",         b:"hot",   jobs:"Abu Dhabi — oil & gas AI transformation"},
+      {n:"Aldar Properties Tech",s:"PropTech / AI",    b:"active",jobs:"Abu Dhabi — smart real estate"},
+      {n:"First Abu Dhabi Bank Tech",s:"Banking / AI", b:"active",jobs:"Abu Dhabi — MENA digital banking"},
+      {n:"ADIB Digital",      s:"Islamic Banking / AI",b:"active",jobs:"Abu Dhabi — digital Islamic finance"},
+      {n:"Etisalat (e&) Tech",s:"Telecom / AI",        b:"hot",   jobs:"Abu Dhabi — MENA 5G & AI hub"},
+      {n:"Masdar (Tech)",     s:"Clean Energy / AI",   b:"active",jobs:"Abu Dhabi — renewable energy tech"},
+      {n:"Hub71",             s:"Startup Ecosystem",   b:"active",jobs:"Abu Dhabi — 300+ tech startups"},
+      {n:"Presight AI",       s:"Gov't AI Analytics",  b:"hot",   jobs:"Abu Dhabi — Presight listed AI company"},
+      {n:"Injazat Data Systems",s:"Cloud / Gov't IT",  b:"active",jobs:"Abu Dhabi — G42 cloud subsidiary"}
+    ],
+    "muscat": [
+      {n:"Omantel (Tech)",    s:"Telecom / AI",        b:"active",jobs:"Muscat HQ — Oman 5G & digital"},
+      {n:"Bank Muscat (Tech)",s:"Banking / AI",        b:"active",jobs:"Muscat — Oman's largest bank digital"},
+      {n:"OQ (Tech)",         s:"Energy / AI",         b:"active",jobs:"Muscat — Oman energy transition tech"},
+      {n:"Ooredoo Oman",      s:"Telecom / AI",        b:"active",jobs:"Muscat — digital telecom services"},
+      {n:"ITA (Tech)",        s:"Gov't / AI",          b:"active",jobs:"Muscat — Oman IT authority"},
+      {n:"Nawras (Ooredoo)",  s:"Telecom / AI",        b:"active",jobs:"Muscat — Oman digital services"},
+      {n:"Petroleum Development Oman",s:"Energy / AI", b:"active",jobs:"Muscat — digital oilfield operations"},
+      {n:"Thiqah Business Services",s:"IT Services",   b:"active",jobs:"Muscat — digital government services"},
+      {n:"TechnoVision",      s:"IT Solutions",        b:"active",jobs:"Muscat — Oman IT delivery"},
+      {n:"Deloitte Oman",     s:"Consulting / AI",     b:"active",jobs:"Muscat — digital transformation"}
+    ],
+    "kuwait city": [
+      {n:"Zain Telecom Tech", s:"Telecom / AI",        b:"active",jobs:"Kuwait City — 5G & digital services"},
+      {n:"National Bank of Kuwait Tech",s:"Banking / AI",b:"active",jobs:"Kuwait City — digital banking"},
+      {n:"Ooredoo Kuwait",    s:"Telecom / AI",        b:"active",jobs:"Kuwait City — mobile digital services"},
+      {n:"Alghanim Industries (Tech)",s:"Retail / AI", b:"active",jobs:"Kuwait City — multi-sector digital ops"},
+      {n:"Gulf Bank (Tech)",  s:"Banking / AI",        b:"active",jobs:"Kuwait City — digital financial services"},
+      {n:"Boubyan Bank (Tech)",s:"Islamic Banking / AI",b:"active",jobs:"Kuwait City — mobile-first bank"},
+      {n:"KNET",              s:"Fintech / Payments",  b:"active",jobs:"Kuwait City — national payment gateway"},
+      {n:"Warba Bank (Digital)",s:"Banking / AI",      b:"active",jobs:"Kuwait City — digital Islamic banking"},
+      {n:"KIPCO Digital",     s:"Investment / Tech",   b:"active",jobs:"Kuwait City — regional holding tech"},
+      {n:"Deloitte Kuwait",   s:"Consulting",          b:"active",jobs:"Kuwait City — digital practice"}
+    ],
+    "amman": [
+      {n:"Aramex",            s:"Logistics / AI",      b:"hot",   jobs:"Amman HQ — MENA logistics leader"},
+      {n:"Orange Jordan (Tech)",s:"Telecom / AI",      b:"active",jobs:"Amman — digital telecom services"},
+      {n:"Arab Bank (Tech)",  s:"Banking / AI",        b:"active",jobs:"Amman HQ — MENA banking digital"},
+      {n:"Souq.com (Amazon)", s:"E-Commerce / AI",     b:"active",jobs:"Amman — MENA e-commerce ops"},
+      {n:"Rubicon (Tech)",    s:"Waste / IoT",         b:"active",jobs:"Amman — smart waste tech"},
+      {n:"Maktoob (Yahoo!)",  s:"Media / AI",          b:"active",jobs:"Amman — Arab internet media"},
+      {n:"Estarta Solutions", s:"IT Services",         b:"active",jobs:"Amman — nearshore IT delivery"},
+      {n:"Aspire (Tech)",     s:"EdTech / AI",         b:"active",jobs:"Amman — digital learning platform"},
+      {n:"Talabat (Delivery Hero)",s:"Food Delivery",  b:"active",jobs:"Amman — MENA food delivery"},
+      {n:"Microsoft Jordan",  s:"Cloud / AI",          b:"active",jobs:"Amman — MENA cloud presence"}
+    ],
+    "istanbul": [
+      {n:"Getir",             s:"Quick Commerce / AI", b:"hot",   jobs:"Istanbul HQ — global 15-min delivery"},
+      {n:"Trendyol",          s:"E-Commerce / AI",     b:"hot",   jobs:"Istanbul HQ — Turkish e-com giant (Alibaba)"},
+      {n:"Hepsiburada",       s:"E-Commerce / AI",     b:"active",jobs:"Istanbul HQ — Turkey's Amazon"},
+      {n:"Türk Telekom Tech", s:"Telecom / AI",        b:"active",jobs:"Ankara/Istanbul — 5G & digital services"},
+      {n:"Turkcell (Tech)",   s:"Telecom / AI",        b:"active",jobs:"Istanbul — digital telecom platform"},
+      {n:"İş Bankası (Tech)", s:"Banking / AI",        b:"active",jobs:"Istanbul HQ — Turkey's largest bank digital"},
+      {n:"Garanti BBVA Tech", s:"Banking / AI",        b:"active",jobs:"Istanbul — digital banking innovation"},
+      {n:"Insider (Tech)",    s:"Marketing AI",        b:"hot",   jobs:"Istanbul HQ — global martech unicorn"},
+      {n:"Akbank (Digital)",  s:"Neobank / AI",        b:"active",jobs:"Istanbul — Axess & digital banking"},
+      {n:"Modanisa (Tech)",   s:"Fashion E-Com / AI",  b:"active",jobs:"Istanbul — modest fashion platform"}
+    ],
+    "cairo": [
+      {n:"Fawry",             s:"Fintech / Payments",  b:"hot",   jobs:"Cairo HQ — Egypt's #1 digital payments"},
+      {n:"Vodafone Egypt (Tech)",s:"Telecom / AI",     b:"active",jobs:"Cairo — 5G & digital services"},
+      {n:"Orange Egypt (Tech)",s:"Telecom / AI",       b:"active",jobs:"Cairo — digital telecom transformation"},
+      {n:"SWVL",              s:"Transport / AI",      b:"active",jobs:"Cairo-founded — MENA mass transit tech"},
+      {n:"MaxAB",             s:"B2B Commerce / AI",   b:"hot",   jobs:"Cairo HQ — MENA food distribution"},
+      {n:"Halan",             s:"SuperApp / Fintech",  b:"active",jobs:"Cairo — MENA micro-lending platform"},
+      {n:"Brimore",           s:"Social Commerce / AI",b:"active",jobs:"Cairo — MENA D2C platform"},
+      {n:"Trella",            s:"Logistics / AI",      b:"active",jobs:"Cairo — MENA freight marketplace"},
+      {n:"MoneyFellows",      s:"Fintech / ROSCA",     b:"active",jobs:"Cairo — digital savings circles"},
+      {n:"Fasahati",          s:"HealthTech / AI",     b:"active",jobs:"Cairo — MENA digital health"}
+    ],
+    "cape town": [
+      {n:"Naspers / Prosus",  s:"Internet / VC",       b:"hot",   jobs:"Cape Town HQ — global tech investor"},
+      {n:"Jumo",              s:"Fintech / AI Lending",b:"hot",   jobs:"Cape Town — AI-driven financial inclusion"},
+      {n:"Yoco",              s:"Fintech / SME",       b:"hot",   jobs:"Cape Town — SA SMB payments leader"},
+      {n:"Takealot",          s:"E-Commerce / AI",     b:"active",jobs:"Cape Town — SA's leading e-commerce"},
+      {n:"Superbalist",       s:"Fashion Tech",        b:"active",jobs:"Cape Town — online fashion platform"},
+      {n:"Allan Gray (Tech)", s:"Asset Mgmt / AI",     b:"active",jobs:"Cape Town — digital investment platform"},
+      {n:"Etion (Sizwe)",     s:"IT Services",         b:"active",jobs:"Cape Town — ICT services"},
+      {n:"Shoprite (Tech)",   s:"Retail Tech",         b:"active",jobs:"Cape Town — Africa's largest grocer digital"},
+      {n:"Old Mutual (Digital)",s:"InsurTech / AI",    b:"active",jobs:"Cape Town — digital financial services"},
+      {n:"Deloitte Cape Town",s:"Consulting / AI",     b:"active",jobs:"Cape Town — tech & advisory practice"}
+    ],
+    "accra": [
+      {n:"MTN Ghana (Tech)",  s:"Telecom / Fintech",   b:"hot",   jobs:"Accra — MoMo mobile money platform"},
+      {n:"Vodafone Ghana (Tech)",s:"Telecom / AI",     b:"active",jobs:"Accra — digital telecom services"},
+      {n:"GCB Bank (Tech)",   s:"Banking / AI",        b:"active",jobs:"Accra — digital banking transformation"},
+      {n:"Hubtel",            s:"Fintech / Payments",  b:"hot",   jobs:"Accra HQ — Ghana's largest payments co"},
+      {n:"ExpressPay",        s:"Fintech / Payments",  b:"active",jobs:"Accra — digital payment gateway"},
+      {n:"Jetstream Africa",  s:"Logistics / AI",      b:"active",jobs:"Accra — pan-African trade logistics"},
+      {n:"Farmable",          s:"AgTech / AI",         b:"active",jobs:"Accra — farmer data management"},
+      {n:"Zipline (Tech)",    s:"Drone Delivery / AI", b:"hot",   jobs:"Ghana-expanded — medical drone delivery"},
+      {n:"Microsoft Ghana",   s:"Cloud / AI",          b:"active",jobs:"Accra — Sub-Saharan cloud presence"},
+      {n:"MEST Africa",       s:"Startup Ecosystem",   b:"active",jobs:"Accra — tech entrepreneurship hub"}
+    ],
+    "nairobi": [
+      {n:"Safaricom",         s:"Telecom / Fintech",   b:"hot",   jobs:"Nairobi HQ — M-Pesa microservices roles"},
+      {n:"M-Pesa Africa",     s:"Fintech / Mobile Money",b:"hot", jobs:"Nairobi — Senior Data Architect & AI roles"},
+      {n:"Cellulant",         s:"Fintech / Payments",  b:"active",jobs:"Nairobi HQ — pan-African payments platform"},
+      {n:"Twiga Foods",       s:"AgriTech / AI",       b:"active",jobs:"Nairobi HQ — B2B food supply chain AI"},
+      {n:"Sendy",             s:"Logistics / AI",      b:"active",jobs:"Nairobi — last-mile delivery platform"},
+      {n:"Pezesha",           s:"Fintech / SME",       b:"scale", jobs:"Nairobi — African financial inclusion"},
+      {n:"BURN Manufacturing",s:"CleanTech",           b:"active",jobs:"Nairobi — clean cookstoves & IoT"},
+      {n:"Andela",            s:"Tech Talent Platform",b:"active",jobs:"Lagos/Nairobi — remote eng recruitment"},
+      {n:"Moringa School",    s:"EdTech / AI",         b:"active",jobs:"Nairobi — coding & data bootcamp"},
+      {n:"Amazon Web Services",s:"Cloud",              b:"active",jobs:"Nairobi AWS office — cloud expansion Africa"}
+    ],
+    // ── Additional US cities ───────────────────────────────────────────────────
+    "san antonio": [
+      {n:"USAA",              s:"InsurTech / Finance",  b:"active",jobs:"SA HQ — tech exec roles"},
+      {n:"Rackspace",         s:"Managed Cloud",        b:"active",jobs:"SA HQ — tech leadership"},
+      {n:"Valero Energy",     s:"Energy / IT",          b:"active",jobs:"SA HQ — tech exec roles"},
+      {n:"Boeing Defense",    s:"Aerospace",            b:"active",jobs:"Exec & Eng roles"},
+      {n:"Amazon",            s:"Cloud / Commerce",     b:"hot",   jobs:"Fulfillment & IT roles"},
+      {n:"H-E-B Digital",     s:"Retail Tech",          b:"active",jobs:"SA HQ — tech leadership"},
+      {n:"SAIC",              s:"Federal Tech",         b:"active",jobs:"Cleared IT roles"},
+      {n:"Booz Allen",        s:"Gov't Consulting",     b:"active",jobs:"Cleared tech roles"},
+      {n:"Accenture Federal", s:"Gov't IT",             b:"active",jobs:"Tech leadership"},
+      {n:"Security Service CU",s:"Fintech",            b:"active",jobs:"Tech exec roles"}
+    ],
+    "kansas city": [
+      {n:"Cerner (Oracle)",   s:"Health IT / AI",       b:"active",jobs:"KC HQ — EMR & health data platform"},
+      {n:"Hallmark (Tech)",   s:"Retail / AI",          b:"active",jobs:"KC HQ — digital greeting & loyalty"},
+      {n:"Garmin",            s:"GPS / AI / Wearables", b:"active",jobs:"Olathe HQ — navigation tech"},
+      {n:"AMC Networks Tech", s:"Media / Streaming",    b:"active",jobs:"KC — digital media platform"},
+      {n:"Black & Veatch Tech",s:"Engineering / AI",    b:"active",jobs:"Overland Park — smart infrastructure"},
+      {n:"Sprint (T-Mobile)", s:"Telecom / AI",         b:"active",jobs:"Overland Park — 5G tech"},
+      {n:"Intouch Group",     s:"Marketing Tech",       b:"active",jobs:"Overland Park — digital marketing"},
+      {n:"VinSolutions",      s:"Automotive SaaS",      b:"active",jobs:"Overland Park — dealership tech"},
+      {n:"Amazon",            s:"Cloud / Commerce",     b:"active",jobs:"KC fulfillment & IT"},
+      {n:"KPMG",              s:"Consulting",           b:"active",jobs:"KC — financial services practice"}
+    ],
+    "st. louis": [
+      {n:"Centene Corp (Tech)",s:"Healthcare IT / AI",  b:"active",jobs:"STL HQ — managed care platform"},
+      {n:"Peabody Energy (Tech)",s:"Energy / AI",       b:"active",jobs:"STL HQ — digital mining ops"},
+      {n:"Edward Jones (Tech)",s:"Fintech / Wealth",    b:"active",jobs:"STL HQ — digital wealth management"},
+      {n:"Emerson Electric",  s:"Industrial AI / IoT",  b:"active",jobs:"Ferguson HQ — automation platform"},
+      {n:"Mastercard",        s:"Fintech / AI",         b:"active",jobs:"O'Fallon — global fintech hub"},
+      {n:"Boeing St. Louis",  s:"Defense / Aerospace",  b:"active",jobs:"Exec & Eng roles"},
+      {n:"Scottrade / TD Ameritrade",s:"Fintech",       b:"active",jobs:"STL — trading platform"},
+      {n:"Amazon",            s:"Cloud / Commerce",     b:"active",jobs:"STL fulfillment & IT"},
+      {n:"Square / Block",    s:"Fintech",              b:"scale", jobs:"STL presence"},
+      {n:"Deloitte",          s:"Consulting",           b:"active",jobs:"STL regional office"}
+    ],
+    "tampa": [
+      {n:"Tech Data (TD Synnex)",s:"IT Distribution",  b:"active",jobs:"Clearwater HQ — IT supply chain"},
+      {n:"Citigroup (Tech)",  s:"Finance / AI",         b:"active",jobs:"Tampa — Citi operations tech hub"},
+      {n:"Raymond James Tech",s:"Fintech / Wealth",     b:"active",jobs:"St. Pete — digital wealth platform"},
+      {n:"Healtheon / Waystar",s:"Health IT / AI",      b:"active",jobs:"Tampa — revenue cycle tech"},
+      {n:"Bright House / Charter",s:"Telecom / AI",     b:"active",jobs:"Tampa — digital cable & broadband"},
+      {n:"ConnectWise",       s:"MSP / IT Management",  b:"hot",   jobs:"Tampa HQ — IT service management SaaS"},
+      {n:"Kforce",            s:"Staffing / Tech",      b:"active",jobs:"Tampa HQ — tech staffing"},
+      {n:"WellCare (Centene)",s:"Healthcare IT",        b:"active",jobs:"Tampa — managed care platform"},
+      {n:"Publix (Tech)",     s:"Retail Tech",          b:"active",jobs:"Tampa area — grocery platform"},
+      {n:"Amazon",            s:"Cloud / Commerce",     b:"active",jobs:"Tampa — FL operations presence"}
+    ],
+    "columbus": [
+      {n:"JPMorgan Chase Tech",s:"Finance / AI",        b:"active",jobs:"Columbus — 10,000+ tech employees"},
+      {n:"Nationwide Insurance Tech",s:"InsurTech / AI",b:"active",jobs:"Columbus HQ — digital insurance"},
+      {n:"Limited Brands Tech",s:"Retail Tech",         b:"active",jobs:"Columbus HQ — digital fashion retail"},
+      {n:"Cardinal Health Tech",s:"Healthcare / AI",    b:"active",jobs:"Columbus — digital pharma supply chain"},
+      {n:"Retail Value (Inland)",s:"Retail Tech",       b:"active",jobs:"Columbus — digital mall ops"},
+      {n:"Abercrombie & Fitch Tech",s:"Retail AI",      b:"active",jobs:"Columbus — digital retail platform"},
+      {n:"Amazon",            s:"Cloud / Commerce",     b:"hot",   jobs:"Columbus — major OH hub"},
+      {n:"Deloitte",          s:"Consulting",           b:"active",jobs:"Columbus regional office"},
+      {n:"Root Insurance Tech",s:"InsurTech / AI",      b:"active",jobs:"Columbus HQ — usage-based insurance"},
+      {n:"CoverMyMeds",       s:"Health IT / AI",       b:"active",jobs:"Columbus — Rx prior auth platform"}
+    ],
+    "indianapolis": [
+      {n:"Salesforce (Exact Target)",s:"CRM / AI",      b:"active",jobs:"Indy HQ — Salesforce Marketing Cloud"},
+      {n:"Eli Lilly (Tech)",  s:"Pharma / AI",          b:"hot",   jobs:"Indy HQ — AI drug discovery"},
+      {n:"Cummins (Tech)",    s:"Industrial / AI",      b:"active",jobs:"Indy HQ — digital power solutions"},
+      {n:"Emmis Communications",s:"Media / AI",         b:"active",jobs:"Indy — digital media tech"},
+      {n:"Aprimo",            s:"MarTech / AI",         b:"active",jobs:"Indy HQ — digital asset mgmt"},
+      {n:"Brightpoint (Ingram Micro)",s:"IT Distribution",b:"active",jobs:"Indy — IT supply chain tech"},
+      {n:"Interactive Intelligence",s:"CX / AI",        b:"active",jobs:"Indy — cloud contact centre"},
+   {n:"KAR Auction (OPENLANE)",s:"Automotive Tech",     b:"active",jobs:"Indy — wholesale vehicle platform"},
+      {n:"Amazon",            s:"Cloud / Commerce",     b:"active",jobs:"Indy — major Midwest presence"},
+      {n:"ExactTarget / SFMC",s:"Marketing SaaS",       b:"active",jobs:"Indy — Salesforce cloud growth"}
+    ],
     // ── Suburb / alias keys (share the data of their parent city) ────────────
     "palo alto":      null, // resolved below via alias map
     "mountain view":  null,
@@ -2779,10 +3701,29 @@ function miRun() {
         }
       }
     }
+    // ── Regional closest-city fallback ───────────────────────────────────────
+    // If no exact match found, find the closest city in the same region by pool size
+    var closestCityName = null;
+    if(!cos) {
+      var geoRegionForCos = (typeof detectRegion === 'function') ? detectRegion(cityKey, city || d.cityLabel) : 'us';
+      var regionListForCos = GEO_REGIONS[geoRegionForCos] || GEO_REGIONS['us'];
+      // Sort by pool descending, pick the first one that has a topCompanies entry
+      var sortedForCos = regionListForCos.slice().sort(function(a,b){return b.pool-a.pool;});
+      for(var rc=0; rc<sortedForCos.length; rc++) {
+        var rck = sortedForCos[rc].key;
+        if(MI_DATA.topCompanies[rck] && MI_DATA.topCompanies[rck] !== null) {
+          cos = MI_DATA.topCompanies[rck];
+          closestCityName = sortedForCos[rc].name;
+          break;
+        }
+      }
+    }
     if(!cos) cos = MI_DATA.topCompanies["_default_tier3"];
     html += '<div class="mi-companies-card">';
     var cosIsDefault = (cos === MI_DATA.topCompanies["_default_tier3"]);
-    var cosAreaLabel = cosIsDefault ? "Mid-Market &amp; Emerging Markets" : cityLabel+" Area";
+    var cosAreaLabel = cosIsDefault ? "Mid-Market &amp; Emerging Markets"
+                     : closestCityName ? closestCityName+" Area (nearest data)"
+                     : cityLabel+" Area";
     html += '<div class="mi-companies-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 21V7l9-4 9 4v14" stroke="#4B8FE0" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="#4B8FE0" stroke-width="1.5"/><path d="M9 10h.01M15 10h.01M9 14h.01M15 14h.01" stroke="#4B8FE0" stroke-width="1.5" stroke-linecap="round"/></svg>Top Hiring Companies &mdash; '+cosAreaLabel+'</div>';
     html += '<div class="mi-companies-grid">';
     cos.forEach(function(c) {
@@ -2796,7 +3737,9 @@ function miRun() {
     html += '</div>';
     var cosNote = cosIsDefault
       ? 'Representative employers active in this market type. For a city-specific list, try entering a major metro (e.g. Austin, Denver, Chicago, San Francisco, New York, Seattle).'
-      : 'Job counts: Levels.fyi, BuiltIn, PredictLeads &amp; KORE1 (Q4 2026). These employers are actively recruiting in '+cityLabel+'.';
+      : closestCityName
+        ? 'Showing top employers for '+closestCityName+', the nearest city in this region with detailed data. Job counts: Levels.fyi, BuiltIn, PredictLeads &amp; KORE1 (Q4 2026).'
+        : 'Job counts: Levels.fyi, BuiltIn, PredictLeads &amp; KORE1 (Q4 2026). These employers are actively recruiting in '+cityLabel+'.';
     html += '<div style="margin-top:12px;font-size:11px;color:#9BA3BC;">'+cosNote+' '+passivePct+'% of their senior hires are sourced passively — only reachable through targeted outreach.</div>';
     html += '</div>';
 
@@ -3454,9 +4397,10 @@ var TMC = {
   },
   
   /* ── SVG bar chart ─────────────────────────────────────────── */
-  barChart: function(containerId, bars, color) {
+  barChart: function(containerId, bars, color, currencySym) {
     var el = document.getElementById(containerId);
     if(!el) return;
+    var sym = currencySym || '';
     var maxV = Math.max.apply(null, bars.map(function(b){return b.v;}));
     var w=460, h=140, pad=40, barW=30, gap=12;
     var totalW = bars.length*(barW+gap) - gap + pad*2;
@@ -3468,7 +4412,7 @@ var TMC = {
       var y = h - 20 - barH;
       svg += '<rect x="'+x+'" y="'+(h-20)+'" width="'+barW+'" height="'+(h-20)+'" rx="3" class="bar-bg" fill="rgba(255,255,255,0.03)"/>';
       svg += '<rect x="'+x+'" y="'+y+'" width="'+barW+'" height="'+barH+'" rx="3" fill="'+color+'" opacity="0.85"/>';
-      svg += '<text x="'+(x+barW/2)+'" y="'+(y-5)+'" class="val-label" fill="#9BA3BC" font-size="10" text-anchor="middle">'+TMC.fmtK(b.v)+'</text>';
+      svg += '<text x="'+(x+barW/2)+'" y="'+(y-5)+'" class="val-label" fill="#9BA3BC" font-size="10" text-anchor="middle">'+sym+TMC.fmtK(b.v)+'</text>';
       svg += '<text x="'+(x+barW/2)+'" y="'+(h-6)+'" class="axis-label" fill="#5A6480" font-size="9" text-anchor="middle">'+b.l+'</text>';
     });
     svg += '</svg>';
@@ -3548,9 +4492,13 @@ var TMC = {
         if(!s) return 0;
         return parseInt(String(s).replace(/[$K+,]/g,'')) || 0;
       };
-      var rows = d.adjSalRows;
+      // salRows are ordered HIGH → LOW (senior title first).
+      // Sort ascending by entry salary so P25 < P50 < P75 < P90.
+      var rows = d.adjSalRows.slice().sort(function(a, b) {
+        return (parseSalK(a.entry)||parseSalK(a.mid)) - (parseSalK(b.entry)||parseSalK(b.mid));
+      });
       var pctLabels = ['P25 — Entry/Below Market','P50 — Market Median','P75 — Competitive','P90 — Premium'];
-      // Pick 4 evenly spaced rows across the range (repeat last if fewer than 4)
+      // Pick 4 evenly spaced rows across the sorted range
       var indices = [0, Math.floor(rows.length*0.33), Math.floor(rows.length*0.66), rows.length-1];
       bands = indices.map(function(idx, i) {
         var r = rows[Math.min(idx, rows.length-1)];
@@ -3706,131 +4654,311 @@ var TMC = {
   /* ── Geography panel ────────────────────────────────────────── */
   renderGeo: function(city, role, d) {
     // ── Global regional city database ────────────────────────────────────────
-    // Sources: CBRE Global Tech Talent Guidebook 2025, Deel Global Compensation
-    // Report 2025, Lightcast Metro Reports 2024, LinkedIn Talent Insights.
-    // mult = salary multiplier vs US baseline (1.0 = US median)
-    // pool = estimated tech professionals in metro (thousands)
-    // tier = 1 (global hub) / 2 (major) / 3 (emerging)
+    // Sources: CBRE Global Tech Talent Guidebook 2025, Deel Global Compensation Report 2025,
+    // Lightcast Metro Reports 2024, LinkedIn Talent Insights, Robert Walters Salary Guide 2025,
+    // Morgan McKinley IE Salary Guide 2025, Hays Technology Salary Guide 2025.
+    // mult  = salary multiplier vs regional base (1.0 = regional median)
+    // pool  = estimated tech/professional candidates in metro (thousands)
+    // tier  = 1 (global hub) / 2 (major regional) / 3 (emerging/secondary)
     var GEO_REGIONS = {
+      // ── United States ─────────────────────────────────────────────────────────
       us: [
-        {name:'San Francisco',  key:'san francisco',  mult:1.45, pool:375,  tier:1},
-        {name:'New York',       key:'new york',       mult:1.30, pool:394,  tier:1},
-        {name:'Seattle',        key:'seattle',        mult:1.35, pool:280,  tier:1},
-        {name:'Boston',         key:'boston',         mult:1.25, pool:220,  tier:1},
-        {name:'Los Angeles',    key:'los angeles',    mult:1.20, pool:310,  tier:1},
-        {name:'Washington DC',  key:'washington',     mult:1.18, pool:260,  tier:1},
-        {name:'Austin',         key:'austin',         mult:1.05, pool:145,  tier:2},
-        {name:'Chicago',        key:'chicago',        mult:1.02, pool:190,  tier:2},
-        {name:'Denver',         key:'denver',         mult:1.00, pool:130,  tier:2},
-        {name:'San Diego',      key:'san diego',      mult:1.08, pool:115,  tier:2},
-        {name:'Miami',          key:'miami',          mult:0.98, pool:105,  tier:2},
-        {name:'Raleigh',        key:'raleigh',        mult:0.95, pool:95,   tier:2},
-        {name:'Atlanta',        key:'atlanta',        mult:0.93, pool:140,  tier:3},
-        {name:'Dallas',         key:'dallas',         mult:0.92, pool:155,  tier:3},
-        {name:'Phoenix',        key:'phoenix',        mult:0.90, pool:90,   tier:3},
-        {name:'Nashville',      key:'nashville',      mult:0.88, pool:65,   tier:3},
-        {name:'Minneapolis',    key:'minneapolis',    mult:0.92, pool:80,   tier:3},
-        {name:'Salt Lake City', key:'salt lake city', mult:0.90, pool:72,   tier:3},
+        {name:'San Francisco',    key:'san francisco',    mult:1.45, pool:375,  tier:1},
+        {name:'New York',         key:'new york',         mult:1.30, pool:394,  tier:1},
+        {name:'Seattle',          key:'seattle',          mult:1.35, pool:280,  tier:1},
+        {name:'Boston',           key:'boston',           mult:1.25, pool:220,  tier:1},
+        {name:'Los Angeles',      key:'los angeles',      mult:1.20, pool:310,  tier:1},
+        {name:'Washington DC',    key:'washington',       mult:1.18, pool:260,  tier:1},
+        {name:'San Jose',         key:'san jose',         mult:1.42, pool:195,  tier:1},
+        {name:'Austin',           key:'austin',           mult:1.05, pool:145,  tier:2},
+        {name:'Chicago',          key:'chicago',          mult:1.02, pool:190,  tier:2},
+        {name:'Denver',           key:'denver',           mult:1.00, pool:130,  tier:2},
+        {name:'San Diego',        key:'san diego',        mult:1.08, pool:115,  tier:2},
+        {name:'Miami',            key:'miami',            mult:0.98, pool:105,  tier:2},
+        {name:'Raleigh',          key:'raleigh',          mult:0.95, pool:95,   tier:2},
+        {name:'Portland',         key:'portland',         mult:1.02, pool:88,   tier:2},
+        {name:'Philadelphia',     key:'philadelphia',     mult:1.05, pool:140,  tier:2},
+        {name:'Atlanta',          key:'atlanta',          mult:0.93, pool:140,  tier:2},
+        {name:'Dallas',           key:'dallas',           mult:0.92, pool:155,  tier:2},
+        {name:'Detroit',          key:'detroit',          mult:0.88, pool:72,   tier:3},
+        {name:'Phoenix',          key:'phoenix',          mult:0.90, pool:90,   tier:3},
+        {name:'Nashville',        key:'nashville',        mult:0.88, pool:65,   tier:3},
+        {name:'Minneapolis',      key:'minneapolis',      mult:0.92, pool:80,   tier:3},
+        {name:'Salt Lake City',   key:'salt lake city',   mult:0.90, pool:72,   tier:3},
+        {name:'Columbus',         key:'columbus',         mult:0.87, pool:62,   tier:3},
+        {name:'Indianapolis',     key:'indianapolis',     mult:0.85, pool:55,   tier:3},
+        {name:'Charlotte',        key:'charlotte',        mult:0.90, pool:78,   tier:3},
+        {name:'Pittsburgh',       key:'pittsburgh',       mult:0.88, pool:68,   tier:3},
+        {name:'Kansas City',      key:'kansas city',      mult:0.86, pool:52,   tier:3},
+        {name:'St. Louis',        key:'st. louis',        mult:0.85, pool:58,   tier:3},
+        {name:'Tampa',            key:'tampa',            mult:0.88, pool:62,   tier:3},
+        {name:'Baltimore',        key:'baltimore',        mult:1.05, pool:72,   tier:3},
+        {name:'Richmond',         key:'richmond',         mult:0.90, pool:48,   tier:3},
+        {name:'Research Triangle',key:'research triangle',mult:0.95, pool:88,   tier:3},
       ],
+      // ── Canada ────────────────────────────────────────────────────────────────
       canada: [
-        {name:'Toronto',        key:'toronto',        mult:0.84, pool:285,  tier:1},
-        {name:'Vancouver',      key:'vancouver',      mult:0.82, pool:155,  tier:1},
-        {name:'Montreal',       key:'montreal',       mult:0.72, pool:140,  tier:1},
-        {name:'Ottawa',         key:'ottawa',         mult:0.76, pool:65,   tier:2},
-        {name:'Calgary',        key:'calgary',        mult:0.75, pool:58,   tier:2},
-        {name:'Waterloo',       key:'waterloo',       mult:0.74, pool:42,   tier:2},
-        {name:'Edmonton',       key:'edmonton',       mult:0.70, pool:38,   tier:3},
-        {name:'Halifax',        key:'halifax',        mult:0.65, pool:22,   tier:3},
-        {name:'Winnipeg',       key:'winnipeg',       mult:0.65, pool:20,   tier:3},
+        {name:'Toronto',          key:'toronto',          mult:0.84, pool:285,  tier:1},
+        {name:'Vancouver',        key:'vancouver',        mult:0.82, pool:155,  tier:1},
+        {name:'Montreal',         key:'montreal',         mult:0.72, pool:140,  tier:1},
+        {name:'Ottawa',           key:'ottawa',           mult:0.76, pool:65,   tier:2},
+        {name:'Calgary',          key:'calgary',          mult:0.75, pool:58,   tier:2},
+        {name:'Waterloo',         key:'waterloo',         mult:0.74, pool:42,   tier:2},
+        {name:'Edmonton',         key:'edmonton',         mult:0.70, pool:38,   tier:2},
+        {name:'Quebec City',      key:'quebec city',      mult:0.68, pool:28,   tier:3},
+        {name:'Halifax',          key:'halifax',          mult:0.65, pool:22,   tier:3},
+        {name:'Winnipeg',         key:'winnipeg',         mult:0.65, pool:20,   tier:3},
+        {name:'Victoria',         key:'victoria',         mult:0.72, pool:18,   tier:3},
+        {name:'Hamilton',         key:'hamilton',         mult:0.70, pool:22,   tier:3},
+        {name:'Kingston',         key:'kingston',         mult:0.68, pool:15,   tier:3},
       ],
+      // ── UK & Ireland ──────────────────────────────────────────────────────────
+      // Regional base CTO = £260K total comp; mult × 260 = city median total comp
+      // Sources: Robert Walters UK CTO £165-310K; Morgan McKinley IE CTO €150-250K
       uk_ireland: [
-        {name:'London',         key:'london',         mult:0.90, pool:420,  tier:1},
-        {name:'Dublin',         key:'dublin',         mult:0.80, pool:95,   tier:1},
-        {name:'Manchester',     key:'manchester',     mult:0.68, pool:85,   tier:2},
-        {name:'Edinburgh',      key:'edinburgh',      mult:0.65, pool:55,   tier:2},
-        {name:'Bristol',        key:'bristol',        mult:0.64, pool:48,   tier:2},
-        {name:'Birmingham',     key:'birmingham',     mult:0.62, pool:52,   tier:2},
-        {name:'Belfast',        key:'belfast',        mult:0.58, pool:28,   tier:3},
-        {name:'Cork',           key:'cork',           mult:0.72, pool:32,   tier:3},
-        {name:'Leeds',          key:'leeds',          mult:0.60, pool:38,   tier:3},
-        {name:'Galway',         key:'galway',         mult:0.65, pool:18,   tier:3},
+        {name:'London',           key:'london',           mult:0.90, pool:420,  tier:1},
+        {name:'Dublin',           key:'dublin',           mult:0.78, pool:95,   tier:1},
+        {name:'Manchester',       key:'manchester',       mult:0.68, pool:85,   tier:2},
+        {name:'Edinburgh',        key:'edinburgh',        mult:0.65, pool:55,   tier:2},
+        {name:'Bristol',          key:'bristol',          mult:0.64, pool:48,   tier:2},
+        {name:'Birmingham',       key:'birmingham',       mult:0.62, pool:52,   tier:2},
+        {name:'Reading',          key:'reading',          mult:0.72, pool:45,   tier:2},
+        {name:'Cambridge',        key:'cambridge',        mult:0.70, pool:38,   tier:2},
+        {name:'Oxford',           key:'oxford',           mult:0.68, pool:32,   tier:2},
+        {name:'Leeds',            key:'leeds',            mult:0.62, pool:38,   tier:2},
+        {name:'Glasgow',          key:'glasgow',          mult:0.60, pool:42,   tier:2},
+        {name:'Cardiff',          key:'cardiff',          mult:0.58, pool:28,   tier:3},
+        {name:'Sheffield',        key:'sheffield',        mult:0.58, pool:30,   tier:3},
+        {name:'Nottingham',       key:'nottingham',       mult:0.57, pool:28,   tier:3},
+        {name:'Newcastle',        key:'newcastle',        mult:0.58, pool:32,   tier:3},
+        {name:'Liverpool',        key:'liverpool',        mult:0.58, pool:30,   tier:3},
+        {name:'Guildford',        key:'guildford',        mult:0.70, pool:22,   tier:3},
+        {name:'Slough',           key:'slough',           mult:0.72, pool:20,   tier:3},
+        {name:'Milton Keynes',    key:'milton keynes',    mult:0.65, pool:24,   tier:3},
+        {name:'Southampton',      key:'southampton',      mult:0.60, pool:25,   tier:3},
+        {name:'Cork',             key:'cork',             mult:0.60, pool:32,   tier:3},
+        {name:'Galway',           key:'galway',           mult:0.58, pool:18,   tier:3},
+        {name:'Limerick',         key:'limerick',         mult:0.58, pool:16,   tier:3},
+        {name:'Belfast',          key:'belfast',          mult:0.55, pool:28,   tier:3},
+        {name:'Derry',            key:'derry',            mult:0.50, pool:10,   tier:3},
+        {name:'Exeter',           key:'exeter',           mult:0.58, pool:18,   tier:3},
+        {name:'Brighton',         key:'brighton',         mult:0.65, pool:22,   tier:3},
+        {name:'Bournemouth',      key:'bournemouth',      mult:0.60, pool:18,   tier:3},
+        {name:'Swindon',          key:'swindon',          mult:0.63, pool:20,   tier:3},
+        {name:'Coventry',         key:'coventry',         mult:0.58, pool:22,   tier:3},
+        {name:'Leicester',        key:'leicester',        mult:0.57, pool:22,   tier:3},
+        {name:'Aberdeen',         key:'aberdeen',         mult:0.60, pool:18,   tier:3},
+        {name:'Dundee',           key:'dundee',           mult:0.55, pool:12,   tier:3},
+        {name:'Waterford',        key:'waterford',        mult:0.55, pool:12,   tier:3},
       ],
+      // ── Western Europe ────────────────────────────────────────────────────────
+      // Regional base CTO = €235K total comp
       eu_west: [
-        {name:'Berlin',         key:'berlin',         mult:0.68, pool:220,  tier:1},
-        {name:'Amsterdam',      key:'amsterdam',      mult:0.72, pool:145,  tier:1},
-        {name:'Paris',          key:'paris',          mult:0.60, pool:310,  tier:1},
-        {name:'Munich',         key:'munich',         mult:0.70, pool:160,  tier:1},
-        {name:'Stockholm',      key:'stockholm',      mult:0.68, pool:95,   tier:1},
-        {name:'Barcelona',      key:'barcelona',      mult:0.52, pool:120,  tier:2},
-        {name:'Madrid',         key:'madrid',         mult:0.50, pool:140,  tier:2},
-        {name:'Zurich',         key:'zurich',         mult:0.88, pool:72,   tier:2},
-        {name:'Copenhagen',     key:'copenhagen',     mult:0.70, pool:68,   tier:2},
-        {name:'Helsinki',       key:'helsinki',       mult:0.65, pool:60,   tier:2},
-        {name:'Vienna',         key:'vienna',         mult:0.60, pool:75,   tier:2},
-        {name:'Lisbon',         key:'lisbon',         mult:0.48, pool:65,   tier:3},
-        {name:'Brussels',       key:'brussels',       mult:0.65, pool:70,   tier:3},
-        {name:'Hamburg',        key:'hamburg',        mult:0.65, pool:88,   tier:3},
-        {name:'Cologne',        key:'cologne',        mult:0.63, pool:72,   tier:3},
-        {name:'Oslo',           key:'oslo',           mult:0.72, pool:62,   tier:3},
+        {name:'London',           key:'london-eu',        mult:0.90, pool:420,  tier:1},
+        {name:'Berlin',           key:'berlin',           mult:0.68, pool:220,  tier:1},
+        {name:'Amsterdam',        key:'amsterdam',        mult:0.72, pool:145,  tier:1},
+        {name:'Paris',            key:'paris',            mult:0.60, pool:310,  tier:1},
+        {name:'Munich',           key:'munich',           mult:0.70, pool:160,  tier:1},
+        {name:'Stockholm',        key:'stockholm',        mult:0.68, pool:95,   tier:1},
+        {name:'Zurich',           key:'zurich',           mult:0.88, pool:72,   tier:1},
+        {name:'Barcelona',        key:'barcelona',        mult:0.52, pool:120,  tier:2},
+        {name:'Madrid',           key:'madrid',           mult:0.50, pool:140,  tier:2},
+        {name:'Copenhagen',       key:'copenhagen',       mult:0.70, pool:68,   tier:2},
+        {name:'Helsinki',         key:'helsinki',         mult:0.65, pool:60,   tier:2},
+        {name:'Vienna',           key:'vienna',           mult:0.60, pool:75,   tier:2},
+        {name:'Brussels',         key:'brussels',         mult:0.65, pool:70,   tier:2},
+        {name:'Hamburg',          key:'hamburg',          mult:0.65, pool:88,   tier:2},
+        {name:'Frankfurt',        key:'frankfurt',        mult:0.72, pool:95,   tier:2},
+        {name:'Cologne',          key:'cologne',          mult:0.63, pool:72,   tier:2},
+        {name:'Oslo',             key:'oslo',             mult:0.72, pool:62,   tier:2},
+        {name:'Düsseldorf',       key:'dusseldorf',       mult:0.65, pool:68,   tier:2},
+        {name:'Stuttgart',        key:'stuttgart',        mult:0.68, pool:72,   tier:2},
+        {name:'Lyon',             key:'lyon',             mult:0.52, pool:55,   tier:2},
+        {name:'Lisbon',           key:'lisbon',           mult:0.48, pool:65,   tier:2},
+        {name:'Porto',            key:'porto',            mult:0.44, pool:48,   tier:3},
+        {name:'Milan',            key:'milan',            mult:0.60, pool:155,  tier:2},
+        {name:'Rome',             key:'rome',             mult:0.50, pool:88,   tier:3},
+        {name:'Turin',            key:'turin',            mult:0.52, pool:55,   tier:3},
+        {name:'Gothenburg',       key:'gothenburg',       mult:0.62, pool:52,   tier:3},
+        {name:'Malmo',            key:'malmo',            mult:0.60, pool:38,   tier:3},
+        {name:'Utrecht',          key:'utrecht',          mult:0.68, pool:52,   tier:3},
+        {name:'Eindhoven',        key:'eindhoven',        mult:0.65, pool:45,   tier:3},
+        {name:'Geneva',           key:'geneva',           mult:0.86, pool:38,   tier:3},
+        {name:'Basel',            key:'basel',            mult:0.80, pool:30,   tier:3},
+        {name:'Athens',           key:'athens',           mult:0.38, pool:65,   tier:3},
+        {name:'Thessaloniki',     key:'thessaloniki',     mult:0.34, pool:35,   tier:3},
+        {name:'Valletta',         key:'valletta',         mult:0.45, pool:12,   tier:3},
+        {name:'Luxembourg City',  key:'luxembourg city',  mult:0.78, pool:22,   tier:3},
+        {name:'Dublin',           key:'dublin-eu',        mult:0.70, pool:95,   tier:2},
+        {name:'Seville',          key:'seville',          mult:0.44, pool:38,   tier:3},
+        {name:'Valencia',         key:'valencia',         mult:0.44, pool:42,   tier:3},
+        {name:'Bilbao',           key:'bilbao',           mult:0.46, pool:30,   tier:3},
+        {name:'Marseille',        key:'marseille',        mult:0.48, pool:35,   tier:3},
+        {name:'Toulouse',         key:'toulouse',         mult:0.50, pool:42,   tier:3},
+        {name:'Nantes',           key:'nantes',           mult:0.48, pool:35,   tier:3},
+        {name:'Bordeaux',         key:'bordeaux',         mult:0.48, pool:28,   tier:3},
+        {name:'Dusseldorf',       key:'düsseldorf',       mult:0.65, pool:68,   tier:2},
+        {name:'Nuremberg',        key:'nuremberg',        mult:0.62, pool:45,   tier:3},
+        {name:'Dresden',          key:'dresden',          mult:0.55, pool:35,   tier:3},
+        {name:'Leipzig',          key:'leipzig',          mult:0.55, pool:38,   tier:3},
+        {name:'Antwerp',          key:'antwerp',          mult:0.60, pool:38,   tier:3},
+        {name:'Ghent',            key:'ghent',            mult:0.58, pool:28,   tier:3},
+        {name:'Reykjavik',        key:'reykjavik',        mult:0.72, pool:12,   tier:3},
+        {name:'Tallinn',          key:'tallinn',          mult:0.42, pool:28,   tier:3},
       ],
+      // ── Eastern Europe ────────────────────────────────────────────────────────
+      // Regional base CTO = €140K total comp
       eu_east: [
-        {name:'Warsaw',         key:'warsaw',         mult:0.42, pool:185,  tier:1},
-        {name:'Prague',         key:'prague',         mult:0.38, pool:95,   tier:1},
-        {name:'Bucharest',      key:'bucharest',      mult:0.30, pool:75,   tier:2},
-        {name:'Budapest',       key:'budapest',       mult:0.35, pool:80,   tier:2},
-        {name:'Krakow',         key:'krakow',         mult:0.36, pool:65,   tier:2},
-        {name:'Sofia',          key:'sofia',          mult:0.28, pool:55,   tier:2},
-        {name:'Tallinn',        key:'tallinn',        mult:0.38, pool:28,   tier:3},
-        {name:'Riga',           key:'riga',           mult:0.34, pool:22,   tier:3},
-        {name:'Vilnius',        key:'vilnius',        mult:0.35, pool:25,   tier:3},
-        {name:'Kyiv',           key:'kyiv',           mult:0.28, pool:120,  tier:3},
+        {name:'Warsaw',           key:'warsaw',           mult:0.42, pool:185,  tier:1},
+        {name:'Prague',           key:'prague',           mult:0.38, pool:95,   tier:1},
+        {name:'Budapest',         key:'budapest',         mult:0.35, pool:80,   tier:1},
+        {name:'Bucharest',        key:'bucharest',        mult:0.30, pool:75,   tier:2},
+        {name:'Krakow',           key:'krakow',           mult:0.36, pool:65,   tier:2},
+        {name:'Sofia',            key:'sofia',            mult:0.28, pool:55,   tier:2},
+        {name:'Kyiv',             key:'kyiv',             mult:0.28, pool:120,  tier:2},
+        {name:'Bratislava',       key:'bratislava',       mult:0.36, pool:38,   tier:2},
+        {name:'Ljubljana',        key:'ljubljana',        mult:0.40, pool:22,   tier:2},
+        {name:'Zagreb',           key:'zagreb',           mult:0.35, pool:32,   tier:2},
+        {name:'Vilnius',          key:'vilnius',          mult:0.35, pool:25,   tier:3},
+        {name:'Riga',             key:'riga',             mult:0.34, pool:22,   tier:3},
+        {name:'Tallinn',          key:'tallinn-ee',       mult:0.38, pool:28,   tier:3},
+        {name:'Wroclaw',          key:'wroclaw',          mult:0.38, pool:55,   tier:3},
+        {name:'Poznan',           key:'poznan',           mult:0.36, pool:42,   tier:3},
+        {name:'Lodz',             key:'lodz',             mult:0.33, pool:35,   tier:3},
+        {name:'Gdansk',           key:'gdansk',           mult:0.37, pool:38,   tier:3},
+        {name:'Cluj-Napoca',      key:'cluj',             mult:0.32, pool:40,   tier:3},
+        {name:'Timisoara',        key:'timisoara',        mult:0.28, pool:28,   tier:3},
+        {name:'Skopje',           key:'skopje',           mult:0.26, pool:18,   tier:3},
+        {name:'Sarajevo',         key:'sarajevo',         mult:0.25, pool:15,   tier:3},
+        {name:'Belgrade',         key:'belgrade',         mult:0.30, pool:52,   tier:3},
+        {name:'Minsk',            key:'minsk',            mult:0.22, pool:38,   tier:3},
+        {name:'Tbilisi',          key:'tbilisi',          mult:0.22, pool:28,   tier:3},
+        {name:'Yerevan',          key:'yerevan',          mult:0.20, pool:22,   tier:3},
+        {name:'Nicosia',          key:'nicosia',          mult:0.42, pool:12,   tier:3},
       ],
+      // ── Asia-Pacific ──────────────────────────────────────────────────────────
+      // Regional base CTO = $265K USD equiv total comp
       apac: [
-        {name:'Singapore',      key:'singapore',      mult:0.75, pool:195,  tier:1},
-        {name:'Sydney',         key:'sydney',         mult:0.72, pool:220,  tier:1},
-        {name:'Tokyo',          key:'tokyo',          mult:0.60, pool:580,  tier:1},
-        {name:'Melbourne',      key:'melbourne',      mult:0.68, pool:165,  tier:1},
-        {name:'Hong Kong',      key:'hong kong',      mult:0.78, pool:140,  tier:1},
-        {name:'Seoul',          key:'seoul',          mult:0.58, pool:420,  tier:1},
-        {name:'Bangalore',      key:'bangalore',      mult:0.18, pool:850,  tier:2},
-        {name:'Hyderabad',      key:'hyderabad',      mult:0.16, pool:380,  tier:2},
-        {name:'Mumbai',         key:'mumbai',         mult:0.16, pool:280,  tier:2},
-        {name:'Pune',           key:'pune',           mult:0.15, pool:220,  tier:2},
-        {name:'Auckland',       key:'auckland',       mult:0.65, pool:62,   tier:2},
-        {name:'Taipei',         key:'taipei',         mult:0.48, pool:195,  tier:2},
-        {name:'Shanghai',       key:'shanghai',       mult:0.42, pool:680,  tier:2},
-        {name:'Beijing',        key:'beijing',        mult:0.40, pool:720,  tier:2},
-        {name:'Jakarta',        key:'jakarta',        mult:0.22, pool:155,  tier:3},
-        {name:'Kuala Lumpur',   key:'kuala lumpur',   mult:0.28, pool:95,   tier:3},
-        {name:'Bangkok',        key:'bangkok',        mult:0.25, pool:88,   tier:3},
-        {name:'Ho Chi Minh',    key:'ho chi minh',    mult:0.18, pool:75,   tier:3},
-        {name:'Manila',         key:'manila',         mult:0.18, pool:110,  tier:3},
+        {name:'Singapore',        key:'singapore',        mult:0.75, pool:195,  tier:1},
+        {name:'Sydney',           key:'sydney',           mult:0.72, pool:220,  tier:1},
+        {name:'Tokyo',            key:'tokyo',            mult:0.60, pool:580,  tier:1},
+        {name:'Melbourne',        key:'melbourne',        mult:0.68, pool:165,  tier:1},
+        {name:'Hong Kong',        key:'hong kong',        mult:0.78, pool:140,  tier:1},
+        {name:'Seoul',            key:'seoul',            mult:0.58, pool:420,  tier:1},
+        {name:'Bangalore',        key:'bangalore',        mult:0.18, pool:850,  tier:2},
+        {name:'Hyderabad',        key:'hyderabad',        mult:0.16, pool:380,  tier:2},
+        {name:'Mumbai',           key:'mumbai',           mult:0.16, pool:280,  tier:2},
+        {name:'Delhi / NCR',      key:'delhi',            mult:0.15, pool:420,  tier:2},
+        {name:'Pune',             key:'pune',             mult:0.15, pool:220,  tier:2},
+        {name:'Chennai',          key:'chennai',          mult:0.14, pool:185,  tier:2},
+        {name:'Auckland',         key:'auckland',         mult:0.65, pool:62,   tier:2},
+        {name:'Taipei',           key:'taipei',           mult:0.48, pool:195,  tier:2},
+        {name:'Shanghai',         key:'shanghai',         mult:0.42, pool:680,  tier:2},
+        {name:'Beijing',          key:'beijing',          mult:0.40, pool:720,  tier:2},
+        {name:'Shenzhen',         key:'shenzhen',         mult:0.40, pool:480,  tier:2},
+        {name:'Guangzhou',        key:'guangzhou',        mult:0.36, pool:320,  tier:2},
+        {name:'Chengdu',          key:'chengdu',          mult:0.32, pool:220,  tier:3},
+        {name:'Hangzhou',         key:'hangzhou',         mult:0.38, pool:195,  tier:3},
+        {name:'Osaka',            key:'osaka',            mult:0.52, pool:185,  tier:2},
+        {name:'Jakarta',          key:'jakarta',          mult:0.22, pool:155,  tier:3},
+        {name:'Kuala Lumpur',     key:'kuala lumpur',     mult:0.28, pool:95,   tier:2},
+        {name:'Bangkok',          key:'bangkok',          mult:0.25, pool:88,   tier:2},
+        {name:'Ho Chi Minh City', key:'ho chi minh',      mult:0.18, pool:75,   tier:3},
+        {name:'Hanoi',            key:'hanoi',            mult:0.17, pool:55,   tier:3},
+        {name:'Manila',           key:'manila',           mult:0.18, pool:110,  tier:3},
+        {name:'Cebu',             key:'cebu',             mult:0.15, pool:38,   tier:3},
+        {name:'Colombo',          key:'colombo',          mult:0.14, pool:30,   tier:3},
+        {name:'Dhaka',            key:'dhaka',            mult:0.12, pool:55,   tier:3},
+        {name:'Karachi',          key:'karachi',          mult:0.12, pool:42,   tier:3},
+        {name:'Lahore',           key:'lahore',           mult:0.12, pool:38,   tier:3},
+        {name:'Brisbane',         key:'brisbane',         mult:0.65, pool:88,   tier:2},
+        {name:'Perth',            key:'perth',            mult:0.65, pool:62,   tier:2},
+        {name:'Canberra',         key:'canberra',         mult:0.68, pool:38,   tier:3},
+        {name:'Wellington',       key:'wellington',       mult:0.60, pool:28,   tier:3},
+        {name:'Christchurch',     key:'christchurch',     mult:0.56, pool:20,   tier:3},
+        {name:'Busan',            key:'busan',            mult:0.46, pool:72,   tier:3},
+        {name:'Daejeon',          key:'daejeon',          mult:0.44, pool:48,   tier:3},
+        {name:'Phnom Penh',       key:'phnom penh',       mult:0.12, pool:15,   tier:3},
+        {name:'Yangon',           key:'yangon',           mult:0.10, pool:18,   tier:3},
+        {name:'Ulaanbaatar',      key:'ulaanbaatar',      mult:0.14, pool:12,   tier:3},
+        {name:'Kathmandu',        key:'kathmandu',        mult:0.11, pool:15,   tier:3},
+        {name:'Almaty',           key:'almaty',           mult:0.22, pool:28,   tier:3},
+        {name:'Tashkent',         key:'tashkent',         mult:0.18, pool:22,   tier:3},
+        {name:'Baku',             key:'baku',             mult:0.20, pool:18,   tier:3},
       ],
+      // ── Latin America ─────────────────────────────────────────────────────────
+      // Regional base CTO = $200K USD equiv total comp
       latam: [
-        {name:'São Paulo',      key:'sao paulo',      mult:0.42, pool:280,  tier:1},
-        {name:'Mexico City',    key:'mexico city',    mult:0.32, pool:195,  tier:1},
-        {name:'Buenos Aires',   key:'buenos aires',   mult:0.35, pool:145,  tier:1},
-        {name:'Bogotá',         key:'bogota',         mult:0.28, pool:88,   tier:2},
-        {name:'Medellín',       key:'medellin',       mult:0.26, pool:55,   tier:2},
-        {name:'Santiago',       key:'santiago',       mult:0.32, pool:72,   tier:2},
-        {name:'Lima',           key:'lima',           mult:0.25, pool:65,   tier:2},
-        {name:'Guadalajara',    key:'guadalajara',    mult:0.28, pool:62,   tier:3},
-        {name:'Monterrey',      key:'monterrey',      mult:0.30, pool:58,   tier:3},
-        {name:'Rio de Janeiro', key:'rio de janeiro', mult:0.38, pool:95,   tier:3},
-        {name:'Recife',         key:'recife',         mult:0.30, pool:38,   tier:3},
-        {name:'Córdoba',        key:'cordoba',        mult:0.30, pool:32,   tier:3},
+        {name:'São Paulo',        key:'sao paulo',        mult:0.42, pool:280,  tier:1},
+        {name:'Mexico City',      key:'mexico city',      mult:0.32, pool:195,  tier:1},
+        {name:'Buenos Aires',     key:'buenos aires',     mult:0.35, pool:145,  tier:1},
+        {name:'Bogotá',           key:'bogota',           mult:0.28, pool:88,   tier:2},
+        {name:'Santiago',         key:'santiago',         mult:0.32, pool:72,   tier:2},
+        {name:'Lima',             key:'lima',             mult:0.25, pool:65,   tier:2},
+        {name:'Medellín',         key:'medellin',         mult:0.26, pool:55,   tier:2},
+        {name:'Guadalajara',      key:'guadalajara',      mult:0.28, pool:62,   tier:2},
+        {name:'Monterrey',        key:'monterrey',        mult:0.30, pool:58,   tier:2},
+        {name:'Rio de Janeiro',   key:'rio de janeiro',   mult:0.38, pool:95,   tier:2},
+        {name:'Recife',           key:'recife',           mult:0.30, pool:38,   tier:3},
+        {name:'Córdoba',          key:'cordoba',          mult:0.30, pool:32,   tier:3},
+        {name:'Rosario',          key:'rosario',          mult:0.28, pool:28,   tier:3},
+        {name:'Montevideo',       key:'montevideo',       mult:0.32, pool:22,   tier:3},
+        {name:'Asunción',         key:'asuncion',         mult:0.22, pool:12,   tier:3},
+        {name:'La Paz',           key:'la paz',           mult:0.20, pool:14,   tier:3},
+        {name:'Quito',            key:'quito',            mult:0.24, pool:28,   tier:3},
+        {name:'Guayaquil',        key:'guayaquil',        mult:0.22, pool:18,   tier:3},
+        {name:'San José (CR)',    key:'san jose cr',      mult:0.28, pool:22,   tier:3},
+        {name:'Panama City',      key:'panama city',      mult:0.30, pool:20,   tier:3},
+        {name:'Guatemala City',   key:'guatemala city',   mult:0.22, pool:16,   tier:3},
+        {name:'Havana',           key:'havana',           mult:0.10, pool:12,   tier:3},
+        {name:'Santo Domingo',    key:'santo domingo',    mult:0.22, pool:18,   tier:3},
+        {name:'Caracas',          key:'caracas',          mult:0.14, pool:22,   tier:3},
+        {name:'Porto Alegre',     key:'porto alegre',     mult:0.32, pool:42,   tier:3},
+        {name:'Belo Horizonte',   key:'belo horizonte',   mult:0.32, pool:52,   tier:3},
+        {name:'Curitiba',         key:'curitiba',         mult:0.30, pool:38,   tier:3},
+        {name:'Brasília',         key:'brasilia',         mult:0.30, pool:35,   tier:3},
+        {name:'Campinas',         key:'campinas',         mult:0.34, pool:40,   tier:3},
+        {name:'Florianópolis',    key:'florianopolis',    mult:0.32, pool:28,   tier:3},
       ],
+      // ── Middle East & Africa ──────────────────────────────────────────────────
+      // Regional base CTO = $260K USD equiv total comp
       mena: [
-        {name:'Dubai',          key:'dubai',          mult:0.70, pool:95,   tier:1},
-        {name:'Tel Aviv',       key:'tel aviv',       mult:0.80, pool:105,  tier:1},
-        {name:'Abu Dhabi',      key:'abu dhabi',      mult:0.68, pool:52,   tier:2},
-        {name:'Cairo',          key:'cairo',          mult:0.18, pool:88,   tier:2},
-        {name:'Riyadh',         key:'riyadh',         mult:0.60, pool:65,   tier:2},
-        {name:'Casablanca',     key:'casablanca',     mult:0.22, pool:28,   tier:3},
-        {name:'Lagos',          key:'lagos',          mult:0.16, pool:45,   tier:3},
-        {name:'Nairobi',        key:'nairobi',        mult:0.18, pool:38,   tier:3},
-        {name:'Johannesburg',   key:'johannesburg',   mult:0.30, pool:55,   tier:3},
-        {name:'Cape Town',      key:'cape town',      mult:0.28, pool:42,   tier:3},
+        {name:'Dubai',            key:'dubai',            mult:0.70, pool:95,   tier:1},
+        {name:'Tel Aviv',         key:'tel aviv',         mult:0.80, pool:105,  tier:1},
+        {name:'Abu Dhabi',        key:'abu dhabi',        mult:0.68, pool:52,   tier:2},
+        {name:'Riyadh',           key:'riyadh',           mult:0.60, pool:65,   tier:2},
+        {name:'Cairo',            key:'cairo',            mult:0.18, pool:88,   tier:2},
+        {name:'Doha',             key:'doha',             mult:0.65, pool:35,   tier:2},
+        {name:'Muscat',           key:'muscat',           mult:0.58, pool:22,   tier:3},
+        {name:'Manama',           key:'manama',           mult:0.60, pool:18,   tier:3},
+        {name:'Kuwait City',      key:'kuwait city',      mult:0.62, pool:20,   tier:3},
+        {name:'Jeddah',           key:'jeddah',           mult:0.56, pool:38,   tier:3},
+        {name:'Amman',            key:'amman',            mult:0.28, pool:30,   tier:3},
+        {name:'Beirut',           key:'beirut',           mult:0.22, pool:18,   tier:3},
+        {name:'Casablanca',       key:'casablanca',       mult:0.22, pool:28,   tier:3},
+        {name:'Tunis',            key:'tunis',            mult:0.20, pool:22,   tier:3},
+        {name:'Algiers',          key:'algiers',          mult:0.18, pool:20,   tier:3},
+        {name:'Lagos',            key:'lagos',            mult:0.16, pool:45,   tier:3},
+        {name:'Nairobi',          key:'nairobi',          mult:0.18, pool:38,   tier:3},
+        {name:'Johannesburg',     key:'johannesburg',     mult:0.30, pool:55,   tier:2},
+        {name:'Cape Town',        key:'cape town',        mult:0.28, pool:42,   tier:2},
+        {name:'Accra',            key:'accra',            mult:0.16, pool:22,   tier:3},
+        {name:'Addis Ababa',      key:'addis ababa',      mult:0.14, pool:18,   tier:3},
+        {name:'Kigali',           key:'kigali',           mult:0.16, pool:12,   tier:3},
+        {name:'Dar es Salaam',    key:'dar es salaam',    mult:0.14, pool:14,   tier:3},
+        {name:'Kampala',          key:'kampala',          mult:0.14, pool:12,   tier:3},
+        {name:'Dakar',            key:'dakar',            mult:0.15, pool:14,   tier:3},
+        {name:'Abidjan',          key:'abidjan',          mult:0.15, pool:16,   tier:3},
+        {name:'Lusaka',           key:'lusaka',           mult:0.14, pool:10,   tier:3},
+        {name:'Harare',           key:'harare',           mult:0.14, pool:12,   tier:3},
+        {name:'Durban',           key:'durban',           mult:0.24, pool:28,   tier:3},
+        {name:'Pretoria',         key:'pretoria',         mult:0.28, pool:32,   tier:3},
+        {name:'Ankara',           key:'ankara',           mult:0.22, pool:38,   tier:3},
+        {name:'Istanbul',         key:'istanbul',         mult:0.26, pool:88,   tier:2},
+        {name:'Izmir',            key:'izmir',            mult:0.20, pool:28,   tier:3},
+        {name:'Tehran',           key:'tehran',           mult:0.18, pool:72,   tier:3},
+        {name:'Baghdad',          key:'baghdad',          mult:0.16, pool:18,   tier:3},
+        {name:'Karachi',          key:'karachi-pk',       mult:0.12, pool:42,   tier:3},
       ]
     };
 
@@ -3842,25 +4970,38 @@ var TMC = {
     });
     // Keyword-based fallbacks for city labels not in canonical list
     var detectRegion = function(ck, cityLabel) {
+      // First: exact canonical lookup (e.g. "cork" → uk_ireland from GEO_REGIONS)
       if(cityToRegion[ck]) return cityToRegion[ck];
+      // Also try bare city name (strip country suffix like ", ir")
+      var bareKey = ck.split(',')[0].trim();
+      if(cityToRegion[bareKey]) return cityToRegion[bareKey];
+
+      // Build a combined string for suffix matching — use the FULL raw city string
+      // so ", IR" / ", FR" / ", DE" etc. survive the lookup
       var lbl = (cityLabel||ck||'').toLowerCase();
-      // Country/region suffixes typed by user (e.g. "Cork, IR", "Lyon, FR")
-      if(/\b(ir|ireland)\b/.test(lbl))                       return 'uk_ireland';
-      if(/\b(uk|gb|england|scotland|wales)\b/.test(lbl))     return 'uk_ireland';
-      if(/\b(ca|canada|ontario|bc|alberta|quebec)\b/.test(lbl)) return 'canada';
-      if(/\b(au|australia|nsw|vic|qld)\b/.test(lbl))         return 'apac';
-      if(/\b(nz|new zealand)\b/.test(lbl))                   return 'apac';
-      if(/\b(sg|singapore)\b/.test(lbl))                     return 'apac';
-      if(/\b(in|india|karnataka|maharashtra|telangana)\b/.test(lbl)) return 'apac';
-      if(/\b(jp|japan)\b/.test(lbl))                         return 'apac';
-      if(/\b(cn|china)\b/.test(lbl))                         return 'apac';
-      if(/\b(br|brasil|brazil)\b/.test(lbl))                 return 'latam';
-      if(/\b(mx|mexico)\b/.test(lbl))                        return 'latam';
-      if(/\b(ar|argentina|co|colombia|pe|peru|cl|chile)\b/.test(lbl)) return 'latam';
-      if(/\b(ae|uae|emirates|sa|saudi|il|israel)\b/.test(lbl)) return 'mena';
-      if(/\b(za|south africa|ke|kenya|ng|nigeria|ma|morocco)\b/.test(lbl)) return 'mena';
-      if(/\b(pl|poland|cz|czech|ro|romania|hu|hungary|bg|bulgaria|ua|ukraine|ee|estonia|lv|latvia|lt|lithuania)\b/.test(lbl)) return 'eu_east';
-      if(/\b(de|germany|nl|netherlands|fr|france|se|sweden|no|norway|dk|denmark|fi|finland|be|belgium|ch|switzerland|at|austria|es|spain|pt|portugal)\b/.test(lbl)) return 'eu_west';
+
+      // Country suffixes — match both full words AND ", XX" comma-code patterns
+      // Ireland / UK
+      if(/,\s*(ir|irl|ireland)\b/.test(lbl) || /\bireland\b/.test(lbl))   return 'uk_ireland';
+      if(/,\s*(uk|gb)\b/.test(lbl) || /\b(uk|gb|england|scotland|wales|britain|northern ireland)\b/.test(lbl)) return 'uk_ireland';
+      // Canada — match ", CA" only when also mentioning canada/province (avoid US state CA clash)
+      if(/\bcanada\b/.test(lbl) || /\b(ontario|british columbia|alberta|quebec|vancouver|toronto|montreal|calgary|edmonton|waterloo)\b/.test(lbl)) return 'canada';
+      if(/,\s*(ca)\b/.test(lbl) && /\b(ontario|bc|alberta|quebec|canadian)\b/.test(lbl)) return 'canada';
+      // EU West
+      if(/,\s*(de|nl|fr|se|no|dk|fi|be|ch|at|es|pt|it|gr|mt|lu|is)\b/.test(lbl) ||
+         /\b(germany|netherlands|france|sweden|norway|denmark|finland|belgium|switzerland|austria|spain|portugal|italy|greece|malta|luxembourg|iceland)\b/.test(lbl)) return 'eu_west';
+      // EU East
+      if(/,\s*(pl|cz|ro|hu|bg|ua|ee|lv|lt|sk|si|hr|rs|ba|mk|md|ge|am|az|by|cy)\b/.test(lbl) ||
+         /\b(poland|czech|romania|hungary|bulgaria|ukraine|estonia|latvia|lithuania|slovakia|slovenia|croatia|serbia|bosnia|macedonia|moldova|georgia|armenia|azerbaijan|belarus|cyprus)\b/.test(lbl)) return 'eu_east';
+      // APAC
+      if(/,\s*(au|nz|sg|jp|cn|in|kr|my|ph|th|vn|id|lk|bd|pk|kh|mm|mn|kz|uz)\b/.test(lbl) ||
+         /\b(australia|new zealand|singapore|japan|china|india|korea|malaysia|philippines|thailand|vietnam|indonesia|sri lanka|bangladesh|pakistan|cambodia|myanmar|mongolia|kazakhstan|uzbekistan)\b/.test(lbl)) return 'apac';
+      // LATAM
+      if(/,\s*(br|mx|ar|co|pe|cl|uy|ec|bo|py|ve|cr|gt|pa|do|cu|sv|hn|ni)\b/.test(lbl) ||
+         /\b(brazil|brasil|mexico|argentina|colombia|peru|chile|uruguay|ecuador|bolivia|paraguay|venezuela|costa rica|guatemala|panama|dominican|cuba|salvador|honduras|nicaragua)\b/.test(lbl)) return 'latam';
+      // MENA (Middle East + Africa + Turkey)
+      if(/,\s*(ae|sa|il|eg|ma|ke|ng|za|qa|kw|bh|om|jo|lb|tn|dz|gh|et|tz|ug|sn|ci|zm|zw|tr|ir|iq)\b/.test(lbl) ||
+         /\b(uae|emirates|saudi|israel|egypt|morocco|kenya|nigeria|south africa|qatar|kuwait|bahrain|oman|jordan|lebanon|tunisia|algeria|ghana|ethiopia|tanzania|uganda|senegal|ivory coast|zambia|zimbabwe|turkey|turkish|iran|iraq)\b/.test(lbl)) return 'mena';
       return 'us'; // default
     };
 
@@ -3870,6 +5011,20 @@ var TMC = {
     var compBase = {all:195,ceo:580,cto:380,cfo:310,cro:290,chro:260,legal:280,ai:340,swe:220,it:175};
     var roleComp = compBase[role] || 195;
 
+    // ── Regional currency & comp context ────────────────────────────────────
+    // localFx: conversion from USD to local currency (approximate PPP-adjusted)
+    // regionalBase: region-typical senior-IC/director total comp in local K (used for relative labeling)
+    var regionCurrencyConfig = {
+      us:         { sym: '$',  note: 'USD',  localFx: 1.00,  regionalBase: { all:195, ceo:580, cto:380, cfo:310, cro:290, chro:260, legal:280, ai:340, swe:220, it:175 } },
+      canada:     { sym: 'C$', note: 'CAD',  localFx: 1.36,  regionalBase: { all:160, ceo:420, cto:290, cfo:240, cro:220, chro:195, legal:210, ai:265, swe:185, it:145 } },
+      uk_ireland: { sym: '£',  note: 'GBP',  localFx: 0.79,  regionalBase: { all:130, ceo:380, cto:260, cfo:210, cro:195, chro:175, legal:195, ai:245, swe:165, it:125 } },
+      eu_west:    { sym: '€',  note: 'EUR',  localFx: 0.92,  regionalBase: { all:120, ceo:340, cto:235, cfo:195, cro:175, chro:160, legal:180, ai:220, swe:155, it:115 } },
+      eu_east:    { sym: '€',  note: 'EUR',  localFx: 0.92,  regionalBase: { all:75,  ceo:200, cto:140, cfo:115, cro:105, chro:95,  legal:110, ai:135, swe:95,  it:72  } },
+      apac:       { sym: '$',  note: 'USD equiv.', localFx: 1.00, regionalBase: { all:140, ceo:380, cto:265, cfo:215, cro:195, chro:175, legal:200, ai:260, swe:170, it:130 } },
+      latam:      { sym: '$',  note: 'USD equiv.', localFx: 1.00, regionalBase: { all:72,  ceo:200, cto:140, cfo:115, cro:105, chro:95,  legal:105, ai:130, swe:92,  it:68  } },
+      mena:       { sym: '$',  note: 'USD equiv.', localFx: 1.00, regionalBase: { all:110, ceo:300, cto:210, cfo:170, cro:155, chro:140, legal:160, ai:200, swe:135, it:100 } }
+    };
+
     // Pool for a GEO_REGIONS city: pool (thousands) × role multiplier × 1000
     var cityPool = function(c) {
       return Math.max(50, Math.round(c.pool * rm * 1000));
@@ -3878,14 +5033,18 @@ var TMC = {
     var cityOpenings = function(c) {
       return Math.max(10, Math.round(cityPool(c) * 0.018));
     };
-    // Comp: US base × role × city mult
-    var cityComp = function(c) {
-      return Math.round(roleComp * c.mult);
+    // Comp: regional base × city mult (in local currency K)
+    var cityComp = function(c, rgn) {
+      var cfg = regionCurrencyConfig[rgn] || regionCurrencyConfig['us'];
+      var regBase = cfg.regionalBase[role] || cfg.regionalBase['all'];
+      return Math.round(regBase * c.mult);
     };
 
     // ── Build display set ─────────────────────────────────────────────────────
     var cityKey  = city ? city.toLowerCase() : '';
-    var region   = detectRegion(cityKey, d.cityLabel);
+    // Pass both the raw city string (may contain ", IR" / ", FR" etc.) AND the
+    // stripped label so detectRegion can match country suffixes the user typed
+    var region   = detectRegion(cityKey, city || d.cityLabel);
     var regionList = GEO_REGIONS[region] || GEO_REGIONS['us'];
     var regionLabels = {
       us:'United States', canada:'Canada',
@@ -3894,16 +5053,49 @@ var TMC = {
       latam:'Latin America', mena:'Middle East & Africa'
     };
 
+    // ── Currency for detected region ──────────────────────────────────────────
+    var curCfg = regionCurrencyConfig[region] || regionCurrencyConfig['us'];
+    var curSym  = curCfg.sym;   // e.g. '£', '€', 'C$', '$'
+    var curNote = curCfg.note;  // e.g. 'GBP', 'EUR', 'USD'
+    var regBase = curCfg.regionalBase[role] || curCfg.regionalBase['all'];
+
+    // Bare city key for deduplication — strip any ", XX" country suffix
+    var bareCityKey = cityKey.split(',')[0].trim();
+
+    // The searched city's comp from miRun uses d.mult from MI_DATA.cities which
+    // only covers US cities and defaults to 1.0 for all international cities.
+    // Look up the GEO_REGIONS mult for the bare city key instead when available,
+    // so non-US cities don't default to a 1.0 (highest) multiplier.
+    var geoRegionMult = (function() {
+      var allCities = [];
+      Object.keys(GEO_REGIONS).forEach(function(r) {
+        GEO_REGIONS[r].forEach(function(c) { allCities.push(c); });
+      });
+      var match = allCities.filter(function(c) { return c.key === bareCityKey; })[0];
+      return match ? match.mult : null;
+    })();
+    // Use GEO_REGIONS mult when available (accurate for non-US), else miRun mult
+    var searchedMult = geoRegionMult !== null ? geoRegionMult : (d.mult || 1.0);
+    var searchedComp = Math.round(regBase * searchedMult);
+
+    // The searched city's pool from miRun is a raw headcount; normalise it
+    // to the same thousands-based pool scale used by GEO_REGIONS cities.
+    // GEO_REGIONS pool values are in thousands (e.g. 32 = 32,000),
+    // so cityPool() returns pool_K × rm × 1000.  d.pool is already a full
+    // headcount number from miRun, so convert back to thousands first.
+    var searchedPoolK = Math.round((d.pool || 0) / 1000) || 1; // in thousands
+    var searchedPool  = Math.max(50, Math.round(searchedPoolK * rm * 1000));
+    var searchedOpen  = Math.max(10, Math.round(searchedPool * 0.018));
+
     var displayCities = [];
-    // Searched city pinned first with real miRun values
     displayCities.push({
       name:      (d.cityLabel || city),
-      key:       cityKey,
+      key:       bareCityKey,
       tier:      d.tier,
-      mult:      d.mult || 1.0,
-      pool:      d.pool,
-      openings:  d.demand,
-      comp:      d.comp,
+      mult:      searchedMult,
+      pool:      searchedPool,
+      openings:  searchedOpen,
+      comp:      searchedComp,
       isCurrent: true
     });
 
@@ -3911,7 +5103,10 @@ var TMC = {
     var sorted = regionList.slice().sort(function(a,b){ return b.pool - a.pool; });
     sorted.forEach(function(gc) {
       if(displayCities.length >= 9) return;
-      if(gc.key === cityKey) return;
+      // Deduplicate: strip any "-region" suffix from gc.key for comparison
+      var gcBareKey = gc.key.split('-')[0].trim();
+      if(gc.key === bareCityKey || gc.key === cityKey) return;
+      if(gcBareKey === bareCityKey) return;
       displayCities.push({
         name:      gc.name,
         key:       gc.key,
@@ -3919,7 +5114,7 @@ var TMC = {
         mult:      gc.mult,
         pool:      cityPool(gc),
         openings:  cityOpenings(gc),
-        comp:      cityComp(gc),
+        comp:      cityComp(gc, region),
         isCurrent: false
       });
     });
@@ -3927,7 +5122,22 @@ var TMC = {
     // ── Region label header ───────────────────────────────────────────────────
     var regionHeaderEl = document.getElementById('tmc-geo-region-label');
     if(regionHeaderEl) {
-      regionHeaderEl.innerHTML = '<span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#4B8FE0;">📍 '+regionLabels[region]+' Comparison</span>';
+      regionHeaderEl.innerHTML = '<span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#4B8FE0;">📍 '+regionLabels[region]+' Comparison</span>'
+        + ' <span style="font-size:10px;color:#5A6480;margin-left:6px;">Comp in '+curNote+'</span>';
+    }
+    var srcStripEl = document.getElementById('tmc-geo-source-strip');
+    if(srcStripEl) {
+      var srcMap = {
+        us: 'BLS Metro OES 2026, Lightcast Metro Demand (demo), cost-of-living adjusted.',
+        canada: 'Statistics Canada LFS 2025, Lightcast Canada, C$ PPP-adjusted.',
+        uk_ireland: 'ONS Labour Market 2025, Tech Nation / OECD LEED, GBP adjusted.',
+        eu_west: 'Eurostat LFS 2025, OECD Employment Outlook, EUR adjusted.',
+        eu_east: 'Eurostat LFS 2025, OECD data, EUR adjusted.',
+        apac: 'ABS / MOM / MIC labour data 2025, OECD, USD equivalent.',
+        latam: 'ECLAC / INEGI / IBGE labour data 2025, USD equivalent.',
+        mena: 'ILO ILOSTAT 2025, regional employment surveys, USD equivalent.'
+      };
+      srcStripEl.textContent = 'Geographic data: '+(srcMap[region]||srcMap['us']);
     }
 
     // ── Render city list ──────────────────────────────────────────────────────
@@ -3935,23 +5145,35 @@ var TMC = {
     var geoEl = document.getElementById('tmc-geo-cities');
     if(geoEl) {
       geoEl.innerHTML = displayCities.map(function(c, i){
-        var compLabel = c.comp > roleComp * 1.1 ? 'High' : c.comp > roleComp * 0.85 ? 'Medium' : 'Lower';
+        // compLabel relative to regional median base (not US baseline)
+        var compLabel = c.comp > regBase * 1.1 ? 'High' : c.comp > regBase * 0.82 ? 'Market' : 'Lower';
         var poolBar = Math.round((c.pool / maxPool) * 100);
         var oppScore = Math.min(99, Math.round(
           (c.pool / maxPool) * 50 +
-          (Math.min(c.comp, roleComp * 1.5) / (roleComp * 1.5)) * 30 +
+          (Math.min(c.comp, regBase * 1.5) / (regBase * 1.5)) * 30 +
           (c.tier===1?20:c.tier===2?14:8)
         ));
         var compK = c.comp >= 1000 ? (c.comp/1000).toFixed(0)+'K' : c.comp;
         return '<div class="tmc-geo-city'+(i===0?' active':'')+'" onclick="this.parentNode.querySelectorAll(&quot;.tmc-geo-city&quot;).forEach(function(el){el.classList.remove(&quot;active&quot;);});this.classList.add(&quot;active&quot;);">'
           +'<div class="tmc-geo-city-name">'+c.name+(c.isCurrent?' <span style="font-size:9px;background:#4B8FE0;color:#fff;padding:1px 5px;border-radius:3px;vertical-align:middle;">searched</span>':'')+'<span class="tmc-geo-city-score">'+oppScore+'</span></div>'
           +'<div style="height:3px;background:#1E2538;border-radius:2px;margin:4px 0 2px;"><div style="height:3px;background:#4B8FE0;border-radius:2px;width:'+poolBar+'%;"></div></div>'
-          +'<div class="tmc-geo-city-data">Pool: ~'+TMC.fmt(c.pool)+' &bull; Open: '+TMC.fmt(c.openings)+' &bull; Med. Comp: $'+compK+' &bull; Market: '+compLabel+'</div>'
+          +'<div class="tmc-geo-city-data">Pool: ~'+TMC.fmt(c.pool)+' &bull; Open: '+TMC.fmt(c.openings)+' &bull; Med. Comp: '+curSym+compK+' &bull; Market: '+compLabel+'</div>'
           +'</div>';
       }).join('');
     }
 
     // ── Charts ────────────────────────────────────────────────────────────────
+    // Update chart subtitles to reflect region and currency
+    var supplySubEl = document.querySelector('#tmc-geo-supply-chart')
+      ? document.querySelector('#tmc-geo-supply-chart').closest('.tmc-chart-card')
+        ? document.querySelector('#tmc-geo-supply-chart').closest('.tmc-chart-card').querySelector('.tmc-chart-sub') : null : null;
+    if(supplySubEl) supplySubEl.textContent = 'Estimated available candidates — '+regionLabels[region]+' comparison';
+
+    var compSubEl = document.querySelector('#tmc-geo-comp-chart')
+      ? document.querySelector('#tmc-geo-comp-chart').closest('.tmc-chart-card')
+        ? document.querySelector('#tmc-geo-comp-chart').closest('.tmc-chart-card').querySelector('.tmc-chart-sub') : null : null;
+    if(compSubEl) compSubEl.textContent = 'Median total comp ('+curNote+') — '+regionLabels[region]+' comparison';
+
     var chartCities = displayCities.slice(0, 7);
     var supplyData = chartCities.map(function(c){
       var lbl = c.name.split(',')[0].split(' ')[0].substring(0,8);
@@ -3963,7 +5185,7 @@ var TMC = {
       var lbl = c.name.split(',')[0].split(' ')[0].substring(0,8);
       return {l: lbl, v: c.comp};
     });
-    TMC.barChart('tmc-geo-comp-chart', compData, '#A78BFA');
+    TMC.barChart('tmc-geo-comp-chart', compData, '#A78BFA', curSym);
   },
   
   /* ── Strategy simulator ─────────────────────────────────────── */
