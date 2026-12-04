@@ -3704,34 +3704,106 @@ var TMC = {
   
   /* ── Geography panel ────────────────────────────────────────── */
   renderGeo: function(city, role, d) {
-    var compareCities = ['San Francisco','New York','Seattle','Austin','Boston','Chicago','Denver','London','Toronto'];
-    // Insert current city first
-    if(city && !compareCities.some(function(c){return c.toLowerCase()===city.toLowerCase();})) {
-      compareCities.unshift(city);
-    }
+    // Canonical US comparison cities with real MI_DATA multipliers and tier
+    var GEO_CITIES = [
+      {name:'San Francisco', key:'san francisco', tier:1},
+      {name:'New York',      key:'new york',      tier:1},
+      {name:'Seattle',       key:'seattle',       tier:1},
+      {name:'Boston',        key:'boston',        tier:1},
+      {name:'Los Angeles',   key:'los angeles',   tier:1},
+      {name:'Washington DC', key:'washington',    tier:1},
+      {name:'Austin',        key:'austin',        tier:2},
+      {name:'Chicago',       key:'chicago',       tier:2},
+      {name:'Denver',        key:'denver',        tier:2},
+      {name:'San Diego',     key:'san diego',     tier:2},
+      {name:'Miami',         key:'miami',         tier:2},
+      {name:'Atlanta',       key:'atlanta',       tier:3},
+      {name:'Dallas',        key:'dallas',        tier:3},
+      {name:'Phoenix',       key:'phoenix',       tier:3},
+      {name:'Nashville',     key:'nashville',     tier:3},
+    ];
+
+    // Role-specific pool multipliers (same as buildKPIs)
+    var rolePoolMult = {all:1,ceo:0.08,cto:0.18,cfo:0.12,cro:0.15,chro:0.1,legal:0.09,ai:0.22,swe:0.55,it:0.38};
+    var rm = rolePoolMult[role] || 1;
+    // Tier base pools (professionals in metro)
+    var tierBase = {1:12400, 2:5800, 3:1900};
+    // Tier base comp (median total comp $K, same as buildKPIs)
+    var compBase = {all:195,ceo:580,cto:380,cfo:310,cro:290,chro:260,legal:280,ai:340,swe:220,it:175};
+    var roleComp = compBase[role] || 195;
+
+    // Helper: get real mult from MI_DATA.cities for a city key, with fallback
+    var getMult = function(key, tier) {
+      return MI_DATA.cities[key] || (tier===1?1.15:tier===2?1.0:0.9);
+    };
+
+    // Helper: derive openings from MI_DATA.demand for a tier/role
+    var getDemand = function(tier) {
+      var td = MI_DATA.demand['tier'+tier];
+      return td ? (td.openings[role] || td.openings.all) : 0;
+    };
+
+    // Build enriched city data array driven entirely from MI_DATA
+    var cityKey = city ? city.toLowerCase() : '';
+    var searchedCity = GEO_CITIES.find(function(c){ return c.key === cityKey; });
+
+    // Always put searched city first; include up to 8 comparison cities
+    var displayCities = [];
+    // Add searched city (may not be in the canonical list)
+    var searchMult = getMult(cityKey, d.tier);
+    displayCities.push({
+      name:     (d.cityLabel || city),
+      key:      cityKey,
+      tier:     d.tier,
+      mult:     searchMult,
+      pool:     d.pool,       // real pool from miRun
+      openings: d.demand,     // real openings from miRun
+      comp:     d.comp,       // real comp from miRun
+      isCurrent: true
+    });
+
+    // Add comparison cities (skip if same as searched city)
+    GEO_CITIES.forEach(function(gc) {
+      if(displayCities.length >= 9) return;
+      if(gc.key === cityKey) return;
+      var mult = getMult(gc.key, gc.tier);
+      var pool = Math.round(tierBase[gc.tier] * rm * mult);
+      var openings = Math.round(getDemand(gc.tier) * mult);
+      var comp = Math.round(roleComp * mult);
+      displayCities.push({
+        name: gc.name, key: gc.key, tier: gc.tier,
+        mult: mult, pool: pool, openings: openings, comp: comp,
+        isCurrent: false
+      });
+    });
+
+    // Render city list
     var geoEl = document.getElementById('tmc-geo-cities');
     if(geoEl) {
-      geoEl.innerHTML = compareCities.slice(0,9).map(function(c,i){
-        var t = i===0?d.tier:(i<3?1:i<6?2:3);
-        var mult = i===0?1:(i<3?1.1:i<6?0.85:0.65);
-        var poolEst = Math.round(12000*mult*(0.8+Math.random()*0.4));
-        var compEst = Math.round(d.comp * mult);
-        var score = Math.round(60+mult*25-i*2);
-        var isActive = i===0?' active':'';
-        return '<div class="tmc-geo-city'+isActive+'" onclick="this.parentNode.querySelectorAll(&quot;.tmc-geo-city&quot;).forEach(function(el){el.classList.remove(&quot;active&quot;);});this.classList.add(&quot;active&quot;);">'
-          +'<div class="tmc-geo-city-name">'+c+'<span class="tmc-geo-city-score">'+score+'</span></div>'
-          +'<div class="tmc-geo-city-data">Pool: ~'+TMC.fmt(poolEst)+' &bull; Comp: $'+compEst+'K &bull; Competition: '+(t===1?'High':t===2?'Medium':'Lower')+'</div>'
+      geoEl.innerHTML = displayCities.map(function(c, i){
+        var compLabel = c.tier===1?'High':c.tier===2?'Medium':'Lower';
+        var oppScore = Math.min(99, Math.round(
+          (c.pool / (tierBase[1] * rm)) * 50 +
+          (c.comp / (roleComp * 1.45)) * 30 +
+          (c.tier===1?20:c.tier===2?14:8)
+        ));
+        return '<div class="tmc-geo-city'+(i===0?' active':'')+'" onclick="this.parentNode.querySelectorAll(&quot;.tmc-geo-city&quot;).forEach(function(el){el.classList.remove(&quot;active&quot;);});this.classList.add(&quot;active&quot;);">'
+          +'<div class="tmc-geo-city-name">'+c.name+(c.isCurrent?' <span style="font-size:9px;background:#4B8FE0;color:#fff;padding:1px 5px;border-radius:3px;vertical-align:middle;">searched</span>':'')+'<span class="tmc-geo-city-score">'+oppScore+'</span></div>'
+          +'<div class="tmc-geo-city-data">Pool: ~'+TMC.fmt(c.pool)+' &bull; Openings: '+TMC.fmt(c.openings)+' &bull; Comp: $'+c.comp+'K &bull; Competition: '+compLabel+'</div>'
           +'</div>';
       }).join('');
     }
-    // Supply chart
-    var supplyData = compareCities.slice(0,6).map(function(c,i){
-      return {l:c.substring(0,6), v:Math.round(12000*(1-i*0.12))};
+
+    // Supply chart — real pool sizes from MI_DATA
+    var chartCities = displayCities.slice(0, 6);
+    var supplyData = chartCities.map(function(c){
+      return {l: c.name.split(' ')[0].substring(0,7), v: c.pool};
     });
     TMC.barChart('tmc-geo-supply-chart', supplyData, '#4B8FE0');
-    // Comp chart
-    var compData = compareCities.slice(0,6).map(function(c,i){
-      return {l:c.substring(0,6), v:Math.round(d.comp*(1-i*0.07))};
+
+    // Comp chart — real location-adjusted median comp from MI_DATA
+    var compData = chartCities.map(function(c){
+      return {l: c.name.split(' ')[0].substring(0,7), v: c.comp};
     });
     TMC.barChart('tmc-geo-comp-chart', compData, '#A78BFA');
   },
